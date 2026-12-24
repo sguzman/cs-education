@@ -10,7 +10,7 @@ Reviewed 2026-12-24. These are a self-study sequence assembled from public unive
 | T04 Databases and distributed systems | Stanford CS145; CMU 15-445/645 | MIT 6.5840; Cornell CS5414 | B006, B007 |
 | T05 AI and machine learning | Stanford CS229; Cornell CS3780/5780 | Cornell CS6787; CMU 15-780 | B008, B009, B010 |
 | T06 Security and privacy | Stanford CS155; CMU 15-330 | Cornell CS5430; Stanford CS350S | B014, B015 |
-| T07 HCI and society | Stanford HCI specialization and its design courses | Stanford CS347, CS147; add an HCI research methods course and ethics study | B016, B017 |
+| T07 HCI and society | Cornell INFO 3450; Stanford HCI specialization and CS147 | CMU 05-410/610 user-centered research and evaluation; MIT 6.831/6.813 interface design; Stanford CS347 | B016, B017 |
 | T08 Scientific computing | MIT 18.06 and 18.335J | Cornell CS4220/5223 and CS5220 | B013, B018, B019, B020 |
 
 ## How to study a pathway
@@ -49,7 +49,8 @@ Reviewed 2026-12-24. These are a self-study sequence assembled from public unive
 - [CS6110 advanced programming languages](https://www.cs.cornell.edu/courses/cs6110/2025sp/) and [CS4120/5120 compilers](https://courses.cs.cornell.edu/courses/cs4120/2026sp/) support languages.
 - [CS3780/5780 machine learning](https://www.cs.cornell.edu/courses/cs3780/2026sp/) and [CS6787 large-scale machine learning](https://www.cs.cornell.edu/courses/cs6787/2026sp/) support AI.
 - [CS5430 system security](https://www.cs.cornell.edu/courses/cs5430/2026sp/01.intro.html), [CS4220/5223 numerical analysis](https://www.cs.cornell.edu/courses/cs4220/2026sp/), and [CS5220 parallel computing](https://www.cs.cornell.edu/courses/cs5220/2026sp/syllabus.html) support security and scientific computing.
+- Cornell's [INFO 3450 HCI design catalog entry](https://courses.cornell.edu/courses/info/) covers user-centered interface design, prototyping and evaluation. CMU's [HCI course descriptions](https://hcii.cmu.edu/academics/courses) include user-centered research and evaluation. Archived MIT [6.831/6.813 UI design](https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/) and Stanford's [HCI specialization](https://www.cs.stanford.edu/masters-specializations) provide additional examples.
 
 ## Limits
 
-This is a curated route, not a claim that each university offers a matching degree track. HCI and the scientific-computing track still need a stronger multi-school syllabus comparison. Some course materials are archived, restricted, or semester-specific. Record access issues rather than assuming a course can be completed remotely.
+This is a curated route, not a claim that each university offers a matching degree track. The HCI examples now include official offerings from Stanford, CMU, MIT and Cornell, but the pathway still needs a stronger research-methods sequence and comparison of graduate-level course depth. Some course materials are archived, restricted, or semester-specific. Record access issues rather than assuming a course can be completed remotely.
