@@ -10,23 +10,23 @@ This is a starter shelf, not a completed reading plan. Several entries still nee
 | B004 | Structure and Interpretation of Computer Programs, Abelson and Sussman, with Sussman | T03 | Recommended | Unread | [Comparison edition](https://sicp.sourceacademy.org/) |
 | B005 | Practical Foundations for Programming Languages, Harper, 2nd ed. | T03 | Core | Unread | [Author's site](https://www.cs.cmu.edu/~rwh/pfpl.html) |
 | B006 | Database System Concepts, Silberschatz, Korth and Sudarshan, 7th ed. | T04 | Recommended | Unread | [Book site](https://www.db-book.com/) |
-| B007 | Designing Data-Intensive Applications, Kleppmann | T04 | Recommended | Unread | Curator recommendation |
+| B007 | Designing Data-Intensive Applications, Kleppmann | T04 | Recommended | Unread | [O'Reilly](https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/) |
 | B008 | Probabilistic Machine Learning: An Introduction, Murphy | T05 | Core | Unread | [Author's book series](https://probml.github.io/pml-book/) |
 | B009 | Probabilistic Machine Learning: Advanced Topics, Murphy | T05 | Reference | Unread | [Author's book series](https://probml.github.io/pml-book/) |
 | B010 | Deep Learning, Goodfellow, Bengio and Courville | T05 | Recommended | Unread | [Book site](https://www.deeplearningbook.org/) |
-| B011 | Algorithm Design, Kleinberg and Tardos | T01 | Recommended | Unread | Curator recommendation |
-| B012 | Introduction to the Theory of Computation, Sipser | T01 | Recommended | Unread | Curator recommendation |
+| B011 | Algorithm Design, Kleinberg and Tardos | T01 | Recommended | Unread | [Pearson](https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259/9780321295354) |
+| B012 | Introduction to the Theory of Computation, Sipser, 3rd ed. | T01 | Recommended | Unread | [Cengage](https://www.cengage.com/c/introduction-to-the-theory-of-computation-3e-sipser/9781133187790) |
 | B013 | Mathematics for Computer Science, Lehman, Leighton and Meyer | Shared | Core | Unread | [MIT course](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/) |
-| B014 | Security Engineering, Anderson | T06 | Recommended | Unread | Curator recommendation |
+| B014 | Security Engineering: A Guide to Building Dependable Distributed Systems, Anderson, 3rd ed. | T06 | Recommended | Unread | [Wiley](https://www.wiley.com/en-us/Security+Engineering%3A+A+Guide+to+Building+Dependable+Distributed+Systems%2C+3rd+Edition-p-9781119642787) |
 | B015 | Cryptography Engineering, Ferguson, Schneier and Kohno | T06 | Reference | Unread | Curator recommendation |
-| B016 | Designing with the Mind in Mind, Johnson | T07 | Recommended | Unread | Curator recommendation |
+| B016 | Designing with the Mind in Mind, Johnson, 3rd ed. | T07 | Recommended | Unread | [Elsevier](https://shop.elsevier.com/books/designing-with-the-mind-in-mind/johnson/978-0-12-818202-4) |
 | B017 | Research Methods in Human-Computer Interaction, Lazar, Feng and Hochheiser | T07 | Recommended | Unread | Curator recommendation |
 | B018 | Numerical Linear Algebra, Trefethen and Bau | T08 | Recommended | Unread | Curator recommendation |
-| B019 | Numerical Optimization, Nocedal and Wright, 2nd ed. | T08 | Reference | Unread | Curator recommendation |
+| B019 | Numerical Optimization, Nocedal and Wright, 2nd ed. | T08 | Reference | Unread | [Springer](https://link.springer.com/book/10.1007/978-0-387-40065-5) |
 | B020 | Introduction to Applied Mathematics, Strang | T08 | Reference | Unread | Curator recommendation |
 
 ## Reading records
 
 For each reading session, record the book ID, chapter or section, date, notes and evidence of exercises in `evidence/`. Mark a book finished only after the intended reading scope is recorded. A reference consultation can remain unread. Record edition changes when relevant.
 
-The catalog is a curated starting list. Inclusion does not imply a university requires the book.
+The catalog is a curated starting list. Publisher or author pages are supplied where verified. Entries still marked curator recommendation need bibliographic source verification before a book is assigned as required reading. Inclusion does not imply a university requires the book.
