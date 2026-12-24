@@ -29,4 +29,4 @@ Use the separate competency score system in the [grading model](grading-model.md
 
 ## Possible expansion
 
-Physics and genetics now have dedicated tracks in the [physics and genetics pathways](physics-pathways.md). Category theory connects computing and mathematics. Mathematics can expand into additional independently scored tracks. Graduate and research depth beyond the introductory physics and genetics sources remains to be selected.
+Physics and genetics now have dedicated tracks in the [physics and genetics pathways](physics-pathways.md). Category theory connects computing and mathematics. Mathematics can expand into additional independently scored tracks. [Advanced physics pathways](advanced-physics.md) provides ten specialty routes. Doctoral research requires a focused question and reviewed evidence.
