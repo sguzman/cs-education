@@ -63,6 +63,7 @@ This map defines the domains whose scores are kept separate. The initial broad a
 | T57 Computational physics | Numerical integration of dynamical systems; Discretization of PDEs; Stability, convergence and error; Monte Carlo methods and uncertainty; Reproducible simulation and verification |
 | T58 Experimental physics | Measurement design and calibration; Uncertainty propagation and systematic error; Statistical fitting and model comparison; Reproducible lab records and reporting; Experimental ethics and safety planning |
 | T59 Mathematical physics | Linear operators and eigenfunction expansions; Green's functions and boundary problems; Complex analysis and integral methods; Asymptotic and perturbation methods; Variational methods and symmetry |
+| T60 Computational complexity theory | Models of computation and resource bounds; Complexity classes, hierarchy theorems and reductions; NP-completeness and completeness proofs; Randomized complexity and derandomization; Circuit complexity, lower bounds and advanced topics |
 
 ## Coverage rules
 
@@ -70,4 +71,4 @@ Keep a score for each competency. Never fill missing scores with a track average
 
 ## Map status
 
-Fifty-nine scored tracks are defined, including Haskell, Rust and Nix. HCI research and human factors (T07) is separated from practical UX/UI design (T14). Ethics and technology (T13) has its own case-based competencies and score. The AI subtracks are distinct so one broad AI score cannot hide differences between machine learning, LLMs, reasoning/planning and reinforcement learning. Competency lists are initial proposals and can be refined. No individual competency has been assessed yet.
+Sixty scored tracks are defined, including Haskell, Rust and Nix. HCI research and human factors (T07) is separated from practical UX/UI design (T14). Ethics and technology (T13) has its own case-based competencies and score. The AI subtracks are distinct so one broad AI score cannot hide differences between machine learning, LLMs, reasoning/planning and reinforcement learning. Competency lists are initial proposals and can be refined. No individual competency has been assessed yet.
