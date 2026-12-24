@@ -2,34 +2,35 @@
 
 Status: proposed
 
-## Place in the track map\n\nThis track focuses on language semantics and implementation. Type theory has its own [T12 score](T12-type-theory.md).\n\n## Competencies
+## Place in the track map
 
-Assess each competency separately. A missing score stays not yet assessed. See the [competency map](competency-map.md) and [grading model](grading-model.md).
+This track focuses on language semantics and implementation. Type theory has its own [T12 score](T12-type-theory.md). Some courses, especially programming-languages theory, support both tracks. Keep assessments separate by the skill being tested.
 
-- Programming language semantics
-- type systems and type safety
-- compiler construction and optimization
-- logic and program verification
-- language implementation and runtime systems
+## Competencies
+
+- Programming language semantics and evaluation
+- Compiler construction and optimization
+- Static and dynamic program analysis
+- Language implementation and runtime systems
+- Language design and implementation tradeoffs
 
 ## Course sequence
 
-Prerequisite repair → Stanford CS143 or CMU 15-411 → Stanford CS242 or Cornell CS6110 → typed-language project with proof or systematic tests. The [course pathway index](course-pathways.md) links to the current and archived official material. Course access and prerequisites vary.
+Prerequisite repair → Stanford CS143 or CMU 15-411 → Stanford CS242 or Cornell CS4120/5120 → compiler or interpreter implementation. See [course pathways](course-pathways.md).
 
 ## Recommended books
 
-B004, B005 in the [book catalog](../reading/books.md). Read the chapters relevant to the current course unit. The catalog is a curated starting point. Not every title has been independently edition-checked yet.
+B004 and B005 in the [book catalog](../reading/books.md). B005 also supports T12 type theory.
 
 ## Milestones
 
-1. **Prerequisites** — meet prerequisite outcomes through screening checks or targeted review.
-2. **Graduate breadth** — complete core topics with practice questions and course assignments where available.
-3. **Depth** — finish the advanced course material and score at least 80 on delayed checks for selected core competencies.
-4. **Research** — complete [C12 · C12 Type systems and interpreters](../campaigns/C12-languages.md), including its artifact and limitations report.
-5. **Maintenance** — revisit a sample after a delay and record retention separately.
+1. **Prerequisites** — pass programming and discrete-math checks.
+2. **Semantics** — answer evaluation and program-behavior checks.
+3. **Implementation** — complete a compiler or interpreter with tests.
+4. **Analysis** — compare optimization or static-analysis choices.
+5. **Research** — complete [C12 Compiler and language implementation](../campaigns/C12-languages.md).
+6. **Maintenance** — revisit selected language and compiler concepts later.
 
-### Completion evidence
+## Completion evidence
 
-A small language specification; interpreter and type checker; tests for accepted and rejected programs; a soundness argument or explicit gap report.
-
-A high multiple-choice score supports the knowledge milestone. Research completion also needs the artifact evidence above.
+A specified language feature, a working implementation, tests, and a short explanation of correctness and limitations. Type-theory mastery is assessed separately in T12.
