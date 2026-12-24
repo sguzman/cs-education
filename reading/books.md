@@ -1,6 +1,6 @@
 # Recommended book catalog
 
-This is a starter shelf, not a completed reading plan. Several entries still need authoritative edition checks and links. Books are not yet mapped to exact course units or competencies. All entries are recommendations. Status begins as unread until study evidence is recorded. Core books support shared foundations, recommended books support tracks, and reference books can be consulted selectively. Add entries using the [template](../templates/book-entry.md).
+This is a sourced starter shelf, not a chapter-by-chapter reading plan. Each title links to an author, publisher or university source. Course and competency mappings are shown in the track and pathway pages. All entries are recommendations. Status begins as unread until study evidence is recorded. Core books support shared foundations, recommended books support tracks, and reference books can be consulted selectively. Add entries using the [template](../templates/book-entry.md).
 
 | ID | Title and author | Track | Priority | Status | Source |
 | --- | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ This is a starter shelf, not a completed reading plan. Several entries still nee
 | B019 | Numerical Optimization, Nocedal and Wright, 2nd ed. | T08 | Reference | Unread | [Springer](https://link.springer.com/book/10.1007/978-0-387-40065-5) |
 | B020 | Introduction to Applied Mathematics, Strang | T08 | Reference | Unread | [Author's book page](https://math.mit.edu/~gs/books/itam.html) |
 
-## Reading records
+| B021 | Build a Large Language Model (From Scratch), Sebastian Raschka | T09 | Recommended | Unread | [Manning](https://www.manning.com/books/build-a-large-language-model-from-scratch) |\n| B022 | Speech and Language Processing, Jurafsky and Martin, 3rd ed. draft | T09 | Recommended | Unread | [Authors' draft](https://web.stanford.edu/~jurafsky/slp3/) |\n| B023 | Artificial Intelligence: A Modern Approach, Russell and Norvig, 4th ed. | T10 | Core | Unread | [Pearson](https://www.pearson.com/en-us/subject-catalog/p/artificial-intelligence-a-modernapproach/P200000003500/9780134610993) |\n| B024 | Reinforcement Learning: An Introduction, Sutton and Barto, 2nd ed. | T11 | Core | Unread | [Authors' book site](http://incompleteideas.net/book/the-book-2nd.html) |\n\n## Reading records
 
 For each reading session, record the book ID, chapter or section, date, notes and evidence of exercises in `evidence/`. Mark a book finished only after the intended reading scope is recorded. A reference consultation can remain unread. Record edition changes when relevant.
 
