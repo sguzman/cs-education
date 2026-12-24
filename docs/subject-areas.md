@@ -4,14 +4,14 @@ Group tracks by subject area. Track scores remain separate.
 
 | Subject area | Status | Tracks |
 | --- | --- | --- |
-| Computing | Active | T01–T18, including languages and tools |
+| Computing | Active | T01–T18 and T60, including languages and tools |
 | Physics | Active | T19–T48 introductory; T50–T59 advanced |
 | Biology | Active | T49 Genetics |
 | Mathematics | Possible expansion | Category theory T15 overlaps this area |
 
 ## Computing
 
-Use the [track catalog](tracks.md) for individual competencies, courses and milestones. Haskell, Rust and Nix have dedicated tracks T16, T17 and T18.
+Use the [track catalog](tracks.md) for individual competencies, courses and milestones. Haskell, Rust and Nix have dedicated tracks T16, T17 and T18. Computational complexity theory has its own track T60.
 
 ## Physics and biology
 
