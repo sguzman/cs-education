@@ -19,6 +19,9 @@ These are scored specializations, not a closed list. The first eight cover broad
 | [T13 Ethics and technology](T13-ethics.md) | Professional duties, stakeholder harms, technology policy | Ethical frameworks → case analysis → decision memo |
 | [T14 UX and UI design](T14-ux-ui.md) | Interaction patterns, visual design, prototyping and usability | Design foundations → iterative prototype → evaluation |
 | [T15 Category theory](T15-category-theory.md) | Categories, functors, universal properties and adjunctions | Proof foundations → category theory → applications and research |
+| [T16 Haskell](T16-haskell.md) | Functional programming, evaluation and tooling | Language foundations → library and runtime study |
+| [T17 Rust](T17-rust.md) | Ownership, systems programming and concurrency | Rust foundations → advanced APIs and systems |
+| [T18 Nix ecosystem](T18-nix.md) | Reproducible builds, modules and system configuration | Nix language → flakes and modules → packaging |
 
 ## Adding a track
 
