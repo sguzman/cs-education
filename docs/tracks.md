@@ -53,6 +53,16 @@ These are scored specializations, not a closed list. The first eight cover broad
 | [T47 Particle physics](T47-particle-physics.md) | Particle physics | [C56](../campaigns/physics-and-genetics.md#c56) |
 | [T48 Cosmology](T48-cosmology.md) | Cosmology | [C57](../campaigns/physics-and-genetics.md#c57) |
 | [T49 Genetics](T49-genetics.md) | Genetics | [C58](../campaigns/physics-and-genetics.md#c58) |
+| [T50 Analytical mechanics](T50-analytical-mechanics.md) | Analytical mechanics | [C59](../campaigns/advanced-physics.md#c59) |
+| [T51 General relativity](T51-general-relativity.md) | General relativity | [C60](../campaigns/advanced-physics.md#c60) |
+| [T52 Statistical mechanics](T52-statistical-mechanics.md) | Statistical mechanics | [C61](../campaigns/advanced-physics.md#c61) |
+| [T53 Quantum field theory](T53-quantum-field-theory.md) | Quantum field theory | [C62](../campaigns/advanced-physics.md#c62) |
+| [T54 Quantum information](T54-quantum-information.md) | Quantum information | [C63](../campaigns/advanced-physics.md#c63) |
+| [T55 Astrophysics](T55-astrophysics.md) | Astrophysics | [C64](../campaigns/advanced-physics.md#c64) |
+| [T56 Plasma physics](T56-plasma-physics.md) | Plasma physics | [C65](../campaigns/advanced-physics.md#c65) |
+| [T57 Computational physics](T57-computational-physics.md) | Computational physics | [C66](../campaigns/advanced-physics.md#c66) |
+| [T58 Experimental physics](T58-experimental-physics.md) | Experimental physics | [C67](../campaigns/advanced-physics.md#c67) |
+| [T59 Mathematical physics](T59-mathematical-physics.md) | Mathematical physics | [C68](../campaigns/advanced-physics.md#c68) |
 
 ## Adding a track
 
