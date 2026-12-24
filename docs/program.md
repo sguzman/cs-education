@@ -29,4 +29,4 @@ Use the separate competency score system in the [grading model](grading-model.md
 
 ## Possible expansion
 
-The track catalog can grow into mathematics and physics if those become sustained interests. Category theory already connects CS and mathematics. Future subject areas can have their own courses, books, competencies and scores. No broader mathematics or physics curriculum has been selected yet.
+Physics and genetics now have dedicated tracks in the [physics and genetics pathways](physics-pathways.md). Category theory connects computing and mathematics. Mathematics can expand into additional independently scored tracks. Graduate and research depth beyond the introductory physics and genetics sources remains to be selected.
