@@ -32,7 +32,7 @@ Reviewed 2026-12-24. These are a self-study sequence assembled from public unive
 
 ### Stanford
 
-- [MS breadth areas](https://www.cs.stanford.edu/ms-requirements-breadth) span formal foundations, learning and modeling, systems, and people and society.
+- [CS182 Ethics, Public Policy, and Technological Change](https://bulletin.stanford.edu/courses/cs-182) studies computing through ethics, public policy, social science and engineering.\n- [MS breadth areas](https://www.cs.stanford.edu/ms-requirements-breadth) span formal foundations, learning and modeling, systems, and people and society.
 - [MS specializations](https://www.cs.stanford.edu/masters-specializations) list sample courses for AI, security, HCI, information management, software theory, systems and theoretical CS.
 - [CS course schedules](https://www.cs.stanford.edu/academics/courses-schedule-autumn) offer current term examples. A published schedule can change.
 - [CS336 Language Modeling from Scratch](https://cs336.stanford.edu/) has public course materials and previous offerings. [CS221 AI Principles and Techniques](https://stanford-cs221.github.io/) provides AI foundations.
@@ -51,8 +51,7 @@ Reviewed 2026-12-24. These are a self-study sequence assembled from public unive
 - [6.5840 distributed systems](https://pdos.csail.mit.edu/6.824/) includes labs, readings and exams.
 - [18.335J numerical methods](https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/) provides numerical computing materials.
 
-### Cornell
-
+### Professional ethics\n\n- The [ACM Code of Ethics and Professional Conduct](https://www.acm.org/code-of-ethics) provides a professional framework for case analysis.\n\n### Cornell\n
 - [CS4820/5820 algorithms](https://www.cs.cornell.edu/courses/cs4820/2026fa/syllabus/) and [CS6820 graduate algorithms](https://www.cs.cornell.edu/courses/cs6820/2024fa/syllabus.html) support theory.
 - [CS4410/5410 operating systems](https://www.cs.cornell.edu/courses/cs4410/2026sp/) and [CS5414 distributed computing](https://www.cs.cornell.edu/courses/cs5414/2026fa/classinfo.html) support systems.
 - [CS6110 advanced programming languages](https://www.cs.cornell.edu/courses/cs6110/2025sp/) and [CS4120/5120 compilers](https://courses.cs.cornell.edu/courses/cs4120/2026sp/) support languages.
