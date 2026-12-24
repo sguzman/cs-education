@@ -22,6 +22,41 @@ Reviewed 2026-12-24. These are a self-study sequence assembled from public unive
 | T16 Haskell | Penn CIS 194; B034 | GHC and Cabal documentation; library capstone | B034, B035 |
 | T17 Rust | The Rust Programming Language | Rust for Rustaceans, Rust Reference, Rustonomicon and Async Book | B036, B037 |
 | T18 Nix ecosystem | nix.dev tutorials and Nix reference manual | Flakes, NixOS modules, Home Manager and packaging | [Resource directory](language-resources.md) |
+| [T19 Measurement and vectors](T19-measurement-vectors.md) | Arithmetic and trigonometry | OpenStax vol. 1, ch. 1–2; [physics pathways](physics-pathways.md) | B038 |
+| [T20 Kinematics](T20-kinematics.md) | T19; differential calculus | OpenStax vol. 1, ch. 3–4; [physics pathways](physics-pathways.md) | B038 |
+| [T21 Newtonian dynamics](T21-newtonian-dynamics.md) | T20 | OpenStax vol. 1, ch. 5–6; [physics pathways](physics-pathways.md) | B038 |
+| [T22 Work and energy](T22-work-energy.md) | T21; integration | OpenStax vol. 1, ch. 7–8; [physics pathways](physics-pathways.md) | B038 |
+| [T23 Momentum and collisions](T23-momentum-collisions.md) | T21–T22 | OpenStax vol. 1, ch. 9; [physics pathways](physics-pathways.md) | B038 |
+| [T24 Rotation and angular momentum](T24-rotational-mechanics.md) | T22–T23; vector calculus | OpenStax vol. 1, ch. 10–11; [physics pathways](physics-pathways.md) | B038 |
+| [T25 Statics and elasticity](T25-statics-elasticity.md) | T24 | OpenStax vol. 1, ch. 12; [physics pathways](physics-pathways.md) | B038 |
+| [T26 Gravitation](T26-gravitation.md) | T22–T24 | OpenStax vol. 1, ch. 13; [physics pathways](physics-pathways.md) | B038 |
+| [T27 Fluid mechanics](T27-fluid-mechanics.md) | T21–T22; multivariable calculus | OpenStax vol. 1, ch. 14; [physics pathways](physics-pathways.md) | B038 |
+| [T28 Oscillations](T28-oscillations.md) | T22; differential equations | OpenStax vol. 1, ch. 15; [physics pathways](physics-pathways.md) | B038 |
+| [T29 Waves and acoustics](T29-waves-acoustics.md) | T28; differential equations | OpenStax vol. 1, ch. 16–17; [physics pathways](physics-pathways.md) | B038 |
+| [T30 Temperature and heat](T30-temperature-heat.md) | T22; basic mechanics | OpenStax vol. 2, ch. 1; [physics pathways](physics-pathways.md) | B039 |
+| [T31 Kinetic theory of gases](T31-kinetic-theory.md) | T30; probability basics | OpenStax vol. 2, ch. 2; [physics pathways](physics-pathways.md) | B039 |
+| [T32 Thermodynamics](T32-thermodynamics.md) | T22; T30–T31 | OpenStax vol. 2, ch. 3–4; [physics pathways](physics-pathways.md) | B039 |
+| [T33 Electrostatics](T33-electrostatics.md) | T19–T22; vector calculus | OpenStax vol. 2, ch. 5–7; [physics pathways](physics-pathways.md) | B039 |
+| [T34 Capacitance and dielectrics](T34-capacitance.md) | T33 | OpenStax vol. 2, ch. 8; [physics pathways](physics-pathways.md) | B039 |
+| [T35 Current and DC circuits](T35-dc-circuits.md) | T33–T34 | OpenStax vol. 2, ch. 9–10; [physics pathways](physics-pathways.md) | B039 |
+| [T36 Magnetic forces and fields](T36-magnetic-fields.md) | T33; T35; vector calculus | OpenStax vol. 2, ch. 11–12; [physics pathways](physics-pathways.md) | B039 |
+| [T37 Induction and inductance](T37-induction.md) | T36; differential equations | OpenStax vol. 2, ch. 13–14; [physics pathways](physics-pathways.md) | B039 |
+| [T38 Alternating-current circuits](T38-ac-circuits.md) | T34–T37; complex numbers | OpenStax vol. 2, ch. 15; [physics pathways](physics-pathways.md) | B039 |
+| [T39 Electromagnetic waves](T39-electromagnetic-waves.md) | T29; T36–T38; vector calculus | OpenStax vol. 2, ch. 16; [physics pathways](physics-pathways.md) | B039 |
+| [T40 Geometric optics](T40-geometric-optics.md) | T19; T29 | OpenStax vol. 3, ch. 1–2; [physics pathways](physics-pathways.md) | B040 |
+| [T41 Wave optics](T41-wave-optics.md) | T29; T40 | OpenStax vol. 3, ch. 3–4; [physics pathways](physics-pathways.md) | B040 |
+| [T42 Special relativity](T42-relativity.md) | T19–T22; algebra and calculus | OpenStax vol. 3, ch. 5; [physics pathways](physics-pathways.md) | B040 |
+| [T43 Quantum physics](T43-quantum-physics.md) | T29; T41–T42; linear algebra and differential equations | OpenStax vol. 3, ch. 6–7; [physics pathways](physics-pathways.md) | B040 |
+| [T44 Atomic physics](T44-atomic-physics.md) | T43 | OpenStax vol. 3, ch. 8; [physics pathways](physics-pathways.md) | B040 |
+| [T45 Condensed matter physics](T45-condensed-matter.md) | T32; T43–T44 | OpenStax vol. 3, ch. 9; [physics pathways](physics-pathways.md) | B040 |
+| [T46 Nuclear physics](T46-nuclear-physics.md) | T42–T44 | OpenStax vol. 3, ch. 10; [physics pathways](physics-pathways.md) | B040 |
+| [T47 Particle physics](T47-particle-physics.md) | T42–T44; probability | OpenStax vol. 3, ch. 11 (particle physics); [physics pathways](physics-pathways.md) | B040 |
+| [T48 Cosmology](T48-cosmology.md) | T26; T42; calculus | OpenStax vol. 3, ch. 11 (cosmology); [physics pathways](physics-pathways.md) | B040 |
+| [T49 Genetics](T49-genetics.md) | Probability and basic cell biology | MIT 7.03 Genetics; [physics and genetics pathways](physics-pathways.md) | B041, B046 |
+
+## Physics and genetics
+
+See [physics and genetics pathways](physics-pathways.md) for chapter coverage, course references and advanced extensions.
 
 ## Language and tooling resources
 
