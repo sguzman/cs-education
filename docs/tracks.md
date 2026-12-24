@@ -1,19 +1,23 @@
 # Study tracks
 
-Eight provisional tracks are defined. Their competencies and score policy are in the [competency map](competency-map.md) and [assessment model](assessment.md). Full course sequences and question banks are not complete. Each track links to a proposed depth campaign.
+These are scored specializations, not a closed list. The first eight cover broad computer-science areas. T05, T09, T10 and T11 split AI into machine-learning foundations, language models, reasoning/planning, and reinforcement learning. Parent labels such as AI are organizational only and receive no combined score.
 
-| Track | Prerequisites | Depth topics | Example artifact |
-| --- | --- | --- | --- |
-| [T01 Theory and algorithms](T01-theory.md) | Discrete math, proofs | Graph algorithms, reductions, approximation, randomized algorithms | Proof portfolio and algorithm benchmark |
-| [T02 Systems and architecture](T02-systems.md) | C/Rust, architecture, OS basics | Concurrency, memory, storage, performance | Measured storage or scheduler prototype |
-| [T03 Languages and verification](T03-languages.md) | Logic, data structures, interpreters | Semantics, type systems, compilers, verification | Typed interpreter with soundness argument |
-| [T04 Databases and distributed systems](T04-distributed.md) | OS, networking, concurrency | Transactions, replication, consistency, query planning | Fault-tested replicated service |
-| [T05 Machine learning foundations](T05-ml.md) | Linear algebra, probability, calculus | Statistical learning, optimization, evaluation | Reproducible model comparison |
-| [T09 LLMs and language models](T09-llms.md) | T05 foundations, probability, programming | Transformers, training, evaluation, inference systems | Reproducible small-model study |
-| [T10 AI reasoning and planning](T10-classical-ai.md) | Discrete math, probability, programming | Search, logic, planning, uncertainty | Comparative planning study |
-| [T11 Reinforcement learning](T11-reinforcement-learning.md) | T05 foundations, probability, optimization | MDPs, policy learning, evaluation | Repeated-seed agent comparison |
-| [T06 Security and privacy](T06-security.md) | Systems, networks, discrete math | Threat modeling, cryptography foundations, privacy, secure design | Defensive design and risk evaluation |
-| [T07 HCI and society](T07-hci.md) | Statistics, software design | Research methods, accessibility, interaction, ethics | Ethical study design and prototype |
-| [T08 Scientific computing](T08-scientific.md) | Linear algebra, calculus, probability | Numerical stability, optimization, simulation | Error-analyzed numerical solver |
+| Track | Focus | Course pathway |
+| --- | --- | --- |
+| [T01 Theory and algorithms](T01-theory.md) | Proof, algorithms and complexity | Theory foundations → advanced algorithms |
+| [T02 Systems and architecture](T02-systems.md) | Hardware/software systems and performance | Architecture/OS → advanced systems |
+| [T03 Languages and verification](T03-languages.md) | Programming languages, compilers and formal reasoning | Compiler/language foundations → semantics or verification |
+| [T04 Databases and distributed systems](T04-distributed.md) | Data management, transactions and distributed computation | Database foundations → distributed research |
+| [T05 Machine learning foundations](T05-ml.md) | Statistical learning, optimization and evaluation | Probability/math → ML → advanced ML |
+| [T06 Security and privacy](T06-security.md) | Threats, secure systems, cryptography and privacy | Systems foundations → security |
+| [T07 HCI and society](T07-hci.md) | Interaction, accessibility, methods and social context | HCI design → research/evaluation |
+| [T08 Scientific computing](T08-scientific.md) | Numerical methods, simulation and reproducibility | Math → numerical methods → parallel/scientific computing |
+| [T09 LLMs and language models](T09-llms.md) | Language-model data, architecture, training, evaluation and inference | ML foundations → Stanford CS336 → research |
+| [T10 AI reasoning and planning](T10-classical-ai.md) | Search, logic, planning and decision systems | Discrete math/probability → AI methods → research |
+| [T11 Reinforcement learning](T11-reinforcement-learning.md) | Sequential decisions, control and policy evaluation | Probability/optimization → RL methods → research |
 
-The first eight tracks cover broad CS areas. AI is now split into four independently scored tracks: T05, T09, T10 and T11. Add further specializations when an area becomes a sustained interest. Parent labels such as AI are organizational only and receive no combined score. Each specialization gets its own competencies, courses, books, milestones and assessment record. A primary track and a complementary track can form a master's-style depth plan.
+## Adding a track
+
+Create a new track when an area becomes a sustained interest. Give it a distinct score, competencies, prerequisite path, course sources, books, milestones and a bounded research campaign. Connect it to related tracks without merging scores. Possible future specializations include natural language processing, computer vision, robotics, databases, and programming-language theory if you want them separated further.
+
+Course examples and references are collected in [course pathways](course-pathways.md). Competencies are listed in the [competency map](competency-map.md). Score interpretation is in the [grading model](grading-model.md).
