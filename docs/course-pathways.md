@@ -31,7 +31,7 @@ Reviewed 2026-12-24. These are a self-study sequence assembled from public unive
 
 - [MS breadth areas](https://www.cs.stanford.edu/ms-requirements-breadth) span formal foundations, learning and modeling, systems, and people and society.
 - [MS specializations](https://www.cs.stanford.edu/masters-specializations) list sample courses for AI, security, HCI, information management, software theory, systems and theoretical CS.
-- [CS course schedules](https://www.cs.stanford.edu/academics/courses-schedule-autumn) offer current term examples. A published schedule can change.
+- [CS course schedules](https://www.cs.stanford.edu/academics/courses-schedule-autumn) offer current term examples. A published schedule can change.\n- [CS336 Language Modeling from Scratch](https://cs336.stanford.edu/) has public course materials and previous offerings. [CS221 AI Principles and Techniques](https://stanford-cs221.github.io/) provides AI foundations.
 
 ### Carnegie Mellon
 
