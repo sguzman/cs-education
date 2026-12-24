@@ -13,8 +13,10 @@ This map defines the domains whose scores are kept separate. The initial broad a
 | T10 AI reasoning and planning | Search and heuristics; logic and knowledge representation; constraint satisfaction and planning; decision-making under uncertainty; multi-agent reasoning and evaluation |
 | T11 Reinforcement learning | MDPs and return; dynamic programming and value functions; model-free prediction and control; exploration and policy optimization; offline evaluation and experimental design |
 | T12 Type theory | Lambda calculus; typing judgments and normalization; type soundness and metatheory; polymorphism and type constructors; dependent types and proof assistants |
+| T13 Ethics and technology | Ethical reasoning; professional codes and duties; stakeholder and harm analysis; applied technology cases; governance, policy and responsible deployment |
+| T14 UX and UI design | User goals and information architecture; interaction patterns and feedback; visual hierarchy and design systems; prototyping and iteration; usability and accessible interface evaluation |
 | T06 Security and privacy | Security models and threat analysis; systems and network security; cryptographic foundations; privacy and data protection; secure design and usable security |
-| T07 Human-computer interaction | Human perception and interaction; interface design and evaluation; accessibility and inclusive design; qualitative and quantitative user research; socio-technical context and responsible study practice |
+| T07 HCI research and human factors | Human perception and interaction; interface design and evaluation; accessibility and inclusive design; qualitative and quantitative user research; socio-technical context and responsible study practice |
 | T08 Scientific computing | Linear algebra and numerical representations; numerical stability and error; numerical linear algebra; optimization and simulation; scientific reproducibility and uncertainty |
 
 ## Coverage rules
@@ -23,4 +25,4 @@ Keep a score for each competency. Never fill missing scores with a track average
 
 ## Map status
 
-Twelve scored tracks are defined. The AI subtracks are distinct so one broad AI score cannot hide differences between machine learning, LLMs, reasoning/planning and reinforcement learning. Competency lists are initial proposals and can be refined. No individual competency has been assessed yet.
+Fourteen scored tracks are defined. HCI research and human factors (T07) is separated from practical UX/UI design (T14). Ethics and technology (T13) has its own case-based competencies and score. The AI subtracks are distinct so one broad AI score cannot hide differences between machine learning, LLMs, reasoning/planning and reinforcement learning. Competency lists are initial proposals and can be refined. No individual competency has been assessed yet.
