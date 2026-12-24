@@ -22,9 +22,40 @@ These are scored specializations, not a closed list. The first eight cover broad
 | [T16 Haskell](T16-haskell.md) | Functional programming, evaluation and tooling | Language foundations → library and runtime study |
 | [T17 Rust](T17-rust.md) | Ownership, systems programming and concurrency | Rust foundations → advanced APIs and systems |
 | [T18 Nix ecosystem](T18-nix.md) | Reproducible builds, modules and system configuration | Nix language → flakes and modules → packaging |
+| [T19 Measurement and vectors](T19-measurement-vectors.md) | Measurement and vectors | [C28](../campaigns/physics-and-genetics.md#c28) |
+| [T20 Kinematics](T20-kinematics.md) | Kinematics | [C29](../campaigns/physics-and-genetics.md#c29) |
+| [T21 Newtonian dynamics](T21-newtonian-dynamics.md) | Newtonian dynamics | [C30](../campaigns/physics-and-genetics.md#c30) |
+| [T22 Work and energy](T22-work-energy.md) | Work and energy | [C31](../campaigns/physics-and-genetics.md#c31) |
+| [T23 Momentum and collisions](T23-momentum-collisions.md) | Momentum and collisions | [C32](../campaigns/physics-and-genetics.md#c32) |
+| [T24 Rotation and angular momentum](T24-rotational-mechanics.md) | Rotation and angular momentum | [C33](../campaigns/physics-and-genetics.md#c33) |
+| [T25 Statics and elasticity](T25-statics-elasticity.md) | Statics and elasticity | [C34](../campaigns/physics-and-genetics.md#c34) |
+| [T26 Gravitation](T26-gravitation.md) | Gravitation | [C35](../campaigns/physics-and-genetics.md#c35) |
+| [T27 Fluid mechanics](T27-fluid-mechanics.md) | Fluid mechanics | [C36](../campaigns/physics-and-genetics.md#c36) |
+| [T28 Oscillations](T28-oscillations.md) | Oscillations | [C37](../campaigns/physics-and-genetics.md#c37) |
+| [T29 Waves and acoustics](T29-waves-acoustics.md) | Waves and acoustics | [C38](../campaigns/physics-and-genetics.md#c38) |
+| [T30 Temperature and heat](T30-temperature-heat.md) | Temperature and heat | [C39](../campaigns/physics-and-genetics.md#c39) |
+| [T31 Kinetic theory of gases](T31-kinetic-theory.md) | Kinetic theory of gases | [C40](../campaigns/physics-and-genetics.md#c40) |
+| [T32 Thermodynamics](T32-thermodynamics.md) | Thermodynamics | [C41](../campaigns/physics-and-genetics.md#c41) |
+| [T33 Electrostatics](T33-electrostatics.md) | Electrostatics | [C42](../campaigns/physics-and-genetics.md#c42) |
+| [T34 Capacitance and dielectrics](T34-capacitance.md) | Capacitance and dielectrics | [C43](../campaigns/physics-and-genetics.md#c43) |
+| [T35 Current and DC circuits](T35-dc-circuits.md) | Current and DC circuits | [C44](../campaigns/physics-and-genetics.md#c44) |
+| [T36 Magnetic forces and fields](T36-magnetic-fields.md) | Magnetic forces and fields | [C45](../campaigns/physics-and-genetics.md#c45) |
+| [T37 Induction and inductance](T37-induction.md) | Induction and inductance | [C46](../campaigns/physics-and-genetics.md#c46) |
+| [T38 Alternating-current circuits](T38-ac-circuits.md) | Alternating-current circuits | [C47](../campaigns/physics-and-genetics.md#c47) |
+| [T39 Electromagnetic waves](T39-electromagnetic-waves.md) | Electromagnetic waves | [C48](../campaigns/physics-and-genetics.md#c48) |
+| [T40 Geometric optics](T40-geometric-optics.md) | Geometric optics | [C49](../campaigns/physics-and-genetics.md#c49) |
+| [T41 Wave optics](T41-wave-optics.md) | Wave optics | [C50](../campaigns/physics-and-genetics.md#c50) |
+| [T42 Special relativity](T42-relativity.md) | Special relativity | [C51](../campaigns/physics-and-genetics.md#c51) |
+| [T43 Quantum physics](T43-quantum-physics.md) | Quantum physics | [C52](../campaigns/physics-and-genetics.md#c52) |
+| [T44 Atomic physics](T44-atomic-physics.md) | Atomic physics | [C53](../campaigns/physics-and-genetics.md#c53) |
+| [T45 Condensed matter physics](T45-condensed-matter.md) | Condensed matter physics | [C54](../campaigns/physics-and-genetics.md#c54) |
+| [T46 Nuclear physics](T46-nuclear-physics.md) | Nuclear physics | [C55](../campaigns/physics-and-genetics.md#c55) |
+| [T47 Particle physics](T47-particle-physics.md) | Particle physics | [C56](../campaigns/physics-and-genetics.md#c56) |
+| [T48 Cosmology](T48-cosmology.md) | Cosmology | [C57](../campaigns/physics-and-genetics.md#c57) |
+| [T49 Genetics](T49-genetics.md) | Genetics | [C58](../campaigns/physics-and-genetics.md#c58) |
 
 ## Adding a track
 
-Create a new track when an area becomes a sustained interest. Give it a distinct score, competencies, prerequisite path, course sources, books, milestones and a bounded research campaign. Connect it to related tracks without merging scores. Possible future specializations include natural language processing, computer vision and robotics if you want them separated further. Mathematics and physics are possible future subject areas.
+Create a new track when an area becomes a sustained interest. Give it a distinct score, competencies, prerequisite path, course sources, books, milestones and a bounded research campaign. Connect it to related tracks without merging scores. Possible future specializations include natural language processing, computer vision and robotics if you want them separated further. Physics and genetics now have dedicated tracks. Mathematics remains open for expansion.
 
 Course examples and references are collected in [course pathways](course-pathways.md). Competencies are listed in the [competency map](competency-map.md). Score interpretation is in the [grading model](grading-model.md).
