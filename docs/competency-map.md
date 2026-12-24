@@ -18,7 +18,6 @@ This map defines the domains whose scores are kept separate. The initial broad a
 | T06 Security and privacy | Security models and threat analysis; systems and network security; cryptographic foundations; privacy and data protection; secure design and usable security |
 | T07 HCI research and human factors | Human perception and interaction; interface design and evaluation; accessibility and inclusive design; qualitative and quantitative user research; socio-technical context and responsible study practice |
 | T08 Scientific computing | Linear algebra and numerical representations; numerical stability and error; numerical linear algebra; optimization and simulation; scientific reproducibility and uncertainty |
-
 | T15 Category theory | Categories and morphisms; functors and natural transformations; limits and colimits; representability and Yoneda; adjunctions and monads |
 
 ## Coverage rules
