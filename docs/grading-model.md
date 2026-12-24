@@ -2,6 +2,8 @@
 
 This is the grading model for later assessments. It is a proposed learning rubric, not an accredited grade or a validated psychometric test.
 
+See [proficiency milestones](proficiency-milestones.md) for track-specific knowledge targets at each grade band.
+
 ## Separate scores
 
 Maintain a score from 0 to 100 for each competency in the [competency map](competency-map.md). Each track score is the equal-weight mean of its competency scores only after every core competency has a reportable score. Always display all competency scores alongside the track score. Never let strengths in one competency conceal a gap in another.
