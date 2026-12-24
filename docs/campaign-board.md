@@ -34,3 +34,12 @@ Choose campaigns during C03. These are alternatives and can be pursued independe
 | [C15 · Defensive system design](../campaigns/C15-security.md) | Planned |
 | [C16 · Accessible interaction](../campaigns/C16-hci.md) | Planned |
 | [C17 · Numerical stability](../campaigns/C17-scientific.md) | Planned |
+
+
+## AI specialization campaigns
+
+| Campaign | State | Dependency | Evidence |
+| --- | --- | --- | --- |
+| [C18 LLM training and evaluation](../campaigns/C18-llms.md) | Planned | T05 foundations | None recorded |
+| [C19 AI reasoning and planning](../campaigns/C19-ai-reasoning.md) | Planned | Discrete math and probability | None recorded |
+| [C20 reinforcement learning](../campaigns/C20-reinforcement-learning.md) | Planned | T05 foundations and probability | None recorded |
