@@ -1,6 +1,6 @@
 # Competency map
 
-This map defines the domains whose scores are kept separate. The initial broad areas are joined by four AI-related specializations, a separate type-theory track, an ethics track, a UX/UI design track, and a category-theory track. AI is a family label, not one score. Add tracks when an area becomes a sustained interest. Course pathways are mapped as curated starting points. Question banks are still to be built and reviewed.
+This map defines the domains whose scores are kept separate. The initial broad areas are joined by four AI-related specializations, a separate type-theory track, an ethics track, a UX/UI design track, and a category-theory track. AI is a family label, not one score. Add tracks when an area becomes a sustained interest. Course pathways are mapped as curated starting points. Draft screening questions exist in the [assessment bank](../assessments/README.md). Application and retention forms still need development and review.
 
 | Track | Competencies to assess |
 | --- | --- |
