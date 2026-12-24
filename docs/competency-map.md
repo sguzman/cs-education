@@ -19,6 +19,9 @@ This map defines the domains whose scores are kept separate. The initial broad a
 | T07 HCI research and human factors | Human perception and interaction; interface design and evaluation; accessibility and inclusive design; qualitative and quantitative user research; socio-technical context and responsible study practice |
 | T08 Scientific computing | Linear algebra and numerical representations; numerical stability and error; numerical linear algebra; optimization and simulation; scientific reproducibility and uncertainty |
 | T15 Category theory | Categories and morphisms; functors and natural transformations; limits and colimits; representability and Yoneda; adjunctions and monads |
+| T16 Haskell | Pure functions and data types; type inference and classes; laziness and strictness; IO and concurrency; GHC, Cabal and testing |
+| T17 Rust | Ownership and lifetimes; traits and errors; crates and Cargo; concurrency and async; unsafe invariants and performance |
+| T18 Nix ecosystem | Expressions and evaluation; derivations and the store; flakes and locking; modules and overlays; NixOS, Home Manager and packaging |
 
 ## Coverage rules
 
@@ -26,4 +29,4 @@ Keep a score for each competency. Never fill missing scores with a track average
 
 ## Map status
 
-Fifteen scored tracks are defined. HCI research and human factors (T07) is separated from practical UX/UI design (T14). Ethics and technology (T13) has its own case-based competencies and score. The AI subtracks are distinct so one broad AI score cannot hide differences between machine learning, LLMs, reasoning/planning and reinforcement learning. Competency lists are initial proposals and can be refined. No individual competency has been assessed yet.
+Eighteen scored tracks are defined, including Haskell, Rust and Nix. HCI research and human factors (T07) is separated from practical UX/UI design (T14). Ethics and technology (T13) has its own case-based competencies and score. The AI subtracks are distinct so one broad AI score cannot hide differences between machine learning, LLMs, reasoning/planning and reinforcement learning. Competency lists are initial proposals and can be refined. No individual competency has been assessed yet.
