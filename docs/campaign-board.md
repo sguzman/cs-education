@@ -43,9 +43,7 @@ Choose campaigns during C03. These are alternatives and can be pursued independe
 | [C18 LLM training and evaluation](../campaigns/C18-llms.md) | Planned | T05 foundations | None recorded |
 | [C19 AI reasoning and planning](../campaigns/C19-ai-reasoning.md) | Planned | Discrete math and probability | None recorded |
 | [C20 reinforcement learning](../campaigns/C20-reinforcement-learning.md) | Planned | T05 foundations and probability | None recorded |
-
 | [C21 Type theory foundations](../campaigns/C21-type-theory.md) | Planned | Proof skills and programming fundamentals | None recorded |
-
 | [C22 UX/UI redesign](../campaigns/C22-ux-ui.md) | Planned | Basic programming or design-tool familiarity | None recorded |
 | [C23 Technology ethics casebook](../campaigns/C23-ethics.md) | Planned | None | None recorded |
 | [C24 Category theory in semantics](../campaigns/C24-category-theory.md) | Planned | Sets, functions, proofs and programming-language semantics | None recorded |
