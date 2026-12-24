@@ -43,3 +43,5 @@ Choose campaigns during C03. These are alternatives and can be pursued independe
 | [C18 LLM training and evaluation](../campaigns/C18-llms.md) | Planned | T05 foundations | None recorded |
 | [C19 AI reasoning and planning](../campaigns/C19-ai-reasoning.md) | Planned | Discrete math and probability | None recorded |
 | [C20 reinforcement learning](../campaigns/C20-reinforcement-learning.md) | Planned | T05 foundations and probability | None recorded |
+
+| [C21 Type theory foundations](../campaigns/C21-type-theory.md) | Planned | Proof skills and programming fundamentals | None recorded |
