@@ -1,25 +1,35 @@
-# T03 · Languages and verification
+# Languages and verification
 
 Status: proposed
 
-## Preparation
+## Competencies
 
-Logic, data structures and programming. Confirm prerequisites with [C01](../campaigns/C01-baseline.md).
+Assess each competency separately. A missing score stays not yet assessed. See the [competency map](competency-map.md) and [grading model](grading-model.md).
 
-## Study sequence
+- Programming language semantics
+- type systems and type safety
+- compiler construction and optimization
+- logic and program verification
+- language implementation and runtime systems
 
-Develop operational semantics, type checking, compiler IR and verification arguments.
+## Course sequence
 
-Reference [CMU compiler design](https://www.cs.cmu.edu/~15411/). Suggested books are listed in the [catalog](../reading/books.md) under B005, B004.
+Prerequisite repair → Stanford CS143 or CMU 15-411 → Stanford CS242 or Cornell CS6110 → typed-language project with proof or systematic tests. The [course pathway index](course-pathways.md) links to the current and archived official material. Course access and prerequisites vary.
 
-## Research direction
+## Recommended books
 
-Which type-system restriction rules out a class of runtime errors?
+B004, B005 in the [book catalog](../reading/books.md). Read the chapters relevant to the current course unit. The catalog is a curated starting point. Not every title has been independently edition-checked yet.
 
-## Exit evidence
+## Milestones
 
-Complete representative advanced exercises with explanations, produce a substantial implementation or study, and write a report comparing the result against a baseline. Set concrete acceptance criteria when opening a depth campaign. Record limitations and unresolved questions.
+1. **Prerequisites** — meet prerequisite outcomes through screening checks or targeted review.
+2. **Graduate breadth** — complete core topics with practice questions and course assignments where available.
+3. **Depth** — finish the advanced course material and score at least 80 on delayed checks for selected core competencies.
+4. **Research** — complete [C12 · C12 Type systems and interpreters](../campaigns/C12-languages.md), including its artifact and limitations report.
+5. **Maintenance** — revisit a sample after a delay and record retention separately.
 
-## Optional campaign
+### Completion evidence
 
-[C12 · Type systems and interpreters](../campaigns/C12-languages.md) develops this track through a bounded investigation.
+A small language specification; interpreter and type checker; tests for accepted and rejected programs; a soundness argument or explicit gap report.
+
+A high multiple-choice score supports the knowledge milestone. Research completion also needs the artifact evidence above.
