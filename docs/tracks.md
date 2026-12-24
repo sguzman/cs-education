@@ -63,6 +63,7 @@ These are scored specializations, not a closed list. The first eight cover broad
 | [T57 Computational physics](T57-computational-physics.md) | Computational physics | [C66](../campaigns/advanced-physics.md#c66) |
 | [T58 Experimental physics](T58-experimental-physics.md) | Experimental physics | [C67](../campaigns/advanced-physics.md#c67) |
 | [T59 Mathematical physics](T59-mathematical-physics.md) | Mathematical physics | [C68](../campaigns/advanced-physics.md#c68) |
+| [T60 Computational complexity theory](T60-computational-complexity.md) | Resource-bounded computation and lower bounds | [C69](../campaigns/C69-complexity.md) |
 
 ## Adding a track
 
