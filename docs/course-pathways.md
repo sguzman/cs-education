@@ -12,6 +12,7 @@ Reviewed 2026-12-24. These are a self-study sequence assembled from public unive
 | T09 LLMs and language models | Stanford CS229; Cornell CS3780/5780 | Stanford CS336 Language Modeling from Scratch | B008, B010, B021, B022 |
 | T10 AI reasoning and planning | Discrete math and probability | Stanford CS221; CMU 15-780 | B008, B023 |
 | T11 Reinforcement learning | Probability and optimization | Stanford CS229 RL module; Cornell CS6756 | B008, B010, B024 |\n| T12 Type theory | Proof and programming foundations | CMU 15-814 Types and Programming Languages | B005, B025, B026 |
+| T12 Type theory | Proof and programming foundations | CMU 15-814 Types and Programming Languages | B005, B025, B026 |
 | T06 Security and privacy | Stanford CS155; CMU 15-330 | Cornell CS5430; Stanford CS350S | B014, B015 |
 | T07 Human-computer interaction | Cornell INFO 3450; Stanford HCI specialization and CS147 | CMU 05-410/610 user-centered research and evaluation; MIT 6.831/6.813 interface design; Stanford CS347 | B016, B017 |
 | T08 Scientific computing | MIT 18.06 and 18.335J | Cornell CS4220/5223 and CS5220 | B013, B018, B019, B020 |
@@ -37,7 +38,8 @@ Reviewed 2026-12-24. These are a self-study sequence assembled from public unive
 ### Carnegie Mellon
 
 - [MSCS curriculum](https://www.csd.cs.cmu.edu/ms-in-computer-science-curriculum) calls for breadth across systems, theory and AI.
-- [15-814 types and programming languages](https://www.cs.cmu.edu/~janh/courses/814/26/) covers semantics, lambda calculus, type safety and propositions as types.\n- [15-411 compiler design](https://www.cs.cmu.edu/~15411/) covers compiler construction and language implementation.
+- [15-814 types and programming languages](https://www.cs.cmu.edu/~janh/courses/814/26/) covers semantics, lambda calculus, type safety and propositions as types.
+- [15-814 Types and Programming Languages](https://www.cs.cmu.edu/~janh/courses/814/26/) covers lambda calculus, semantics, type safety and propositions-as-types.\n- [15-411 compiler design](https://www.cs.cmu.edu/~15411/) covers compiler construction and language implementation.
 - [15-445/645 database systems](https://15445.courses.cs.cmu.edu/fall2026/syllabus.html) gives implementation outcomes and identifies the database textbook.
 
 ### MIT
