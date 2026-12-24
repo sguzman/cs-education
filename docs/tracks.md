@@ -19,8 +19,10 @@ These are scored specializations, not a closed list. The first eight cover broad
 | [T13 Ethics and technology](T13-ethics.md) | Professional duties, stakeholder harms, technology policy | Ethical frameworks → case analysis → decision memo |
 | [T14 UX and UI design](T14-ux-ui.md) | Interaction patterns, visual design, prototyping and usability | Design foundations → iterative prototype → evaluation |
 
+| [T15 Category theory](T15-category-theory.md) | Categories, functors, universal properties and adjunctions | Proof foundations → category theory → applications and research |
+
 ## Adding a track
 
-Create a new track when an area becomes a sustained interest. Give it a distinct score, competencies, prerequisite path, course sources, books, milestones and a bounded research campaign. Connect it to related tracks without merging scores. Possible future specializations include natural language processing, computer vision and robotics if you want them separated further.
+Create a new track when an area becomes a sustained interest. Give it a distinct score, competencies, prerequisite path, course sources, books, milestones and a bounded research campaign. Connect it to related tracks without merging scores. Possible future specializations include natural language processing, computer vision and robotics if you want them separated further. Mathematics and physics are possible future subject areas.
 
 Course examples and references are collected in [course pathways](course-pathways.md). Competencies are listed in the [competency map](competency-map.md). Score interpretation is in the [grading model](grading-model.md).
