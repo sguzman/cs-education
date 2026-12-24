@@ -1,29 +1,23 @@
 # University curriculum review
 
-Reviewed 2026-12-23. These are public program descriptions, not a claim of equivalence to the institutions' degrees. Requirements vary by year and program.
+Reviewed 2026-12-24 using official department and course pages. These programs inform the shape of this self-study. Their degree requirements apply to their enrolled students and are not credentials transferable to this plan.
 
-| Institution | Public evidence | Design implication |
-| --- | --- | --- |
-| Stanford | [MS requirements](https://www.cs.stanford.edu/masters-degree-requirements), [breadth](https://www.cs.stanford.edu/ms-requirements-breadth), [specializations](https://www.cs.stanford.edu/masters-specializations) | Combine breadth across formal foundations, learning/modeling, systems, and people/society with focused depth. |
-| Carnegie Mellon | [MS curriculum](https://www.csd.cs.cmu.edu/ms-in-computer-science-curriculum), [PhD](https://www.csd.cs.cmu.edu/academics/doctoral/phd-in-computer-science) | Tailor graduate coursework and make original research and scholarly communication explicit at the doctoral stage. |
-| MIT | [Graduate requirements](https://www.eecs.mit.edu/academics/graduate-programs/graduate-program-requirements/), [graduate research areas](https://www.eecs.mit.edu/academics/graduate-programs/graduate-research/) | Combine advanced subjects, research milestones and an original thesis with oral defense. MIT EECS's master's is embedded in its doctoral pathway. |
-| Cornell | [PhD academic planning](https://www.cs.cornell.edu/phd-computer-science/academic-planning), [PhD overview](https://www.cs.cornell.edu/phd-computer-science) | Use competency and breadth checks, a substantial software project, and a focused dissertation path. |
+| University | Master's structure | Doctoral structure | Design lesson for this program |
+| --- | --- | --- | --- |
+| Stanford | At least 45 CS MS units on an approved plan, including breadth, implementation, depth and electives. Breadth spans formal foundations, learning/modeling, systems, and people/society. | Separate research degree with its own milestones. | Assess breadth across distinct areas, then study a coherent depth track. Include implementation and people/society outcomes. |
+| Carnegie Mellon | MSCS requires qualifying coursework and breadth in systems, theory and AI. Its curriculum is flexible and usually coursework-focused. | PhD certifies broad CS knowledge, significant original research and scholarly communication. | Keep breadth visible while making research progression a separate stage. |
+| MIT EECS | The SM requires coursework and a thesis, and is generally earned within the doctoral pathway rather than as a terminal CS master's. | Milestone-based PhD, with research-area, subject and thesis milestones. | Separate coursework breadth from original research milestones. |
+| Cornell | MSCS combines advanced coursework with thesis research. | PhD uses competency, breadth, project, committee, examination and dissertation milestones. | Connect competency checks to a substantial project and a guided research plan. |
 
-## Course-level examples
+## Sources and verified examples
 
-- [MIT 6.854 advanced algorithms](https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2008/pages/lecture-notes/) provides archived graduate lecture notes.
-- [MIT 6.5840 distributed systems](https://pdos.csail.mit.edu/6.824/) combines papers, labs and exams on replication, consistency and fault tolerance.
-- [CMU 15-411 compiler design](https://www.cs.cmu.edu/~15411/) connects language semantics to implementation and optimization.
-- [Stanford CS229](https://cs229.stanford.edu/) covers supervised and unsupervised learning and learning theory. Some course documents require Stanford access.
-- [Stanford CS155](https://cs155.stanford.edu/) provides a security course reference.
-- [MIT numerical methods](https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/) provides a numerical computing reference.
+- Stanford [MS degree requirements](https://www.cs.stanford.edu/masters-degree-requirements), [breadth areas](https://www.cs.stanford.edu/ms-requirements-breadth), and [specializations with sample courses](https://www.cs.stanford.edu/masters-specializations).
+- CMU [MSCS curriculum](https://www.csd.cs.cmu.edu/ms-in-computer-science-curriculum) and [CS PhD description](https://www.csd.cs.cmu.edu/academics/doctoral/phd-in-computer-science).
+- MIT [EECS graduate requirements](https://www.eecs.mit.edu/academics/graduate-programs/graduate-program-requirements/) and [research areas](https://www.eecs.mit.edu/academics/graduate-programs/graduate-research/).
+- Cornell [MSCS planning](https://www.cs.cornell.edu/master-science-computer-science/academic-planning) and [CS PhD planning](https://www.cs.cornell.edu/phd-computer-science/academic-planning).
 
-Use public materials only when accessible. Archived courses may be dated. Review course versions before adopting assignments. Course references are guides for independently designed work.
+See [course pathways](course-pathways.md) for individual course and syllabus references organized by our eight tracks. Verified course examples include Stanford CS161/CS240/CS229/CS155; CMU 15-411/15-445/15-780; MIT 6.854J/6.5840/18.335J; and Cornell CS4820/CS4410/CS6110/CS6787/CS5430/CS5220.
 
-## Current research status
+## Research boundary
 
-This is a first-pass comparison of degree structures and a few course-level examples. It is not a complete curriculum survey. Courses are not yet mapped to each competency. Next research should gather current graduate syllabi from each university, capture prerequisites and learning outcomes, and compare overlaps for every subdomain in the competency map. Then attach readings to the specific course and competency they support.
-
-## Synthesis
-
-The shared core and optional depth draw on the breadth/depth pattern. The research stages add replication, reproducibility, original investigation and a defense. No institution has approved this plan. Additional university reviews can be added when they change a curriculum decision.
+The four institutions and their degree structures are now represented. This is a curated comparison, not a census of every course or an equivalence audit. Course-level pathways are linked to the eight domains, but no course sequence has been taken or graded here. Some links are archived, restricted or term-specific. HCI's multi-institution course comparison is thinner than the other domains. We can refine a pathway when an assigned resource is unavailable or a specific subdomain needs more depth.
