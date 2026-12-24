@@ -18,9 +18,9 @@ This is a starter shelf, not a completed reading plan. Several entries still nee
 | B012 | Introduction to the Theory of Computation, Sipser, 3rd ed. | T01 | Recommended | Unread | [Cengage](https://www.cengage.com/c/introduction-to-the-theory-of-computation-3e-sipser/9781133187790) |
 | B013 | Mathematics for Computer Science, Lehman, Leighton and Meyer | Shared | Core | Unread | [MIT course](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/) |
 | B014 | Security Engineering: A Guide to Building Dependable Distributed Systems, Anderson, 3rd ed. | T06 | Recommended | Unread | [Wiley](https://www.wiley.com/en-us/Security+Engineering%3A+A+Guide+to+Building+Dependable+Distributed+Systems%2C+3rd+Edition-p-9781119642787) |
-| B015 | Cryptography Engineering, Ferguson, Schneier and Kohno | T06 | Reference | Unread | Curator recommendation |
+| B015 | Cryptography Engineering: Design Principles and Practical Applications, Ferguson, Schneier and Kohno | T06 | Reference | Unread | [Wiley](https://onlinelibrary.wiley.com/doi/book/10.1002/9781118722367) |
 | B016 | Designing with the Mind in Mind, Johnson, 3rd ed. | T07 | Recommended | Unread | [Elsevier](https://shop.elsevier.com/books/designing-with-the-mind-in-mind/johnson/978-0-12-818202-4) |
-| B017 | Research Methods in Human-Computer Interaction, Lazar, Feng and Hochheiser | T07 | Recommended | Unread | Curator recommendation |
+| B017 | Research Methods in Human-Computer Interaction, Lazar, Feng and Hochheiser, 2nd ed. | T07 | Recommended | Unread | [Elsevier](https://www.educate.elsevier.com/book/details/9780128053904) |
 | B018 | Numerical Linear Algebra, Trefethen and Bau | T08 | Recommended | Unread | Curator recommendation |
 | B019 | Numerical Optimization, Nocedal and Wright, 2nd ed. | T08 | Reference | Unread | [Springer](https://link.springer.com/book/10.1007/978-0-387-40065-5) |
 | B020 | Introduction to Applied Mathematics, Strang | T08 | Reference | Unread | Curator recommendation |
