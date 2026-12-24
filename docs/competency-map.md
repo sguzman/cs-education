@@ -53,6 +53,16 @@ This map defines the domains whose scores are kept separate. The initial broad a
 | T47 Particle physics | Elementary particle classification; Interactions and mediators; Conservation laws; Quark and lepton families; Standard Model scope and open questions |
 | T48 Cosmology | Expansion and redshift; Hubble relation; Big Bang evidence; Dark matter and dark energy as models; Cosmic history and uncertainty |
 | T49 Genetics | Mendelian inheritance and pedigrees; Meiosis and chromosome inheritance; DNA replication and gene expression concepts; Linkage and recombination concepts; Population genetics and variation |
+| T50 Analytical mechanics | Variational principles; Generalized coordinates and constraints; Hamiltonian and canonical transformations; Noether symmetries and conservation; Perturbation theory and phase-space dynamics |
+| T51 General relativity | Tensor calculus and spacetime geometry; Geodesics and equivalence principle; Einstein field equations; Schwarzschild geometry and tests; Gravitational waves and cosmological metrics |
+| T52 Statistical mechanics | Microcanonical and canonical ensembles; Partition functions and thermodynamic potentials; Quantum statistics; Interacting systems and mean-field models; Fluctuations and limits of equilibrium models |
+| T53 Quantum field theory | Classical fields and action principles; Canonical quantization of free fields; Path integrals and correlation functions; Perturbation theory and scattering; Renormalization and symmetry concepts |
+| T54 Quantum information | Qubits and quantum measurement; Entanglement and composite systems; Quantum circuits and algorithms; Quantum channels and noise; Error correction and complexity basics |
+| T55 Astrophysics | Stellar structure and hydrostatic balance; Stellar evolution and energy sources; Radiation and observational inference; Galactic dynamics; Compact objects and dark matter models |
+| T56 Plasma physics | Collective behavior and plasma scales; Charged particle motion in fields; Fluid and magnetohydrodynamic models; Kinetic descriptions and distribution functions; Waves and stability |
+| T57 Computational physics | Numerical integration of dynamical systems; Discretization of PDEs; Stability, convergence and error; Monte Carlo methods and uncertainty; Reproducible simulation and verification |
+| T58 Experimental physics | Measurement design and calibration; Uncertainty propagation and systematic error; Statistical fitting and model comparison; Reproducible lab records and reporting; Experimental ethics and safety planning |
+| T59 Mathematical physics | Linear operators and eigenfunction expansions; Green's functions and boundary problems; Complex analysis and integral methods; Asymptotic and perturbation methods; Variational methods and symmetry |
 
 ## Coverage rules
 
@@ -60,4 +70,4 @@ Keep a score for each competency. Never fill missing scores with a track average
 
 ## Map status
 
-Forty-nine scored tracks are defined, including Haskell, Rust and Nix. HCI research and human factors (T07) is separated from practical UX/UI design (T14). Ethics and technology (T13) has its own case-based competencies and score. The AI subtracks are distinct so one broad AI score cannot hide differences between machine learning, LLMs, reasoning/planning and reinforcement learning. Competency lists are initial proposals and can be refined. No individual competency has been assessed yet.
+Fifty-nine scored tracks are defined, including Haskell, Rust and Nix. HCI research and human factors (T07) is separated from practical UX/UI design (T14). Ethics and technology (T13) has its own case-based competencies and score. The AI subtracks are distinct so one broad AI score cannot hide differences between machine learning, LLMs, reasoning/planning and reinforcement learning. Competency lists are initial proposals and can be refined. No individual competency has been assessed yet.
