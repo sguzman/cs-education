@@ -2,7 +2,7 @@
 
 ## What gets measured
 
-Each of the eight tracks has separate subdomain scores. Scores describe demonstrated performance on the question bank. They are not a single CS grade and they do not claim degree equivalence. Track pages list the domains; [competency map](competency-map.md) names them.
+Each scored track has separate subdomain scores. Scores describe demonstrated performance on the question bank. They are not a single CS grade and they do not claim degree equivalence. Track pages list the domains; [competency map](competency-map.md) names them.
 
 ## Multiple-choice checks
 
