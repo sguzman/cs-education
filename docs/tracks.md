@@ -18,7 +18,6 @@ These are scored specializations, not a closed list. The first eight cover broad
 | [T12 Type theory](T12-type-theory.md) | Lambda calculus, formal type systems and proof | Proof/programming foundations → CMU 15-814 → type-theory research |
 | [T13 Ethics and technology](T13-ethics.md) | Professional duties, stakeholder harms, technology policy | Ethical frameworks → case analysis → decision memo |
 | [T14 UX and UI design](T14-ux-ui.md) | Interaction patterns, visual design, prototyping and usability | Design foundations → iterative prototype → evaluation |
-
 | [T15 Category theory](T15-category-theory.md) | Categories, functors, universal properties and adjunctions | Proof foundations → category theory → applications and research |
 
 ## Adding a track
