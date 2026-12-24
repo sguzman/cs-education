@@ -12,7 +12,7 @@ An independent study catalog for computing, physics, and genetics, with room for
 - [Curriculum research](docs/university-review.md) — four university program structures.
 - [Course pathways](docs/course-pathways.md) — sequence by track with official syllabi.
 - [Grading model](docs/grading-model.md) — separate 100-point competency scores.
-- [Tracks](docs/tracks.md) — fifty-nine scored tracks, expandable with new specializations.
+- [Tracks](docs/tracks.md) — sixty scored tracks, expandable with new specializations.
 - [Competency map](docs/competency-map.md) — the separate skills to assess.
 - [Assessment screens](assessments/README.md) — optional rounds of up to 10 questions.
 - [Assessment session protocol](docs/assessment-sessions.md) — scoring and private records.
