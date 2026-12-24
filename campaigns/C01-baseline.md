@@ -7,6 +7,10 @@ Depends on: none
 
 Identify which undergraduate foundations need refreshing before graduate work.
 
+## Diagnostic worksheet
+
+Start with the [written diagnostic](../diagnostics/baseline.md). Attempt it before opening the [answer guide](../diagnostics/answer-guide.md). Record your own reasoning and gaps.
+
 ## Tasks
 
 - [ ] Inventory prior coursework and recent practice by topic. Avoid personal records in this public repository.
