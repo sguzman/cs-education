@@ -1,0 +1,986 @@
+{
+  "version": "screen-v0.1",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "T19-S01",
+      "track": "T19",
+      "competency": "SI units and dimensional analysis",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Check that both sides of an equation have compatible units.",
+      "options": [
+        "Dimensional scaling",
+        "Cross product",
+        "Vector components",
+        "Dimensional analysis"
+      ],
+      "source": "docs/T19-measurement-vectors.md"
+    },
+    {
+      "id": "T19-S02",
+      "track": "T19",
+      "competency": "Measurement uncertainty and significant figures",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Report a measured value with its estimated uncertainty.",
+      "options": [
+        "Vector components",
+        "Cross product",
+        "Dimensional scaling",
+        "Measurement uncertainty"
+      ],
+      "source": "docs/T19-measurement-vectors.md"
+    },
+    {
+      "id": "T19-S03",
+      "track": "T19",
+      "competency": "Vector components and coordinate systems",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Express a displacement along chosen coordinate axes.",
+      "options": [
+        "Measurement uncertainty",
+        "Cross product",
+        "Vector components",
+        "Dimensional analysis"
+      ],
+      "source": "docs/T19-measurement-vectors.md"
+    },
+    {
+      "id": "T19-S04",
+      "track": "T19",
+      "competency": "Dot and cross products",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Find a vector perpendicular to two given vectors.",
+      "options": [
+        "Dimensional analysis",
+        "Measurement uncertainty",
+        "Vector components",
+        "Cross product"
+      ],
+      "source": "docs/T19-measurement-vectors.md"
+    },
+    {
+      "id": "T19-S05",
+      "track": "T19",
+      "competency": "Dimensional checks of physical models",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Estimate how a physical quantity changes with characteristic length.",
+      "options": [
+        "Dimensional analysis",
+        "Dimensional scaling",
+        "Measurement uncertainty",
+        "Vector components"
+      ],
+      "source": "docs/T19-measurement-vectors.md"
+    },
+    {
+      "id": "T20-S01",
+      "track": "T20",
+      "competency": "Position, velocity and acceleration",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Differentiate position with respect to time.",
+      "options": [
+        "Circular kinematics",
+        "Acceleration",
+        "Projectile motion",
+        "Velocity"
+      ],
+      "source": "docs/T20-kinematics.md"
+    },
+    {
+      "id": "T20-S02",
+      "track": "T20",
+      "competency": "One-dimensional motion graphs",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Differentiate velocity with respect to time.",
+      "options": [
+        "Acceleration",
+        "Velocity",
+        "Circular kinematics",
+        "Projectile motion"
+      ],
+      "source": "docs/T20-kinematics.md"
+    },
+    {
+      "id": "T20-S03",
+      "track": "T20",
+      "competency": "Projectile motion",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Model a launched object under gravity with drag neglected.",
+      "options": [
+        "Circular kinematics",
+        "Velocity",
+        "Projectile motion",
+        "Relative velocity"
+      ],
+      "source": "docs/T20-kinematics.md"
+    },
+    {
+      "id": "T20-S04",
+      "track": "T20",
+      "competency": "Relative velocity",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Compare motion as seen from two moving frames.",
+      "options": [
+        "Circular kinematics",
+        "Projectile motion",
+        "Acceleration",
+        "Relative velocity"
+      ],
+      "source": "docs/T20-kinematics.md"
+    },
+    {
+      "id": "T20-S05",
+      "track": "T20",
+      "competency": "Circular kinematics",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Find inward acceleration for motion around a circle.",
+      "options": [
+        "Velocity",
+        "Projectile motion",
+        "Circular kinematics",
+        "Relative velocity"
+      ],
+      "source": "docs/T20-kinematics.md"
+    },
+    {
+      "id": "T21-S01",
+      "track": "T21",
+      "competency": "Newton's laws and inertial frames",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Relate net force to mass times acceleration.",
+      "options": [
+        "Newton's second law",
+        "Coupled equations",
+        "Friction",
+        "Free-body diagram"
+      ],
+      "source": "docs/T21-newtonian-dynamics.md"
+    },
+    {
+      "id": "T21-S02",
+      "track": "T21",
+      "competency": "Free-body diagrams",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Draw the external forces acting on a selected object.",
+      "options": [
+        "Friction",
+        "Centripetal acceleration",
+        "Newton's second law",
+        "Free-body diagram"
+      ],
+      "source": "docs/T21-newtonian-dynamics.md"
+    },
+    {
+      "id": "T21-S03",
+      "track": "T21",
+      "competency": "Friction and contact forces",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Model the tangential contact force opposing relative sliding.",
+      "options": [
+        "Newton's second law",
+        "Coupled equations",
+        "Free-body diagram",
+        "Friction"
+      ],
+      "source": "docs/T21-newtonian-dynamics.md"
+    },
+    {
+      "id": "T21-S04",
+      "track": "T21",
+      "competency": "Circular motion and constraints",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Identify the acceleration toward the center of a circular path.",
+      "options": [
+        "Friction",
+        "Centripetal acceleration",
+        "Newton's second law",
+        "Free-body diagram"
+      ],
+      "source": "docs/T21-newtonian-dynamics.md"
+    },
+    {
+      "id": "T21-S05",
+      "track": "T21",
+      "competency": "Coupled force equations",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Solve for the accelerations of connected masses.",
+      "options": [
+        "Newton's second law",
+        "Coupled equations",
+        "Friction",
+        "Free-body diagram"
+      ],
+      "source": "docs/T21-newtonian-dynamics.md"
+    },
+    {
+      "id": "T22-S01",
+      "track": "T22",
+      "competency": "Work by variable forces",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Calculate work by integrating force along a path.",
+      "options": [
+        "Power",
+        "Potential energy",
+        "Work integral",
+        "Work-energy theorem"
+      ],
+      "source": "docs/T22-work-energy.md"
+    },
+    {
+      "id": "T22-S02",
+      "track": "T22",
+      "competency": "Kinetic energy theorem",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Relate net work to a change in kinetic energy.",
+      "options": [
+        "Work-energy theorem",
+        "Work integral",
+        "Energy balance",
+        "Potential energy"
+      ],
+      "source": "docs/T22-work-energy.md"
+    },
+    {
+      "id": "T22-S03",
+      "track": "T22",
+      "competency": "Conservative forces and potential",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe stored energy associated with a conservative force.",
+      "options": [
+        "Power",
+        "Work integral",
+        "Work-energy theorem",
+        "Potential energy"
+      ],
+      "source": "docs/T22-work-energy.md"
+    },
+    {
+      "id": "T22-S04",
+      "track": "T22",
+      "competency": "Energy conservation and nonconservative work",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Include dissipative work when tracking total mechanical energy.",
+      "options": [
+        "Potential energy",
+        "Power",
+        "Energy balance",
+        "Work integral"
+      ],
+      "source": "docs/T22-work-energy.md"
+    },
+    {
+      "id": "T22-S05",
+      "track": "T22",
+      "competency": "Power and energy diagrams",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Measure the rate of doing work.",
+      "options": [
+        "Work integral",
+        "Energy balance",
+        "Potential energy",
+        "Power"
+      ],
+      "source": "docs/T22-work-energy.md"
+    },
+    {
+      "id": "T23-S01",
+      "track": "T23",
+      "competency": "Linear momentum and impulse",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Integrate force over time to find change in momentum.",
+      "options": [
+        "Variable-mass motion",
+        "Momentum conservation",
+        "Impulse",
+        "Inelastic collision"
+      ],
+      "source": "docs/T23-momentum-collisions.md"
+    },
+    {
+      "id": "T23-S02",
+      "track": "T23",
+      "competency": "Conservation in isolated systems",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Track total momentum of an isolated system.",
+      "options": [
+        "Center of mass",
+        "Momentum conservation",
+        "Inelastic collision",
+        "Impulse"
+      ],
+      "source": "docs/T23-momentum-collisions.md"
+    },
+    {
+      "id": "T23-S03",
+      "track": "T23",
+      "competency": "Elastic and inelastic collisions",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Identify a collision where kinetic energy is not conserved.",
+      "options": [
+        "Variable-mass motion",
+        "Center of mass",
+        "Momentum conservation",
+        "Inelastic collision"
+      ],
+      "source": "docs/T23-momentum-collisions.md"
+    },
+    {
+      "id": "T23-S04",
+      "track": "T23",
+      "competency": "Center of mass",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Compute the mass-weighted position of a system.",
+      "options": [
+        "Variable-mass motion",
+        "Inelastic collision",
+        "Impulse",
+        "Center of mass"
+      ],
+      "source": "docs/T23-momentum-collisions.md"
+    },
+    {
+      "id": "T23-S05",
+      "track": "T23",
+      "competency": "Variable-mass systems",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Account for momentum carried away by expelled mass.",
+      "options": [
+        "Momentum conservation",
+        "Variable-mass motion",
+        "Impulse",
+        "Inelastic collision"
+      ],
+      "source": "docs/T23-momentum-collisions.md"
+    },
+    {
+      "id": "T24-S01",
+      "track": "T24",
+      "competency": "Angular kinematics and torque",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Compute the turning effect of a force about an axis.",
+      "options": [
+        "Gyroscopic precession",
+        "Moment of inertia",
+        "Angular momentum",
+        "Torque"
+      ],
+      "source": "docs/T24-rotational-mechanics.md"
+    },
+    {
+      "id": "T24-S02",
+      "track": "T24",
+      "competency": "Moment of inertia",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Measure resistance to angular acceleration about an axis.",
+      "options": [
+        "Angular momentum",
+        "Moment of inertia",
+        "Gyroscopic precession",
+        "Rolling without slipping"
+      ],
+      "source": "docs/T24-rotational-mechanics.md"
+    },
+    {
+      "id": "T24-S03",
+      "track": "T24",
+      "competency": "Rotational kinetic energy and rolling",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Relate translational speed to angular speed and radius.",
+      "options": [
+        "Gyroscopic precession",
+        "Angular momentum",
+        "Torque",
+        "Rolling without slipping"
+      ],
+      "source": "docs/T24-rotational-mechanics.md"
+    },
+    {
+      "id": "T24-S04",
+      "track": "T24",
+      "competency": "Angular momentum conservation",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Identify the conserved rotational quantity when external torque vanishes.",
+      "options": [
+        "Gyroscopic precession",
+        "Moment of inertia",
+        "Angular momentum",
+        "Torque"
+      ],
+      "source": "docs/T24-rotational-mechanics.md"
+    },
+    {
+      "id": "T24-S05",
+      "track": "T24",
+      "competency": "Gyroscopic motion",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Explain the slow change in direction of a spinning axis.",
+      "options": [
+        "Gyroscopic precession",
+        "Torque",
+        "Moment of inertia",
+        "Rolling without slipping"
+      ],
+      "source": "docs/T24-rotational-mechanics.md"
+    },
+    {
+      "id": "T25-S01",
+      "track": "T25",
+      "competency": "Force and torque equilibrium",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Require both net force and net torque to vanish.",
+      "options": [
+        "Stress",
+        "Stability",
+        "Young's modulus",
+        "Static equilibrium"
+      ],
+      "source": "docs/T25-statics-elasticity.md"
+    },
+    {
+      "id": "T25-S02",
+      "track": "T25",
+      "competency": "Center of gravity and stability",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Use the center of gravity and support area to assess tipping.",
+      "options": [
+        "Static equilibrium",
+        "Stability",
+        "Young's modulus",
+        "Stress"
+      ],
+      "source": "docs/T25-statics-elasticity.md"
+    },
+    {
+      "id": "T25-S03",
+      "track": "T25",
+      "competency": "Stress and strain",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Compute force per cross-sectional area.",
+      "options": [
+        "Static equilibrium",
+        "Strain",
+        "Stress",
+        "Young's modulus"
+      ],
+      "source": "docs/T25-statics-elasticity.md"
+    },
+    {
+      "id": "T25-S04",
+      "track": "T25",
+      "competency": "Elastic moduli",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Compute fractional change in length.",
+      "options": [
+        "Strain",
+        "Young's modulus",
+        "Stress",
+        "Static equilibrium"
+      ],
+      "source": "docs/T25-statics-elasticity.md"
+    },
+    {
+      "id": "T25-S05",
+      "track": "T25",
+      "competency": "Elastic deformation and model limits",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Relate axial stress to small longitudinal strain.",
+      "options": [
+        "Static equilibrium",
+        "Stability",
+        "Strain",
+        "Young's modulus"
+      ],
+      "source": "docs/T25-statics-elasticity.md"
+    },
+    {
+      "id": "T26-S01",
+      "track": "T26",
+      "competency": "Newtonian gravitational fields",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe gravitational force per unit test mass.",
+      "options": [
+        "Orbital energy",
+        "Escape velocity",
+        "Gravitational potential",
+        "Gravitational field"
+      ],
+      "source": "docs/T26-gravitation.md"
+    },
+    {
+      "id": "T26-S02",
+      "track": "T26",
+      "competency": "Gravitational potential",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Express potential energy per unit mass.",
+      "options": [
+        "Escape velocity",
+        "Orbital energy",
+        "Gravitational field",
+        "Gravitational potential"
+      ],
+      "source": "docs/T26-gravitation.md"
+    },
+    {
+      "id": "T26-S03",
+      "track": "T26",
+      "competency": "Orbital energy",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Use kinetic and potential energy to classify a bound orbit.",
+      "options": [
+        "Gravitational potential",
+        "Gravitational field",
+        "Orbital energy",
+        "Kepler's laws"
+      ],
+      "source": "docs/T26-gravitation.md"
+    },
+    {
+      "id": "T26-S04",
+      "track": "T26",
+      "competency": "Kepler's laws",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Relate orbital period and semimajor axis for a fixed central mass.",
+      "options": [
+        "Kepler's laws",
+        "Escape velocity",
+        "Orbital energy",
+        "Gravitational potential"
+      ],
+      "source": "docs/T26-gravitation.md"
+    },
+    {
+      "id": "T26-S05",
+      "track": "T26",
+      "competency": "Escape velocity and orbital transfers",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Find the minimum launch speed for an unpowered escape in an ideal model.",
+      "options": [
+        "Escape velocity",
+        "Orbital energy",
+        "Gravitational potential",
+        "Kepler's laws"
+      ],
+      "source": "docs/T26-gravitation.md"
+    },
+    {
+      "id": "T27-S01",
+      "track": "T27",
+      "competency": "Pressure and density",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Compute normal force per unit area in a fluid.",
+      "options": [
+        "Buoyancy",
+        "Viscosity",
+        "Continuity",
+        "Pressure"
+      ],
+      "source": "docs/T27-fluid-mechanics.md"
+    },
+    {
+      "id": "T27-S02",
+      "track": "T27",
+      "competency": "Buoyancy",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Explain the upward force equal to displaced fluid weight.",
+      "options": [
+        "Bernoulli equation",
+        "Pressure",
+        "Viscosity",
+        "Buoyancy"
+      ],
+      "source": "docs/T27-fluid-mechanics.md"
+    },
+    {
+      "id": "T27-S03",
+      "track": "T27",
+      "competency": "Continuity",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Relate flow rates through different cross sections.",
+      "options": [
+        "Continuity",
+        "Viscosity",
+        "Pressure",
+        "Buoyancy"
+      ],
+      "source": "docs/T27-fluid-mechanics.md"
+    },
+    {
+      "id": "T27-S04",
+      "track": "T27",
+      "competency": "Bernoulli's equation and assumptions",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Relate pressure, speed and height along an ideal steady streamline.",
+      "options": [
+        "Continuity",
+        "Bernoulli equation",
+        "Viscosity",
+        "Buoyancy"
+      ],
+      "source": "docs/T27-fluid-mechanics.md"
+    },
+    {
+      "id": "T27-S05",
+      "track": "T27",
+      "competency": "Viscosity and flow regimes",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe resistance to relative motion between fluid layers.",
+      "options": [
+        "Buoyancy",
+        "Viscosity",
+        "Pressure",
+        "Bernoulli equation"
+      ],
+      "source": "docs/T27-fluid-mechanics.md"
+    },
+    {
+      "id": "T28-S01",
+      "track": "T28",
+      "competency": "Simple harmonic motion",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Model motion with acceleration proportional to negative displacement.",
+      "options": [
+        "Oscillator energy",
+        "Phase response",
+        "Simple harmonic motion",
+        "Damping"
+      ],
+      "source": "docs/T28-oscillations.md"
+    },
+    {
+      "id": "T28-S02",
+      "track": "T28",
+      "competency": "Energy in oscillation",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Track exchange between kinetic and spring potential energy.",
+      "options": [
+        "Oscillator energy",
+        "Phase response",
+        "Simple harmonic motion",
+        "Resonance"
+      ],
+      "source": "docs/T28-oscillations.md"
+    },
+    {
+      "id": "T28-S03",
+      "track": "T28",
+      "competency": "Damping",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe decay of oscillation amplitude over time.",
+      "options": [
+        "Damping",
+        "Oscillator energy",
+        "Phase response",
+        "Simple harmonic motion"
+      ],
+      "source": "docs/T28-oscillations.md"
+    },
+    {
+      "id": "T28-S04",
+      "track": "T28",
+      "competency": "Driven resonance",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Identify enhanced response near a driven system's natural frequency.",
+      "options": [
+        "Damping",
+        "Simple harmonic motion",
+        "Oscillator energy",
+        "Resonance"
+      ],
+      "source": "docs/T28-oscillations.md"
+    },
+    {
+      "id": "T28-S05",
+      "track": "T28",
+      "competency": "Phase and frequency response",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Compare the timing of a periodic response with its driving force.",
+      "options": [
+        "Phase response",
+        "Oscillator energy",
+        "Simple harmonic motion",
+        "Resonance"
+      ],
+      "source": "docs/T28-oscillations.md"
+    },
+    {
+      "id": "T29-S01",
+      "track": "T29",
+      "competency": "Traveling wave functions",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe a disturbance that propagates through space.",
+      "options": [
+        "Traveling wave",
+        "Decibel level",
+        "Wave intensity",
+        "Standing wave"
+      ],
+      "source": "docs/T29-waves-acoustics.md"
+    },
+    {
+      "id": "T29-S02",
+      "track": "T29",
+      "competency": "Superposition and standing waves",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Identify fixed nodes from superposed counterpropagating waves.",
+      "options": [
+        "Traveling wave",
+        "Decibel level",
+        "Standing wave",
+        "Wave intensity"
+      ],
+      "source": "docs/T29-waves-acoustics.md"
+    },
+    {
+      "id": "T29-S03",
+      "track": "T29",
+      "competency": "Wave energy and intensity",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Measure power per unit area carried by a wave.",
+      "options": [
+        "Doppler effect",
+        "Standing wave",
+        "Wave intensity",
+        "Decibel level"
+      ],
+      "source": "docs/T29-waves-acoustics.md"
+    },
+    {
+      "id": "T29-S04",
+      "track": "T29",
+      "competency": "Sound and decibels",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Express an intensity ratio on a logarithmic scale.",
+      "options": [
+        "Traveling wave",
+        "Decibel level",
+        "Wave intensity",
+        "Standing wave"
+      ],
+      "source": "docs/T29-waves-acoustics.md"
+    },
+    {
+      "id": "T29-S05",
+      "track": "T29",
+      "competency": "Doppler effect",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Explain a frequency shift from relative source and observer motion.",
+      "options": [
+        "Doppler effect",
+        "Traveling wave",
+        "Wave intensity",
+        "Decibel level"
+      ],
+      "source": "docs/T29-waves-acoustics.md"
+    },
+    {
+      "id": "T30-S01",
+      "track": "T30",
+      "competency": "Temperature scales and thermal equilibrium",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Identify when bodies in contact have no net heat transfer.",
+      "options": [
+        "Thermal equilibrium",
+        "Heat capacity",
+        "Convection",
+        "Thermal expansion"
+      ],
+      "source": "docs/T30-temperature-heat.md"
+    },
+    {
+      "id": "T30-S02",
+      "track": "T30",
+      "competency": "Thermal expansion",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Predict a change in length as temperature rises.",
+      "options": [
+        "Heat capacity",
+        "Convection",
+        "Thermal equilibrium",
+        "Thermal expansion"
+      ],
+      "source": "docs/T30-temperature-heat.md"
+    },
+    {
+      "id": "T30-S03",
+      "track": "T30",
+      "competency": "Heat capacity and calorimetry",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Relate heat added to a temperature change.",
+      "options": [
+        "Convection",
+        "Latent heat",
+        "Thermal equilibrium",
+        "Heat capacity"
+      ],
+      "source": "docs/T30-temperature-heat.md"
+    },
+    {
+      "id": "T30-S04",
+      "track": "T30",
+      "competency": "Phase changes",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Account for energy absorbed during a phase change at constant temperature.",
+      "options": [
+        "Thermal equilibrium",
+        "Latent heat",
+        "Heat capacity",
+        "Thermal expansion"
+      ],
+      "source": "docs/T30-temperature-heat.md"
+    },
+    {
+      "id": "T30-S05",
+      "track": "T30",
+      "competency": "Conduction, convection and radiation",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe heat transfer by bulk motion of a fluid.",
+      "options": [
+        "Heat capacity",
+        "Thermal expansion",
+        "Convection",
+        "Thermal equilibrium"
+      ],
+      "source": "docs/T30-temperature-heat.md"
+    },
+    {
+      "id": "T31-S01",
+      "track": "T31",
+      "competency": "Ideal gas equation",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Relate pressure, volume, temperature and amount of gas.",
+      "options": [
+        "Equipartition",
+        "Maxwell speed distribution",
+        "Kinetic pressure",
+        "Ideal gas law"
+      ],
+      "source": "docs/T31-kinetic-theory.md"
+    },
+    {
+      "id": "T31-S02",
+      "track": "T31",
+      "competency": "Molecular speed distributions",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe the distribution of molecular speeds at equilibrium.",
+      "options": [
+        "Mean free path",
+        "Equipartition",
+        "Maxwell speed distribution",
+        "Kinetic pressure"
+      ],
+      "source": "docs/T31-kinetic-theory.md"
+    },
+    {
+      "id": "T31-S03",
+      "track": "T31",
+      "competency": "Equipartition",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Relate quadratic degrees of freedom to mean energy in a classical regime.",
+      "options": [
+        "Mean free path",
+        "Maxwell speed distribution",
+        "Ideal gas law",
+        "Equipartition"
+      ],
+      "source": "docs/T31-kinetic-theory.md"
+    },
+    {
+      "id": "T31-S04",
+      "track": "T31",
+      "competency": "Microscopic pressure",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Explain gas pressure using molecular momentum transfer.",
+      "options": [
+        "Ideal gas law",
+        "Mean free path",
+        "Kinetic pressure",
+        "Maxwell speed distribution"
+      ],
+      "source": "docs/T31-kinetic-theory.md"
+    },
+    {
+      "id": "T31-S05",
+      "track": "T31",
+      "competency": "Mean free path and model limits",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Estimate distance traveled between molecular collisions.",
+      "options": [
+        "Ideal gas law",
+        "Maxwell speed distribution",
+        "Kinetic pressure",
+        "Mean free path"
+      ],
+      "source": "docs/T31-kinetic-theory.md"
+    },
+    {
+      "id": "T32-S01",
+      "track": "T32",
+      "competency": "First law and sign conventions",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Relate internal energy change to heat and work.",
+      "options": [
+        "First law",
+        "Refrigerator coefficient of performance",
+        "Carnot efficiency",
+        "Isothermal process"
+      ],
+      "source": "docs/T32-thermodynamics.md"
+    },
+    {
+      "id": "T32-S02",
+      "track": "T32",
+      "competency": "Thermodynamic processes",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe a process at constant temperature.",
+      "options": [
+        "Refrigerator coefficient of performance",
+        "First law",
+        "Entropy",
+        "Isothermal process"
+      ],
+      "source": "docs/T32-thermodynamics.md"
+    },
+    {
+      "id": "T32-S03",
+      "track": "T32",
+      "competency": "Heat engines and refrigerators",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Find the ideal efficiency bound for two reservoir temperatures.",
+      "options": [
+        "Carnot efficiency",
+        "Entropy",
+        "Isothermal process",
+        "Refrigerator coefficient of performance"
+      ],
+      "source": "docs/T32-thermodynamics.md"
+    },
+    {
+      "id": "T32-S04",
+      "track": "T32",
+      "competency": "Entropy and second law",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Track a state function constrained by the second law.",
+      "options": [
+        "Isothermal process",
+        "Entropy",
+        "Refrigerator coefficient of performance",
+        "Carnot efficiency"
+      ],
+      "source": "docs/T32-thermodynamics.md"
+    },
+    {
+      "id": "T32-S05",
+      "track": "T32",
+      "competency": "Thermodynamic cycles and efficiency",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Compare heat removed with work supplied.",
+      "options": [
+        "Carnot efficiency",
+        "First law",
+        "Entropy",
+        "Refrigerator coefficient of performance"
+      ],
+      "source": "docs/T32-thermodynamics.md"
+    }
+  ]
+}
