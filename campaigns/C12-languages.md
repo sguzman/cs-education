@@ -1,11 +1,11 @@
-# C12 · Type systems and interpreters
+# C12 · Compiler and language implementation
 
 State: planned, optional  
 Depends on: relevant [C02](C02-graduate-core.md) modules and [T03-languages](../docs/T03-languages.md) preparation
 
 ## Research question
 
-Which errors can a small static type system rule out?
+Which errors can a small static language implementation rule out?
 
 ## Readings
 
