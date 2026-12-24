@@ -50,3 +50,8 @@ Choose campaigns during C03. These are alternatives and can be pursued independe
 | [C25 Haskell library](../campaigns/C25-haskell.md) | Planned | Haskell foundations | None recorded |
 | [C26 Rust systems library](../campaigns/C26-rust.md) | Planned | Rust foundations | None recorded |
 | [C27 Reproducible Nix project](../campaigns/C27-nix.md) | Planned | Nix foundations | None recorded |
+
+
+## Physics and genetics campaigns
+
+[C28–C58](../campaigns/physics-and-genetics.md) are planned, independently selectable campaigns for T19–T49. Each lists preparation and an evidence deliverable. No work has been assessed.
