@@ -11,7 +11,7 @@
 
 States are planned, ready, active, review, complete, or blocked. Record a reason for a block. A completed campaign links to evidence and an assessment. Update this board whenever state changes.
 
-## Current focus
+| [C18 LLM training and evaluation](../campaigns/C18-llms.md) | Planned | T05 foundations | None recorded |\n| [C19 AI reasoning and planning](../campaigns/C19-ai-reasoning.md) | Planned | Discrete math, probability | None recorded |\n| [C20 Reinforcement learning](../campaigns/C20-reinforcement-learning.md) | Planned | T05 foundations, probability | None recorded |\n\n## Current focus
 
 C01 is ready to begin. The bachelor's degree is the starting assumption. Specific courses, strengths, and available study time have not been assessed. No study work is marked complete.
 
