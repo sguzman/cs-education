@@ -28,7 +28,7 @@ Choose campaigns during C03. These are alternatives and can be pursued independe
 | --- | --- |
 | [C10 · Algorithms under uncertainty](../campaigns/C10-theory.md) | Planned |
 | [C11 · Concurrent storage](../campaigns/C11-systems.md) | Planned |
-| [C12 · Type systems and interpreters](../campaigns/C12-languages.md) | Planned |
+| [C12 · Compiler and language implementation](../campaigns/C12-languages.md) | Planned |
 | [C13 · Replication and consistency](../campaigns/C13-distributed.md) | Planned |
 | [C14 · Generalization and evaluation](../campaigns/C14-ml.md) | Planned |
 | [C15 · Defensive system design](../campaigns/C15-security.md) | Planned |
@@ -36,7 +36,7 @@ Choose campaigns during C03. These are alternatives and can be pursued independe
 | [C17 · Numerical stability](../campaigns/C17-scientific.md) | Planned |
 
 
-## AI specialization campaigns
+## New specialization campaigns
 
 | Campaign | State | Dependency | Evidence |
 | --- | --- | --- | --- |
