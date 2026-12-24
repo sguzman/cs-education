@@ -30,6 +30,9 @@ This is a sourced starter shelf, not a chapter-by-chapter reading plan. Each tit
 | B023 | Artificial Intelligence: A Modern Approach, Russell and Norvig, 4th ed. | T10 | Core | Unread | [Pearson](https://www.pearson.com/en-us/subject-catalog/p/artificial-intelligence-a-modernapproach/P200000003500/9780134610993) |
 | B024 | Reinforcement Learning: An Introduction, Sutton and Barto, 2nd ed. | T11 | Core | Unread | [Authors' book site](http://incompleteideas.net/book/the-book-2nd.html) |
 
+| B025 | Types and Programming Languages, Benjamin C. Pierce | T12 | Core | Unread | [MIT Press](https://mitpress.mit.edu/9780262162098/types-and-programming-languages/) |
+| B026 | Type Theory and Formal Proof, Nederpelt and Geuvers | T12 | Recommended | Unread | [Cambridge University Press](https://www.cambridge.org/core/books/type-theory-and-formal-proof/0472640AAD34E045C7F140B46A57A67C) |
+
 ## Reading records
 
 For each reading session, record the book ID, chapter or section, date, notes and evidence of exercises in `evidence/`. Mark a book finished only after the intended reading scope is recorded. A reference consultation can remain unread. Record edition changes when relevant.
