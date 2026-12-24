@@ -1,22 +1,22 @@
-# Human-computer interaction
+# HCI research and human factors
 
-Status: proposed
+Status: proposed, independently scored
 
-## What this track covers
+## Scope
 
-HCI studies how people interact with computing systems and how those systems can be designed and evaluated. It includes interface design, usability, accessibility, user research, and the social context in which technology is used. It is broader than engineering ethics. Research ethics and social impact are relevant here and across the whole curriculum.
+This track studies how people perceive and use computing systems. It focuses on human factors, accessibility, user research and the social context of technology. T14 covers practical UX/UI design and interface craft. T13 covers ethical analysis and professional responsibility.
 
 ## Competencies
 
-- Human perception and interaction
-- Interface design and evaluation
-- Accessibility and inclusive design
+- Human perception, cognition and interaction
+- Accessibility and inclusive use
 - Qualitative and quantitative user research
-- Socio-technical context and responsible study practice
+- Usability evaluation and research design
+- Socio-technical context, consent and responsible study practice
 
 ## Course sequence
 
-Statistics and design preparation → Cornell INFO 3450 or MIT 6.831/6.813 → CMU 05-410/610 or Stanford CS347 → accessible prototype and approved study plan. See [course pathways](course-pathways.md).
+Statistics and research-methods preparation → HCI foundations → CMU 05-410/610 user-centered research and evaluation or Stanford CS347 → focused study and an approved research protocol. See [course pathways](course-pathways.md).
 
 ## Recommended books
 
@@ -24,13 +24,13 @@ B016 and B017 in the [book catalog](../reading/books.md).
 
 ## Milestones
 
-1. **Foundations** — pass checks on perception, interaction and usability.
-2. **Design** — evaluate and revise an interface against explicit user goals.
-3. **Accessibility** — assess keyboard and assistive-technology access.
-4. **Methods** — choose suitable qualitative or quantitative measures and identify bias.
-5. **Research** — complete [C16 Accessible interaction](../campaigns/C16-hci.md). Any participant study requires appropriate review first.
-6. **Maintenance** — revisit evaluation and accessibility principles.
+1. **Foundations** — answer checks on perception, cognition and interaction.
+2. **Accessibility** — assess keyboard and assistive-technology use.
+3. **Research methods** — select suitable qualitative or quantitative methods and identify bias.
+4. **Evaluation** — analyze usability evidence and alternative explanations.
+5. **Research** — complete [C16 Accessible interaction](../campaigns/C16-hci.md). Get appropriate review before participant research.
+6. **Maintenance** — revisit methods and human-factors concepts after a delay.
 
 ## Completion evidence
 
-An accessible prototype review, a study protocol with measures and safeguards, and a limitations discussion. Ethical engineering concerns remain cross-cutting. If they become a sustained interest, add a separate ethics and technology policy track.
+An accessibility review, a study protocol with measures and participant safeguards, and a limitations discussion. Practical UX/UI design is separately assessed in T14. Ethics and technology is separately assessed in T13.
