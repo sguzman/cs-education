@@ -6,11 +6,11 @@ These are scored specializations, not a closed list. The first eight cover broad
 | --- | --- | --- |
 | [T01 Theory and algorithms](T01-theory.md) | Proof, algorithms and complexity | Theory foundations → advanced algorithms |
 | [T02 Systems and architecture](T02-systems.md) | Hardware/software systems and performance | Architecture/OS → advanced systems |
-| [T03 Languages and verification](T03-languages.md) | Programming languages, compilers and formal reasoning | Compiler/language foundations → semantics or verification |
+| [T03 Programming languages and compilers](T03-languages.md) | Programming languages, compilers and formal reasoning | Compiler/language foundations → semantics or verification |
 | [T04 Databases and distributed systems](T04-distributed.md) | Data management, transactions and distributed computation | Database foundations → distributed research |
 | [T05 Machine learning foundations](T05-ml.md) | Statistical learning, optimization and evaluation | Probability/math → ML → advanced ML |
 | [T06 Security and privacy](T06-security.md) | Threats, secure systems, cryptography and privacy | Systems foundations → security |
-| [T07 HCI and society](T07-hci.md) | Interaction, accessibility, methods and social context | HCI design → research/evaluation |
+| [T07 Human-computer interaction](T07-hci.md) | Interaction, accessibility, methods and social context | HCI design → research/evaluation |
 | [T08 Scientific computing](T08-scientific.md) | Numerical methods, simulation and reproducibility | Math → numerical methods → parallel/scientific computing |
 | [T09 LLMs and language models](T09-llms.md) | Language-model data, architecture, training, evaluation and inference | ML foundations → Stanford CS336 → research |
 | [T10 AI reasoning and planning](T10-classical-ai.md) | Search, logic, planning and decision systems | Discrete math/probability → AI methods → research |
