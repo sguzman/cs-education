@@ -1,0 +1,1196 @@
+{
+  "version": "screen-v0.1",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "T33-S01",
+      "track": "T33",
+      "competency": "Coulomb's law and superposition",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Calculate force between two point charges.",
+      "options": [
+        "Gauss's law",
+        "Electric potential",
+        "Coulomb's law",
+        "Electric field"
+      ],
+      "source": "docs/T33-electrostatics.md"
+    },
+    {
+      "id": "T33-S02",
+      "track": "T33",
+      "competency": "Electric fields and flux",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe force per unit positive test charge.",
+      "options": [
+        "Electric potential",
+        "Electric field",
+        "Gauss's law",
+        "Potential gradient"
+      ],
+      "source": "docs/T33-electrostatics.md"
+    },
+    {
+      "id": "T33-S03",
+      "track": "T33",
+      "competency": "Gauss's law and symmetry",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Relate electric flux through a closed surface to enclosed charge.",
+      "options": [
+        "Coulomb's law",
+        "Electric potential",
+        "Potential gradient",
+        "Gauss's law"
+      ],
+      "source": "docs/T33-electrostatics.md"
+    },
+    {
+      "id": "T33-S04",
+      "track": "T33",
+      "competency": "Electric potential",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Express electric potential energy per unit charge.",
+      "options": [
+        "Electric field",
+        "Electric potential",
+        "Gauss's law",
+        "Potential gradient"
+      ],
+      "source": "docs/T33-electrostatics.md"
+    },
+    {
+      "id": "T33-S05",
+      "track": "T33",
+      "competency": "Field from potential",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Obtain the electric field from the negative gradient of potential.",
+      "options": [
+        "Electric potential",
+        "Potential gradient",
+        "Coulomb's law",
+        "Gauss's law"
+      ],
+      "source": "docs/T33-electrostatics.md"
+    },
+    {
+      "id": "T34-S01",
+      "track": "T34",
+      "competency": "Capacitance and geometry",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Relate stored charge to potential difference.",
+      "options": [
+        "Capacitance",
+        "Fixed-voltage energy",
+        "Series capacitors",
+        "Dielectric polarization"
+      ],
+      "source": "docs/T34-capacitance.md"
+    },
+    {
+      "id": "T34-S02",
+      "track": "T34",
+      "competency": "Electric field energy",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Calculate energy stored in an electric field.",
+      "options": [
+        "Fixed-voltage energy",
+        "Dielectric polarization",
+        "Series capacitors",
+        "Field energy"
+      ],
+      "source": "docs/T34-capacitance.md"
+    },
+    {
+      "id": "T34-S03",
+      "track": "T34",
+      "competency": "Series and parallel capacitors",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Combine capacitors carrying equal charge in an ideal series arrangement.",
+      "options": [
+        "Dielectric polarization",
+        "Capacitance",
+        "Series capacitors",
+        "Fixed-voltage energy"
+      ],
+      "source": "docs/T34-capacitance.md"
+    },
+    {
+      "id": "T34-S04",
+      "track": "T34",
+      "competency": "Dielectric polarization",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Explain how a material responds to an applied electric field.",
+      "options": [
+        "Dielectric polarization",
+        "Series capacitors",
+        "Field energy",
+        "Fixed-voltage energy"
+      ],
+      "source": "docs/T34-capacitance.md"
+    },
+    {
+      "id": "T34-S05",
+      "track": "T34",
+      "competency": "Boundary conditions and energy changes",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Analyze a capacitor's energy while a voltage source remains connected.",
+      "options": [
+        "Series capacitors",
+        "Fixed-voltage energy",
+        "Capacitance",
+        "Dielectric polarization"
+      ],
+      "source": "docs/T34-capacitance.md"
+    },
+    {
+      "id": "T35-S01",
+      "track": "T35",
+      "competency": "Current density and resistance",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe current per unit cross-sectional area.",
+      "options": [
+        "Kirchhoff's voltage law",
+        "Ohm's law",
+        "RC time constant",
+        "Current density"
+      ],
+      "source": "docs/T35-dc-circuits.md"
+    },
+    {
+      "id": "T35-S02",
+      "track": "T35",
+      "competency": "Ohm's law and resistivity",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Relate voltage, current and resistance for an ohmic element.",
+      "options": [
+        "Kirchhoff's current law",
+        "Kirchhoff's voltage law",
+        "Ohm's law",
+        "Current density"
+      ],
+      "source": "docs/T35-dc-circuits.md"
+    },
+    {
+      "id": "T35-S03",
+      "track": "T35",
+      "competency": "Kirchhoff's laws",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Balance currents at a circuit junction.",
+      "options": [
+        "Kirchhoff's current law",
+        "Kirchhoff's voltage law",
+        "Ohm's law",
+        "RC time constant"
+      ],
+      "source": "docs/T35-dc-circuits.md"
+    },
+    {
+      "id": "T35-S04",
+      "track": "T35",
+      "competency": "Series and parallel networks",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Sum potential changes around an ideal circuit loop.",
+      "options": [
+        "Current density",
+        "Kirchhoff's current law",
+        "Kirchhoff's voltage law",
+        "Ohm's law"
+      ],
+      "source": "docs/T35-dc-circuits.md"
+    },
+    {
+      "id": "T35-S05",
+      "track": "T35",
+      "competency": "RC transients and electrical power",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe the exponential charging timescale of a resistor-capacitor circuit.",
+      "options": [
+        "Current density",
+        "Kirchhoff's voltage law",
+        "RC time constant",
+        "Kirchhoff's current law"
+      ],
+      "source": "docs/T35-dc-circuits.md"
+    },
+    {
+      "id": "T36-S01",
+      "track": "T36",
+      "competency": "Magnetic force on charges",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Calculate magnetic force on a moving charge.",
+      "options": [
+        "Biot–Savart law",
+        "Lorentz magnetic force",
+        "Force on a current",
+        "Ampère's law"
+      ],
+      "source": "docs/T36-magnetic-fields.md"
+    },
+    {
+      "id": "T36-S02",
+      "track": "T36",
+      "competency": "Motion in magnetic fields",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe circular motion of a charge in a uniform magnetic field.",
+      "options": [
+        "Lorentz magnetic force",
+        "Force on a current",
+        "Cyclotron motion",
+        "Ampère's law"
+      ],
+      "source": "docs/T36-magnetic-fields.md"
+    },
+    {
+      "id": "T36-S03",
+      "track": "T36",
+      "competency": "Forces on currents",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Find the magnetic force on a straight current-carrying wire.",
+      "options": [
+        "Cyclotron motion",
+        "Ampère's law",
+        "Biot–Savart law",
+        "Force on a current"
+      ],
+      "source": "docs/T36-magnetic-fields.md"
+    },
+    {
+      "id": "T36-S04",
+      "track": "T36",
+      "competency": "Biot–Savart law",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Integrate contributions to a magnetic field from current elements.",
+      "options": [
+        "Lorentz magnetic force",
+        "Ampère's law",
+        "Biot–Savart law",
+        "Cyclotron motion"
+      ],
+      "source": "docs/T36-magnetic-fields.md"
+    },
+    {
+      "id": "T36-S05",
+      "track": "T36",
+      "competency": "Ampère's law and symmetry",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Use symmetry to find the field around a long straight wire.",
+      "options": [
+        "Force on a current",
+        "Lorentz magnetic force",
+        "Cyclotron motion",
+        "Ampère's law"
+      ],
+      "source": "docs/T36-magnetic-fields.md"
+    },
+    {
+      "id": "T37-S01",
+      "track": "T37",
+      "competency": "Magnetic flux and Faraday's law",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Relate induced emf to the rate of change of magnetic flux.",
+      "options": [
+        "Lenz's law",
+        "Motional emf",
+        "Faraday's law",
+        "RL transient"
+      ],
+      "source": "docs/T37-induction.md"
+    },
+    {
+      "id": "T37-S02",
+      "track": "T37",
+      "competency": "Lenz's law",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Determine the direction of an induced response opposing a flux change.",
+      "options": [
+        "Mutual inductance",
+        "Lenz's law",
+        "Motional emf",
+        "Faraday's law"
+      ],
+      "source": "docs/T37-induction.md"
+    },
+    {
+      "id": "T37-S03",
+      "track": "T37",
+      "competency": "Motional electromotive force",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Explain voltage across a conductor moving through a magnetic field.",
+      "options": [
+        "Faraday's law",
+        "Lenz's law",
+        "Mutual inductance",
+        "Motional emf"
+      ],
+      "source": "docs/T37-induction.md"
+    },
+    {
+      "id": "T37-S04",
+      "track": "T37",
+      "competency": "Self and mutual inductance",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Relate changing current in one coil to emf in another.",
+      "options": [
+        "Mutual inductance",
+        "RL transient",
+        "Faraday's law",
+        "Lenz's law"
+      ],
+      "source": "docs/T37-induction.md"
+    },
+    {
+      "id": "T37-S05",
+      "track": "T37",
+      "competency": "Magnetic energy and RL transients",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe the time dependence of current in a resistor-inductor circuit.",
+      "options": [
+        "RL transient",
+        "Mutual inductance",
+        "Faraday's law",
+        "Motional emf"
+      ],
+      "source": "docs/T37-induction.md"
+    },
+    {
+      "id": "T38-S01",
+      "track": "T38",
+      "competency": "Sinusoidal signals and phase",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Represent a sinusoidal signal by a complex amplitude.",
+      "options": [
+        "Power factor",
+        "RLC resonance",
+        "Reactance",
+        "Phasor"
+      ],
+      "source": "docs/T38-ac-circuits.md"
+    },
+    {
+      "id": "T38-S02",
+      "track": "T38",
+      "competency": "Reactance and impedance",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe the frequency-dependent opposition of an ideal capacitor or inductor.",
+      "options": [
+        "Power factor",
+        "Reactance",
+        "Impedance",
+        "RLC resonance"
+      ],
+      "source": "docs/T38-ac-circuits.md"
+    },
+    {
+      "id": "T38-S03",
+      "track": "T38",
+      "competency": "Phasor analysis",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Combine resistive and reactive opposition in complex form.",
+      "options": [
+        "Impedance",
+        "Reactance",
+        "Phasor",
+        "Power factor"
+      ],
+      "source": "docs/T38-ac-circuits.md"
+    },
+    {
+      "id": "T38-S04",
+      "track": "T38",
+      "competency": "RLC resonance",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Identify the frequency where inductive and capacitive reactances cancel in series.",
+      "options": [
+        "Impedance",
+        "Power factor",
+        "RLC resonance",
+        "Reactance"
+      ],
+      "source": "docs/T38-ac-circuits.md"
+    },
+    {
+      "id": "T38-S05",
+      "track": "T38",
+      "competency": "Average power and power factor",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Relate average real power to apparent power.",
+      "options": [
+        "Power factor",
+        "Phasor",
+        "Reactance",
+        "RLC resonance"
+      ],
+      "source": "docs/T38-ac-circuits.md"
+    },
+    {
+      "id": "T39-S01",
+      "track": "T39",
+      "competency": "Displacement current",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Account for changing electric flux in the magnetic field equation.",
+      "options": [
+        "Plane wave",
+        "Polarization",
+        "Displacement current",
+        "Maxwell equations"
+      ],
+      "source": "docs/T39-electromagnetic-waves.md"
+    },
+    {
+      "id": "T39-S02",
+      "track": "T39",
+      "competency": "Maxwell's equations in context",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe the coupled laws governing electric and magnetic fields.",
+      "options": [
+        "Displacement current",
+        "Poynting vector",
+        "Maxwell equations",
+        "Plane wave"
+      ],
+      "source": "docs/T39-electromagnetic-waves.md"
+    },
+    {
+      "id": "T39-S03",
+      "track": "T39",
+      "competency": "Plane electromagnetic waves",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Relate transverse electric and magnetic fields in a traveling wave.",
+      "options": [
+        "Poynting vector",
+        "Displacement current",
+        "Polarization",
+        "Plane wave"
+      ],
+      "source": "docs/T39-electromagnetic-waves.md"
+    },
+    {
+      "id": "T39-S04",
+      "track": "T39",
+      "competency": "Energy flux and Poynting vector",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe electromagnetic energy flux.",
+      "options": [
+        "Polarization",
+        "Poynting vector",
+        "Displacement current",
+        "Maxwell equations"
+      ],
+      "source": "docs/T39-electromagnetic-waves.md"
+    },
+    {
+      "id": "T39-S05",
+      "track": "T39",
+      "competency": "Polarization and radiation pressure",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Specify the orientation of an electromagnetic wave's electric field.",
+      "options": [
+        "Plane wave",
+        "Poynting vector",
+        "Polarization",
+        "Maxwell equations"
+      ],
+      "source": "docs/T39-electromagnetic-waves.md"
+    },
+    {
+      "id": "T40-S01",
+      "track": "T40",
+      "competency": "Ray approximations",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Determine the outgoing ray angle from a mirror.",
+      "options": [
+        "Magnification",
+        "Thin lens equation",
+        "Snell's law",
+        "Reflection"
+      ],
+      "source": "docs/T40-geometric-optics.md"
+    },
+    {
+      "id": "T40-S02",
+      "track": "T40",
+      "competency": "Reflection and refraction",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Relate ray angles across a boundary between media.",
+      "options": [
+        "Thin lens equation",
+        "Magnification",
+        "Snell's law",
+        "Reflection"
+      ],
+      "source": "docs/T40-geometric-optics.md"
+    },
+    {
+      "id": "T40-S03",
+      "track": "T40",
+      "competency": "Snell's law and total internal reflection",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Identify when a ray cannot transmit into a lower-index medium.",
+      "options": [
+        "Snell's law",
+        "Reflection",
+        "Thin lens equation",
+        "Total internal reflection"
+      ],
+      "source": "docs/T40-geometric-optics.md"
+    },
+    {
+      "id": "T40-S04",
+      "track": "T40",
+      "competency": "Thin lenses and mirrors",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Relate object distance, image distance and focal length.",
+      "options": [
+        "Snell's law",
+        "Reflection",
+        "Total internal reflection",
+        "Thin lens equation"
+      ],
+      "source": "docs/T40-geometric-optics.md"
+    },
+    {
+      "id": "T40-S05",
+      "track": "T40",
+      "competency": "Image formation and optical instruments",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Compare image height with object height.",
+      "options": [
+        "Total internal reflection",
+        "Thin lens equation",
+        "Reflection",
+        "Magnification"
+      ],
+      "source": "docs/T40-geometric-optics.md"
+    },
+    {
+      "id": "T41-S01",
+      "track": "T41",
+      "competency": "Coherence and phase",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe a stable phase relationship between waves.",
+      "options": [
+        "Resolving power",
+        "Single-slit diffraction",
+        "Coherence",
+        "Thin-film interference"
+      ],
+      "source": "docs/T41-wave-optics.md"
+    },
+    {
+      "id": "T41-S02",
+      "track": "T41",
+      "competency": "Two-source interference",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Predict bright and dark fringes from path differences.",
+      "options": [
+        "Thin-film interference",
+        "Single-slit diffraction",
+        "Two-source interference",
+        "Resolving power"
+      ],
+      "source": "docs/T41-wave-optics.md"
+    },
+    {
+      "id": "T41-S03",
+      "track": "T41",
+      "competency": "Thin-film interference",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Explain colors from reflections at two film surfaces.",
+      "options": [
+        "Resolving power",
+        "Two-source interference",
+        "Coherence",
+        "Thin-film interference"
+      ],
+      "source": "docs/T41-wave-optics.md"
+    },
+    {
+      "id": "T41-S04",
+      "track": "T41",
+      "competency": "Single-slit diffraction",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Predict the spread of light after a narrow aperture.",
+      "options": [
+        "Two-source interference",
+        "Single-slit diffraction",
+        "Coherence",
+        "Thin-film interference"
+      ],
+      "source": "docs/T41-wave-optics.md"
+    },
+    {
+      "id": "T41-S05",
+      "track": "T41",
+      "competency": "Diffraction gratings and resolution",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Estimate the ability to distinguish nearby sources.",
+      "options": [
+        "Single-slit diffraction",
+        "Thin-film interference",
+        "Resolving power",
+        "Coherence"
+      ],
+      "source": "docs/T41-wave-optics.md"
+    },
+    {
+      "id": "T42-S01",
+      "track": "T42",
+      "competency": "Inertial frames and light speed",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Convert spacetime coordinates between inertial frames.",
+      "options": [
+        "Time dilation",
+        "Spacetime interval",
+        "Lorentz transformation",
+        "Length contraction"
+      ],
+      "source": "docs/T42-relativity.md"
+    },
+    {
+      "id": "T42-S02",
+      "track": "T42",
+      "competency": "Lorentz transformations",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Compare elapsed proper time with coordinate time for a moving clock.",
+      "options": [
+        "Time dilation",
+        "Length contraction",
+        "Lorentz transformation",
+        "Spacetime interval"
+      ],
+      "source": "docs/T42-relativity.md"
+    },
+    {
+      "id": "T42-S03",
+      "track": "T42",
+      "competency": "Time dilation and length contraction",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Compare a moving object's measured length along its motion.",
+      "options": [
+        "Time dilation",
+        "Spacetime interval",
+        "Length contraction",
+        "Relativistic energy"
+      ],
+      "source": "docs/T42-relativity.md"
+    },
+    {
+      "id": "T42-S04",
+      "track": "T42",
+      "competency": "Relativistic momentum and energy",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Relate total energy, momentum and rest mass.",
+      "options": [
+        "Lorentz transformation",
+        "Spacetime interval",
+        "Relativistic energy",
+        "Time dilation"
+      ],
+      "source": "docs/T42-relativity.md"
+    },
+    {
+      "id": "T42-S05",
+      "track": "T42",
+      "competency": "Spacetime intervals",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Identify the invariant separation between two events.",
+      "options": [
+        "Time dilation",
+        "Lorentz transformation",
+        "Spacetime interval",
+        "Relativistic energy"
+      ],
+      "source": "docs/T42-relativity.md"
+    },
+    {
+      "id": "T43-S01",
+      "track": "T43",
+      "competency": "Photons and the photoelectric effect",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Relate emitted electron energy to incident photon frequency.",
+      "options": [
+        "Schrödinger equation",
+        "Born rule",
+        "Photoelectric effect",
+        "Uncertainty relation"
+      ],
+      "source": "docs/T43-quantum-physics.md"
+    },
+    {
+      "id": "T43-S02",
+      "track": "T43",
+      "competency": "Matter waves",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Associate a wavelength with particle momentum.",
+      "options": [
+        "De Broglie wavelength",
+        "Uncertainty relation",
+        "Photoelectric effect",
+        "Born rule"
+      ],
+      "source": "docs/T43-quantum-physics.md"
+    },
+    {
+      "id": "T43-S03",
+      "track": "T43",
+      "competency": "Wave functions and probability",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Interpret squared wave-function magnitude as probability density.",
+      "options": [
+        "Photoelectric effect",
+        "Schrödinger equation",
+        "Born rule",
+        "De Broglie wavelength"
+      ],
+      "source": "docs/T43-quantum-physics.md"
+    },
+    {
+      "id": "T43-S04",
+      "track": "T43",
+      "competency": "Schrödinger equation",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe time evolution of a nonrelativistic quantum state.",
+      "options": [
+        "De Broglie wavelength",
+        "Photoelectric effect",
+        "Born rule",
+        "Schrödinger equation"
+      ],
+      "source": "docs/T43-quantum-physics.md"
+    },
+    {
+      "id": "T43-S05",
+      "track": "T43",
+      "competency": "Quantization and uncertainty",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Bound the product of position and momentum spreads.",
+      "options": [
+        "Photoelectric effect",
+        "Uncertainty relation",
+        "De Broglie wavelength",
+        "Schrödinger equation"
+      ],
+      "source": "docs/T43-quantum-physics.md"
+    },
+    {
+      "id": "T44-S01",
+      "track": "T44",
+      "competency": "Atomic spectra",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Identify discrete photon frequencies emitted by an atom.",
+      "options": [
+        "Quantum numbers",
+        "Selection rules",
+        "Atomic spectrum",
+        "Bohr model"
+      ],
+      "source": "docs/T44-atomic-physics.md"
+    },
+    {
+      "id": "T44-S02",
+      "track": "T44",
+      "competency": "Bohr model and limitations",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Approximate hydrogen energy levels using quantized orbits.",
+      "options": [
+        "Bohr model",
+        "Quantum numbers",
+        "Selection rules",
+        "Atomic spectrum"
+      ],
+      "source": "docs/T44-atomic-physics.md"
+    },
+    {
+      "id": "T44-S03",
+      "track": "T44",
+      "competency": "Quantum numbers",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Label allowed atomic states by discrete indices.",
+      "options": [
+        "Bohr model",
+        "Quantum numbers",
+        "Atomic spectrum",
+        "Atomic orbital"
+      ],
+      "source": "docs/T44-atomic-physics.md"
+    },
+    {
+      "id": "T44-S04",
+      "track": "T44",
+      "competency": "Hydrogen orbitals",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe a spatial quantum state of an electron.",
+      "options": [
+        "Selection rules",
+        "Atomic orbital",
+        "Bohr model",
+        "Atomic spectrum"
+      ],
+      "source": "docs/T44-atomic-physics.md"
+    },
+    {
+      "id": "T44-S05",
+      "track": "T44",
+      "competency": "Electron configurations and spectral transitions",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Determine which transitions are allowed in a specified approximation.",
+      "options": [
+        "Quantum numbers",
+        "Bohr model",
+        "Selection rules",
+        "Atomic spectrum"
+      ],
+      "source": "docs/T44-atomic-physics.md"
+    },
+    {
+      "id": "T45-S01",
+      "track": "T45",
+      "competency": "Crystal structure",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe a repeating arrangement of sites in a solid.",
+      "options": [
+        "Bonding",
+        "Band structure",
+        "Band gap",
+        "Crystal lattice"
+      ],
+      "source": "docs/T45-condensed-matter.md"
+    },
+    {
+      "id": "T45-S02",
+      "track": "T45",
+      "competency": "Bonding in solids",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Compare mechanisms that hold atoms together in solids.",
+      "options": [
+        "Bonding",
+        "Carrier behavior",
+        "Crystal lattice",
+        "Band gap"
+      ],
+      "source": "docs/T45-condensed-matter.md"
+    },
+    {
+      "id": "T45-S03",
+      "track": "T45",
+      "competency": "Electronic bands",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe allowed electron energies across crystal momentum.",
+      "options": [
+        "Crystal lattice",
+        "Carrier behavior",
+        "Bonding",
+        "Band structure"
+      ],
+      "source": "docs/T45-condensed-matter.md"
+    },
+    {
+      "id": "T45-S04",
+      "track": "T45",
+      "competency": "Conductors, insulators and semiconductors",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Identify the energy range between valence and conduction bands.",
+      "options": [
+        "Crystal lattice",
+        "Band gap",
+        "Carrier behavior",
+        "Band structure"
+      ],
+      "source": "docs/T45-condensed-matter.md"
+    },
+    {
+      "id": "T45-S05",
+      "track": "T45",
+      "competency": "Basic semiconductor carrier behavior",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Explain how electrons and holes contribute to semiconductor conduction.",
+      "options": [
+        "Carrier behavior",
+        "Bonding",
+        "Crystal lattice",
+        "Band structure"
+      ],
+      "source": "docs/T45-condensed-matter.md"
+    },
+    {
+      "id": "T46-S01",
+      "track": "T46",
+      "competency": "Nuclear composition and scale",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Relate mass defect to the energy binding a nucleus.",
+      "options": [
+        "Decay law",
+        "Conservation laws",
+        "Half-life",
+        "Nuclear binding energy"
+      ],
+      "source": "docs/T46-nuclear-physics.md"
+    },
+    {
+      "id": "T46-S02",
+      "track": "T46",
+      "competency": "Mass defect and binding energy",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Find the time for an expected radioactive population to halve.",
+      "options": [
+        "Conservation laws",
+        "Reaction energetics",
+        "Nuclear binding energy",
+        "Half-life"
+      ],
+      "source": "docs/T46-nuclear-physics.md"
+    },
+    {
+      "id": "T46-S03",
+      "track": "T46",
+      "competency": "Radioactive decay and half-life",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Model the exponential decrease of an unstable population.",
+      "options": [
+        "Nuclear binding energy",
+        "Reaction energetics",
+        "Decay law",
+        "Conservation laws"
+      ],
+      "source": "docs/T46-nuclear-physics.md"
+    },
+    {
+      "id": "T46-S04",
+      "track": "T46",
+      "competency": "Nuclear reactions and conservation",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Check charge and nucleon number in a symbolic nuclear reaction.",
+      "options": [
+        "Nuclear binding energy",
+        "Half-life",
+        "Reaction energetics",
+        "Conservation laws"
+      ],
+      "source": "docs/T46-nuclear-physics.md"
+    },
+    {
+      "id": "T46-S05",
+      "track": "T46",
+      "competency": "Conceptual fission and fusion energetics",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Compare initial and final rest masses to estimate energy change.",
+      "options": [
+        "Conservation laws",
+        "Nuclear binding energy",
+        "Reaction energetics",
+        "Decay law"
+      ],
+      "source": "docs/T46-nuclear-physics.md"
+    },
+    {
+      "id": "T47-S01",
+      "track": "T47",
+      "competency": "Elementary particle classification",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Distinguish leptons, quarks and composite hadrons.",
+      "options": [
+        "Particle classification",
+        "Charge conservation",
+        "Quark content",
+        "Standard Model scope"
+      ],
+      "source": "docs/T47-particle-physics.md"
+    },
+    {
+      "id": "T47-S02",
+      "track": "T47",
+      "competency": "Interactions and mediators",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Associate a fundamental interaction with its mediating field.",
+      "options": [
+        "Quark content",
+        "Particle classification",
+        "Interaction mediator",
+        "Charge conservation"
+      ],
+      "source": "docs/T47-particle-physics.md"
+    },
+    {
+      "id": "T47-S03",
+      "track": "T47",
+      "competency": "Conservation laws",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Check total electric charge before and after a reaction.",
+      "options": [
+        "Interaction mediator",
+        "Particle classification",
+        "Quark content",
+        "Charge conservation"
+      ],
+      "source": "docs/T47-particle-physics.md"
+    },
+    {
+      "id": "T47-S04",
+      "track": "T47",
+      "competency": "Quark and lepton families",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe a proton using its valence quark content.",
+      "options": [
+        "Quark content",
+        "Interaction mediator",
+        "Particle classification",
+        "Charge conservation"
+      ],
+      "source": "docs/T47-particle-physics.md"
+    },
+    {
+      "id": "T47-S05",
+      "track": "T47",
+      "competency": "Standard Model scope and open questions",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Identify which interactions the Standard Model describes.",
+      "options": [
+        "Interaction mediator",
+        "Charge conservation",
+        "Particle classification",
+        "Standard Model scope"
+      ],
+      "source": "docs/T47-particle-physics.md"
+    },
+    {
+      "id": "T48-S01",
+      "track": "T48",
+      "competency": "Expansion and redshift",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Relate observed wavelength stretching to cosmic expansion.",
+      "options": [
+        "Cosmic microwave background",
+        "Cosmic history",
+        "Cosmological redshift",
+        "Hubble relation"
+      ],
+      "source": "docs/T48-cosmology.md"
+    },
+    {
+      "id": "T48-S02",
+      "track": "T48",
+      "competency": "Hubble relation",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Compare recession speed and distance at low redshift.",
+      "options": [
+        "Cosmological redshift",
+        "Cosmic microwave background",
+        "Hubble relation",
+        "Cosmic history"
+      ],
+      "source": "docs/T48-cosmology.md"
+    },
+    {
+      "id": "T48-S03",
+      "track": "T48",
+      "competency": "Big Bang evidence",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Identify relic thermal radiation from the early universe.",
+      "options": [
+        "Cosmological redshift",
+        "Cosmic history",
+        "Cosmic microwave background",
+        "Hubble relation"
+      ],
+      "source": "docs/T48-cosmology.md"
+    },
+    {
+      "id": "T48-S04",
+      "track": "T48",
+      "competency": "Dark matter and dark energy as models",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Explain the gravitational evidence motivating unseen matter.",
+      "options": [
+        "Cosmological redshift",
+        "Cosmic microwave background",
+        "Hubble relation",
+        "Dark matter"
+      ],
+      "source": "docs/T48-cosmology.md"
+    },
+    {
+      "id": "T48-S05",
+      "track": "T48",
+      "competency": "Cosmic history and uncertainty",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Order major epochs in standard cosmological evolution.",
+      "options": [
+        "Cosmic history",
+        "Hubble relation",
+        "Cosmic microwave background",
+        "Cosmological redshift"
+      ],
+      "source": "docs/T48-cosmology.md"
+    },
+    {
+      "id": "T49-S01",
+      "track": "T49",
+      "competency": "Mendelian inheritance and pedigrees",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Predict genotype ratios in a simple hypothetical cross.",
+      "options": [
+        "Mendelian inheritance",
+        "Meiosis",
+        "Genetic linkage",
+        "Gene expression"
+      ],
+      "source": "docs/T49-genetics.md"
+    },
+    {
+      "id": "T49-S02",
+      "track": "T49",
+      "competency": "Meiosis and chromosome inheritance",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Explain how chromosome segregation produces haploid gametes.",
+      "options": [
+        "Meiosis",
+        "Genetic linkage",
+        "Gene expression",
+        "Hardy–Weinberg equilibrium"
+      ],
+      "source": "docs/T49-genetics.md"
+    },
+    {
+      "id": "T49-S03",
+      "track": "T49",
+      "competency": "DNA replication and gene expression concepts",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Relate a gene's information to an RNA or protein product.",
+      "options": [
+        "Mendelian inheritance",
+        "Meiosis",
+        "Genetic linkage",
+        "Gene expression"
+      ],
+      "source": "docs/T49-genetics.md"
+    },
+    {
+      "id": "T49-S04",
+      "track": "T49",
+      "competency": "Linkage and recombination concepts",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Explain why nearby loci may be inherited together.",
+      "options": [
+        "Mendelian inheritance",
+        "Genetic linkage",
+        "Meiosis",
+        "Gene expression"
+      ],
+      "source": "docs/T49-genetics.md"
+    },
+    {
+      "id": "T49-S05",
+      "track": "T49",
+      "competency": "Population genetics and variation",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Relate allele frequencies to expected genotype frequencies under stated assumptions.",
+      "options": [
+        "Gene expression",
+        "Meiosis",
+        "Genetic linkage",
+        "Hardy–Weinberg equilibrium"
+      ],
+      "source": "docs/T49-genetics.md"
+    }
+  ]
+}
