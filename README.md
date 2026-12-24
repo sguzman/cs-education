@@ -5,13 +5,14 @@ An independent study catalog for computing, physics, and genetics, with room for
 ## Start here
 
 - [Subject areas](docs/subject-areas.md) — current and possible areas of study.
+- [Advanced physics pathways](docs/advanced-physics.md) — ten independently scored specialties.
 - [Physics and genetics pathways](docs/physics-pathways.md) — thirty physics tracks and one genetics track.
 - [Language resources](docs/language-resources.md) — Haskell, Rust and Nix manuals and courses.
 - [Program](docs/program.md) — stages, standards and workload.
 - [Curriculum research](docs/university-review.md) — four university program structures.
 - [Course pathways](docs/course-pathways.md) — sequence by track with official syllabi.
 - [Grading model](docs/grading-model.md) — separate 100-point competency scores.
-- [Tracks](docs/tracks.md) — forty-nine scored tracks, expandable with new specializations.
+- [Tracks](docs/tracks.md) — fifty-nine scored tracks, expandable with new specializations.
 - [Competency map](docs/competency-map.md) — the separate skills to assess.
 - [Assessment model](docs/assessment.md) — multiple-choice scoring and reporting.
 - [Campaign board](docs/campaign-board.md) — current work, dependencies and evidence.
