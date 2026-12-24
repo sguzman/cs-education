@@ -19,6 +19,13 @@ Reviewed 2026-12-24. These are a self-study sequence assembled from public unive
 | T07 HCI research and human factors | Stanford CS347; CMU 05-410/610 research and evaluation | Accessibility, research methods and socio-technical study | B016, B017 |
 | T08 Scientific computing | MIT 18.06 and 18.335J | Cornell CS4220/5223 and CS5220 | B013, B018, B019, B020 |
 | T15 Category theory | Proofs, sets and functions; B031 or B032 | Cornell CS 6117 Category Theory for Computer Scientists | B031, B032, B033 |
+| T16 Haskell | Penn CIS 194; B034 | GHC and Cabal documentation; library capstone | B034, B035 |
+| T17 Rust | The Rust Programming Language | Rust for Rustaceans, Rust Reference, Rustonomicon and Async Book | B036, B037 |
+| T18 Nix ecosystem | nix.dev tutorials and Nix reference manual | Flakes, NixOS modules, Home Manager and packaging | [Resource directory](language-resources.md) |
+
+## Language and tooling resources
+
+See the [resource directory](language-resources.md) for official Haskell, Rust and Nix manuals and courses.
 
 ## How to study a pathway
 
