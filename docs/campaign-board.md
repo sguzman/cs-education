@@ -60,3 +60,7 @@ Choose campaigns during C03. These are alternatives and can be pursued independe
 ## Advanced physics campaigns
 
 [C59–C68](../campaigns/advanced-physics.md) are planned for T50–T59. Each is independently selectable and has a distinct evidence deliverable.
+
+## Computational complexity
+
+[C69](../campaigns/C69-complexity.md) is planned for T60. No evidence recorded.
