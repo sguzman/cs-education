@@ -33,6 +33,11 @@ This is a sourced starter shelf, not a chapter-by-chapter reading plan. Each tit
 | B025 | Types and Programming Languages, Benjamin C. Pierce | T12 | Core | Unread | [MIT Press](https://mitpress.mit.edu/9780262162098/types-and-programming-languages/) |
 | B026 | Type Theory and Formal Proof, Nederpelt and Geuvers | T12 | Recommended | Unread | [Cambridge University Press](https://www.cambridge.org/core/books/type-theory-and-formal-proof/0472640AAD34E045C7F140B46A57A67C) |
 
+| B027 | Designing Interfaces, Jenifer Tidwell, Charles Brewer and Aynne Valencia, 3rd ed. | T14 | Core | Unread | [O'Reilly](https://www.oreilly.com/library/view/designing-interfaces-3rd/9781492051954/) |
+| B028 | Ethics and Technology: Controversies, Questions, and Strategies for Ethical Computing, Herman Tavani, 5th ed. | T13 | Core | Unread | [Wiley](https://www.wiley.com/en-us/shop/general-introductory-computer-science/ethics-and-technology-controversies-questions-and-strategies-for-ethical-computing-5th-edition-p-9781119186571R150) |
+| B029 | AI Ethics, Mark Coeckelbergh | T13 | Recommended | Unread | [MIT Press](https://mitpress.mit.edu/9780262357074/ai-ethics/) |
+| B030 | The Design of Everyday Things, Don Norman, revised and expanded edition | T14 | Recommended | Unread | [Hachette](https://www.hachettebookgroup.com/titles/don-norman/the-design-of-everyday-things/9781549116667/) |
+
 ## Reading records
 
 For each reading session, record the book ID, chapter or section, date, notes and evidence of exercises in `evidence/`. Mark a book finished only after the intended reading scope is recorded. A reference consultation can remain unread. Record edition changes when relevant.
