@@ -41,6 +41,15 @@ This is a sourced starter shelf, not a chapter-by-chapter reading plan. Each tit
 | B035 | Haskell Programming from First Principles, Christopher Allen and Julie Moronuki | T16 | Recommended | Unread | [Book site](https://haskellbook.com/) |
 | B036 | The Rust Programming Language, Steve Klabnik and Carol Nichols | T17 | Core | Unread | [Rust project](https://doc.rust-lang.org/book/) |
 | B037 | Rust for Rustaceans, Jon Gjengset | T17 | Recommended | Unread | [No Starch Press](https://nostarch.com/rust-rustaceans) |
+| B038 | University Physics Volume 1, OpenStax | T19–T29 | Core | Unread | [OpenStax](https://openstax.org/details/books/university-physics-volume-1) |
+| B039 | University Physics Volume 2, OpenStax | T30–T39 | Core | Unread | [OpenStax](https://openstax.org/details/books/university-physics-volume-2) |
+| B040 | University Physics Volume 3, OpenStax | T40–T48 | Core | Unread | [OpenStax](https://openstax.org/details/books/university-physics-volume-3) |
+| B041 | Biology 2e, OpenStax | T49 | Core | Unread | [OpenStax](https://openstax.org/details/books/biology-2e) |
+| B042 | Classical Mechanics, John R. Taylor | T20–T26, T28 | Recommended | Unread | [MIT Press](https://mitpress.mit.edu/9781891389221/classical-mechanics/) |
+| B043 | Introduction to Electrodynamics, David J. Griffiths, 4th ed. | T33–T40 | Recommended | Unread | [Cambridge University Press](https://www.cambridge.org/highereducation/books/introduction-to-electrodynamics/3AB220820DBB628E5A43D52C4B011ED4) |
+| B044 | Introduction to Quantum Mechanics, Griffiths and Schroeter, 3rd ed. | T43–T47 | Recommended | Unread | [Cambridge University Press](https://www.cambridge.org/highereducation/books/introduction-to-quantum-mechanics/990799CA07A83FC5312402AF6860311E) |
+| B045 | Statistical Physics of Particles, Mehran Kardar | T30–T32 | Reference | Unread | [MIT course reference](https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/) |
+| B046 | An Introduction to Genetic Analysis, Griffiths et al., 7th ed. | T49 | Recommended | Unread | [MIT syllabus recommendation](https://ocw.mit.edu/courses/7-03-genetics-fall-2004/pages/syllabus/) |
 
 ## Reading records
 
