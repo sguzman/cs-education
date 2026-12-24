@@ -6,6 +6,10 @@ Use the in-chat interactive single-select quiz widget for optional rounds of at 
 
 Use [screen-v0.1](../assessments/README.md) as draft material. A round may cover one track or two five-question screens. Keep answer keys out of the prompt. After submission, record results only when the selections are available to the assistant. Widget results may stay in the interface. In that case ask the learner to share the selections or result if they want a persistent record. Skips remain unassessed. Do not penalize guessing beyond an incorrect response.
 
+## Before assessment
+
+Review the [proficiency milestones](proficiency-milestones.md) for the selected track. No assessment begins without explicit opt-in. If a copy-and-paste HUD is used, record only the answers actually sent into chat.
+
 ## Scoring
 
 - Score correct answers 1 and incorrect or IDK answers 0. Skip and missing responses remain unassessed.
