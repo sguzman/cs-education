@@ -1,6 +1,6 @@
 # Competency map
 
-This map defines the domains whose scores are kept separate. The initial eight broad areas are joined by three separate AI-related specializations. AI is a family label, not one score. Add tracks when an area becomes a sustained interest. Course pathways are mapped as curated starting points. Question banks are still to be built and reviewed.
+This map defines the domains whose scores are kept separate. The initial broad areas are joined by four separate AI-related specializations and a separate type-theory track. AI is a family label, not one score. Add tracks when an area becomes a sustained interest. Course pathways are mapped as curated starting points. Question banks are still to be built and reviewed.
 
 | Track | Competencies to assess |
 | --- | --- |
