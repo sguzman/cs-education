@@ -1,4 +1,4 @@
-# HCI and society
+# Human-computer interaction
 
 Status: proposed
 
