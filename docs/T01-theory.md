@@ -33,3 +33,7 @@ B001, B011, B012 in the [book catalog](../reading/books.md). Read the chapters r
 A correct proof or reduction; a written complexity analysis; a benchmark with baselines, repeated trials and a limitations note.
 
 A high multiple-choice score supports the knowledge milestone. Research completion also needs the artifact evidence above.
+
+## Relationship to complexity theory
+
+T01 retains introductory computability and complexity as breadth. [T60](T60-computational-complexity.md) separately scores resource-bounded computation, hierarchy theorems, completeness, randomness and lower bounds. Keep earlier T01 evidence intact.
