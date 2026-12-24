@@ -21,12 +21,12 @@ This is a starter shelf, not a completed reading plan. Several entries still nee
 | B015 | Cryptography Engineering: Design Principles and Practical Applications, Ferguson, Schneier and Kohno | T06 | Reference | Unread | [Wiley](https://onlinelibrary.wiley.com/doi/book/10.1002/9781118722367) |
 | B016 | Designing with the Mind in Mind, Johnson, 3rd ed. | T07 | Recommended | Unread | [Elsevier](https://shop.elsevier.com/books/designing-with-the-mind-in-mind/johnson/978-0-12-818202-4) |
 | B017 | Research Methods in Human-Computer Interaction, Lazar, Feng and Hochheiser, 2nd ed. | T07 | Recommended | Unread | [Elsevier](https://www.educate.elsevier.com/book/details/9780128053904) |
-| B018 | Numerical Linear Algebra, Trefethen and Bau | T08 | Recommended | Unread | Curator recommendation |
+| B018 | Numerical Linear Algebra, Trefethen and Bau | T08 | Recommended | Unread | [Author's book page](https://people.maths.ox.ac.uk/trefethen/text.html) |
 | B019 | Numerical Optimization, Nocedal and Wright, 2nd ed. | T08 | Reference | Unread | [Springer](https://link.springer.com/book/10.1007/978-0-387-40065-5) |
-| B020 | Introduction to Applied Mathematics, Strang | T08 | Reference | Unread | Curator recommendation |
+| B020 | Introduction to Applied Mathematics, Strang | T08 | Reference | Unread | [Author's book page](https://math.mit.edu/~gs/books/itam.html) |
 
 ## Reading records
 
 For each reading session, record the book ID, chapter or section, date, notes and evidence of exercises in `evidence/`. Mark a book finished only after the intended reading scope is recorded. A reference consultation can remain unread. Record edition changes when relevant.
 
-The catalog is a curated starting list. Publisher or author pages are supplied where verified. Entries still marked curator recommendation need bibliographic source verification before a book is assigned as required reading. Inclusion does not imply a university requires the book.
+The catalog is a curated starting list. Publisher or author pages are supplied where verified. Each title now has a publisher, author or university source. These are recommendations and supplementary references, not a claim that every book is required. Inclusion does not imply a university requires the book.
