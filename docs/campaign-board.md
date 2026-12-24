@@ -47,3 +47,7 @@ Choose campaigns during C03. These are alternatives and can be pursued independe
 | [C22 UX/UI redesign](../campaigns/C22-ux-ui.md) | Planned | Basic programming or design-tool familiarity | None recorded |
 | [C23 Technology ethics casebook](../campaigns/C23-ethics.md) | Planned | None | None recorded |
 | [C24 Category theory in semantics](../campaigns/C24-category-theory.md) | Planned | Sets, functions, proofs and programming-language semantics | None recorded |
+
+| [C25 Haskell library](../campaigns/C25-haskell.md) | Planned | Haskell foundations | None recorded |
+| [C26 Rust systems library](../campaigns/C26-rust.md) | Planned | Rust foundations | None recorded |
+| [C27 Reproducible Nix project](../campaigns/C27-nix.md) | Planned | Nix foundations | None recorded |
