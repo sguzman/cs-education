@@ -5,7 +5,7 @@ Depends on: relevant [C02](C02-graduate-core.md) modules and [T03-languages](../
 
 ## Research question
 
-Which errors can a small static language implementation rule out?
+How do language semantics and compiler design choices affect program behavior?
 
 ## Readings
 
@@ -13,9 +13,9 @@ Use B004, B005 from the [book catalog](../reading/books.md). Select chapters aft
 
 ## Tasks
 
-- [ ] Read operational semantics and typing rules. Write rules for a small expression language.
-- [ ] Implement an interpreter and type checker with positive and negative tests.
-- [ ] State progress and preservation for the chosen fragment. Prove them or identify unresolved cases.
+- [ ] Specify the syntax and evaluation behavior of a small expression language.
+- [ ] Implement an interpreter or compiler with tests for representative inputs.
+- [ ] Explain how the implementation follows the specified semantics and document any unsupported cases.
 - [ ] Write a report connecting the question, method, evidence and limitations.
 
 ## Exit criteria
