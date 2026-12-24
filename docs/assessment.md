@@ -37,6 +37,10 @@ For advanced research readiness, add an occasional small proof, design, code or 
 
 Record date, track, subdomain, bank version, raw score, percentage, confidence summary and next review. Keep the latest score and prior attempts so progress is visible. Never mark an untested domain as zero. Use not yet assessed.
 
+## Screen bank
+
+The [assessment bank](../assessments/README.md) contains draft screens for all 59 tracks. See [session protocol](assessment-sessions.md) for 10-question limits, scoring and private records. Screening results remain provisional.
+
 ## Immediate workflow
 
 Run short in-chat checks. Present a few questions, accept numbered letter answers, score them with explanations and update the relevant domain profile. Start with no assumptions about the user's knowledge. Adjust difficulty after each set. The user can pause any time.
