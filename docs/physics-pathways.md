@@ -54,6 +54,6 @@ The physics map follows OpenStax’s calculus-based *University Physics* in thre
 
 ## Progression
 
-Start with measurement, calculus and vectors. Mechanics supports thermal physics and waves. Electricity and magnetism support electromagnetic waves and optics. Quantum physics and relativity lead into modern subjects. Genetics starts independently with cell biology and probability. Advanced courses are optional extensions and require additional mathematics. A full graduate or doctoral curriculum still needs subject-specific course and research selection.
+Start with measurement, calculus and vectors. Mechanics supports thermal physics and waves. Electricity and magnetism support electromagnetic waves and optics. Quantum physics and relativity lead into modern subjects. Genetics starts independently with cell biology and probability. Advanced courses are optional extensions and require additional mathematics. The [advanced physics pathways](advanced-physics.md) add ten subject-specific routes. Doctoral research still requires a focused literature review and reviewed original work.
 
 Use the [book catalog](../reading/books.md), [competency map](competency-map.md) and [grading model](grading-model.md). All new tracks are unassessed.
