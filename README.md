@@ -6,14 +6,16 @@ An independent, graduate-level computer science education plan. Start from a CS 
 
 - [Program](docs/program.md) — stages, standards and workload.
 - [Curriculum research](docs/university-review.md) — comparison of university programs and design decisions.
-- [Tracks](docs/tracks.md) — eight areas of study and their prerequisites.
+- [Tracks](docs/tracks.md) — eight areas and their subdomains.
+- [Competency map](docs/competency-map.md) — the separate skills to assess.
+- [Assessment model](docs/assessment.md) — multiple-choice scoring and reporting.
 - [Campaign board](docs/campaign-board.md) — current work, dependencies and evidence.
 - [Book catalog](reading/books.md) — recommended books and reading status.
 - [Research practice](docs/research.md) — papers, experiments and research milestones.
 
 ## First action
 
-Begin [C01](campaigns/C01-baseline.md). Assess existing knowledge with small problems and artifacts. Record gaps and use the results to tailor the graduate core. All study and assessment work is currently unverified.
+Begin with a short in-chat multiple-choice check. Scores are kept by track and subdomain. The written diagnostic is available later as optional supporting evidence. All study and assessment work is currently unverified.
 
 ## Repository guide
 
