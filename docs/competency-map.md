@@ -1,6 +1,6 @@
 # Competency map
 
-This map defines the domains whose scores are kept separate. The initial broad areas are joined by four AI-related specializations, a separate type-theory track, an ethics track, and a UX/UI design track. AI is a family label, not one score. Add tracks when an area becomes a sustained interest. Course pathways are mapped as curated starting points. Question banks are still to be built and reviewed.
+This map defines the domains whose scores are kept separate. The initial broad areas are joined by four AI-related specializations, a separate type-theory track, an ethics track, a UX/UI design track, and a category-theory track. AI is a family label, not one score. Add tracks when an area becomes a sustained interest. Course pathways are mapped as curated starting points. Question banks are still to be built and reviewed.
 
 | Track | Competencies to assess |
 | --- | --- |
@@ -19,10 +19,12 @@ This map defines the domains whose scores are kept separate. The initial broad a
 | T07 HCI research and human factors | Human perception and interaction; interface design and evaluation; accessibility and inclusive design; qualitative and quantitative user research; socio-technical context and responsible study practice |
 | T08 Scientific computing | Linear algebra and numerical representations; numerical stability and error; numerical linear algebra; optimization and simulation; scientific reproducibility and uncertainty |
 
+| T15 Category theory | Categories and morphisms; functors and natural transformations; limits and colimits; representability and Yoneda; adjunctions and monads |
+
 ## Coverage rules
 
 Keep a score for each competency. Never fill missing scores with a track average. A brief check can sample one competency at a time. Course and book references will be attached to the exact competency they support after curriculum research.
 
 ## Map status
 
-Fourteen scored tracks are defined. HCI research and human factors (T07) is separated from practical UX/UI design (T14). Ethics and technology (T13) has its own case-based competencies and score. The AI subtracks are distinct so one broad AI score cannot hide differences between machine learning, LLMs, reasoning/planning and reinforcement learning. Competency lists are initial proposals and can be refined. No individual competency has been assessed yet.
+Fifteen scored tracks are defined. HCI research and human factors (T07) is separated from practical UX/UI design (T14). Ethics and technology (T13) has its own case-based competencies and score. The AI subtracks are distinct so one broad AI score cannot hide differences between machine learning, LLMs, reasoning/planning and reinforcement learning. Competency lists are initial proposals and can be refined. No individual competency has been assessed yet.
