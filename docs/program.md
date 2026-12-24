@@ -25,4 +25,4 @@ Core breadth covers discrete mathematics and probability, algorithms, systems, p
 
 ## Assessment
 
-Use four ratings for each learning outcome: unknown, developing, proficient, and independently demonstrated. Proficient means solving a representative problem with justified reasoning. Independently demonstrated means applying the concept to a new problem and explaining limitations. Record assessment method and evidence. Reading alone does not establish mastery.
+Use the separate competency score system in the [grading model](grading-model.md). It combines multiple-choice checks, delayed retention, transfer and a small applied component. Show unassessed competencies explicitly. The track scores remain separate. Reading alone does not establish mastery. The model is a practical learning rubric, not a validated psychometric scale or an accredited degree grade.
