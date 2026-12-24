@@ -55,3 +55,8 @@ Choose campaigns during C03. These are alternatives and can be pursued independe
 ## Physics and genetics campaigns
 
 [C28–C58](../campaigns/physics-and-genetics.md) are planned, independently selectable campaigns for T19–T49. Each lists preparation and an evidence deliverable. No work has been assessed.
+
+
+## Advanced physics campaigns
+
+[C59–C68](../campaigns/advanced-physics.md) are planned for T50–T59. Each is independently selectable and has a distinct evidence deliverable.
