@@ -1,0 +1,1336 @@
+{
+  "version": "screen-v0.1",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "T01-S01",
+      "track": "T01",
+      "competency": "Discrete structures and proof",
+      "level": "foundation",
+      "prompt": "To prove that 1 + 2 + … + n = n(n+1)/2 for every positive integer, which step is needed in an induction proof?",
+      "options": [
+        "Assume the formula for n and derive it for n+1, after checking a base case",
+        "Check only n=1 and n=2",
+        "Assume the formula for every n at the outset",
+        "Show the formula holds for one very large n"
+      ],
+      "source": "docs/T01-theory.md"
+    },
+    {
+      "id": "T01-S02",
+      "track": "T01",
+      "competency": "Discrete structures and proof",
+      "level": "application",
+      "prompt": "A relation is reflexive and transitive but not symmetric. What follows?",
+      "options": [
+        "It is an equivalence relation",
+        "It may be a partial order if it is also antisymmetric",
+        "It must be antisymmetric",
+        "It cannot be transitive on a finite set"
+      ],
+      "source": "docs/T01-theory.md"
+    },
+    {
+      "id": "T01-S03",
+      "track": "T01",
+      "competency": "data structures and graph algorithms",
+      "level": "foundation",
+      "prompt": "In an unweighted graph, which algorithm finds the minimum number of edges from a source to every reachable vertex?",
+      "options": [
+        "Depth-first search without additional bookkeeping",
+        "Breadth-first search",
+        "Prim’s minimum spanning tree algorithm",
+        "A topological sort"
+      ],
+      "source": "docs/T01-theory.md"
+    },
+    {
+      "id": "T01-S04",
+      "track": "T01",
+      "competency": "data structures and graph algorithms",
+      "level": "application",
+      "prompt": "A binary min-heap contains n elements. What is the worst-case time to insert one element using the usual array representation?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "source": "docs/T01-theory.md"
+    },
+    {
+      "id": "T01-S05",
+      "track": "T01",
+      "competency": "algorithm analysis and design",
+      "level": "foundation",
+      "prompt": "An algorithm repeatedly halves a sorted search interval until it is empty. What is its worst-case number of comparisons as n grows?",
+      "options": [
+        "Θ(log n)",
+        "Θ(n)",
+        "Θ(n log n)",
+        "Θ(1)"
+      ],
+      "source": "docs/T01-theory.md"
+    },
+    {
+      "id": "T01-S06",
+      "track": "T01",
+      "competency": "algorithm analysis and design",
+      "level": "application",
+      "prompt": "A dynamic array doubles its capacity whenever full. Over n appends starting from empty, what is the total time for standard copying and insertion?",
+      "options": [
+        "Θ(n²)",
+        "Θ(n log n)",
+        "Θ(n)",
+        "Θ(log n)"
+      ],
+      "source": "docs/T01-theory.md"
+    },
+    {
+      "id": "T01-S07",
+      "track": "T01",
+      "competency": "computability and complexity",
+      "level": "foundation",
+      "prompt": "Which statement about the general halting problem is correct?",
+      "options": [
+        "An algorithm decides it for all programs and inputs",
+        "It is undecidable for arbitrary programs and inputs",
+        "It is decidable by waiting long enough",
+        "It is equivalent to sorting"
+      ],
+      "source": "docs/T01-theory.md"
+    },
+    {
+      "id": "T01-S08",
+      "track": "T01",
+      "competency": "computability and complexity",
+      "level": "application",
+      "prompt": "For a decision problem in NP, what can be checked in polynomial time given an appropriate certificate?",
+      "options": [
+        "Whether a proposed yes-instance certificate is valid",
+        "The answer to every instance without a certificate",
+        "A proof that P equals NP",
+        "Every possible certificate by enumeration"
+      ],
+      "source": "docs/T01-theory.md"
+    },
+    {
+      "id": "T01-S09",
+      "track": "T01",
+      "competency": "randomized, approximation and advanced algorithms",
+      "level": "foundation",
+      "prompt": "Randomized quicksort chooses each pivot uniformly from the current subarray. What is its expected running time on n distinct elements?",
+      "options": [
+        "Θ(n²)",
+        "Θ(n log n)",
+        "Θ(log n)",
+        "Θ(n)"
+      ],
+      "source": "docs/T01-theory.md"
+    },
+    {
+      "id": "T01-S10",
+      "track": "T01",
+      "competency": "randomized, approximation and advanced algorithms",
+      "level": "application",
+      "prompt": "A minimization algorithm guarantees cost at most 2 times the optimum. If the optimum is 12, what does the guarantee imply?",
+      "options": [
+        "The algorithm must return exactly 24",
+        "Its cost is at most 24",
+        "Its cost is at least 24",
+        "Its cost is at most 6"
+      ],
+      "source": "docs/T01-theory.md"
+    },
+    {
+      "id": "T02-S01",
+      "track": "T02",
+      "competency": "Computer organization and architecture",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Explain faster access when nearby memory addresses are reused.",
+      "options": [
+        "Filesystem durability",
+        "Cache locality",
+        "Virtual memory",
+        "Mutex"
+      ],
+      "source": "docs/T02-systems.md"
+    },
+    {
+      "id": "T02-S02",
+      "track": "T02",
+      "competency": "operating systems and virtual memory",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Translate a process's addresses through page tables.",
+      "options": [
+        "Cache locality",
+        "Mutex",
+        "Virtual memory",
+        "Benchmarking"
+      ],
+      "source": "docs/T02-systems.md"
+    },
+    {
+      "id": "T02-S03",
+      "track": "T02",
+      "competency": "concurrency and synchronization",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Permit only one thread at a time into a critical section.",
+      "options": [
+        "Mutex",
+        "Benchmarking",
+        "Virtual memory",
+        "Cache locality"
+      ],
+      "source": "docs/T02-systems.md"
+    },
+    {
+      "id": "T02-S04",
+      "track": "T02",
+      "competency": "storage, filesystems and I/O",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Reason about data surviving a crash after a write.",
+      "options": [
+        "Virtual memory",
+        "Benchmarking",
+        "Filesystem durability",
+        "Cache locality"
+      ],
+      "source": "docs/T02-systems.md"
+    },
+    {
+      "id": "T02-S05",
+      "track": "T02",
+      "competency": "performance measurement and reliability",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Compare performance with controlled workloads and repeated measurements.",
+      "options": [
+        "Virtual memory",
+        "Benchmarking",
+        "Mutex",
+        "Cache locality"
+      ],
+      "source": "docs/T02-systems.md"
+    },
+    {
+      "id": "T03-S01",
+      "track": "T03",
+      "competency": "Programming language semantics",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe evaluation through individual execution steps.",
+      "options": [
+        "Code generation",
+        "Runtime system",
+        "Operational semantics",
+        "Compiler optimization"
+      ],
+      "source": "docs/T03-languages.md"
+    },
+    {
+      "id": "T03-S02",
+      "track": "T03",
+      "competency": "compiler construction and optimization",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Transform a program while preserving observable behavior.",
+      "options": [
+        "Runtime system",
+        "Compiler optimization",
+        "Operational semantics",
+        "Static analysis"
+      ],
+      "source": "docs/T03-languages.md"
+    },
+    {
+      "id": "T03-S03",
+      "track": "T03",
+      "competency": "static and dynamic program analysis",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Infer a property without executing the program.",
+      "options": [
+        "Runtime system",
+        "Static analysis",
+        "Compiler optimization",
+        "Code generation"
+      ],
+      "source": "docs/T03-languages.md"
+    },
+    {
+      "id": "T03-S04",
+      "track": "T03",
+      "competency": "language implementation",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Translate an intermediate representation to target instructions.",
+      "options": [
+        "Runtime system",
+        "Operational semantics",
+        "Code generation",
+        "Static analysis"
+      ],
+      "source": "docs/T03-languages.md"
+    },
+    {
+      "id": "T03-S05",
+      "track": "T03",
+      "competency": "runtime systems and language design",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Manage services such as allocation and garbage collection during execution.",
+      "options": [
+        "Compiler optimization",
+        "Code generation",
+        "Runtime system",
+        "Operational semantics"
+      ],
+      "source": "docs/T03-languages.md"
+    },
+    {
+      "id": "T04-S01",
+      "track": "T04",
+      "competency": "Relational modeling and query processing",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Choose between an index scan and a table scan.",
+      "options": [
+        "Failure model",
+        "Consensus",
+        "Transaction isolation",
+        "Query planning"
+      ],
+      "source": "docs/T04-distributed.md"
+    },
+    {
+      "id": "T04-S02",
+      "track": "T04",
+      "competency": "transactions and concurrency control",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Determine which concurrent transaction effects are visible.",
+      "options": [
+        "Failure model",
+        "Transaction isolation",
+        "Partitioning",
+        "Query planning"
+      ],
+      "source": "docs/T04-distributed.md"
+    },
+    {
+      "id": "T04-S03",
+      "track": "T04",
+      "competency": "distributed systems and failure models",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Specify whether nodes crash or send arbitrary messages.",
+      "options": [
+        "Failure model",
+        "Transaction isolation",
+        "Query planning",
+        "Partitioning"
+      ],
+      "source": "docs/T04-distributed.md"
+    },
+    {
+      "id": "T04-S04",
+      "track": "T04",
+      "competency": "replication, consistency and consensus",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Have replicas agree on a value despite failures.",
+      "options": [
+        "Transaction isolation",
+        "Query planning",
+        "Partitioning",
+        "Consensus"
+      ],
+      "source": "docs/T04-distributed.md"
+    },
+    {
+      "id": "T04-S05",
+      "track": "T04",
+      "competency": "large-scale data systems",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Distribute different ranges of a dataset across machines.",
+      "options": [
+        "Failure model",
+        "Query planning",
+        "Partitioning",
+        "Transaction isolation"
+      ],
+      "source": "docs/T04-distributed.md"
+    },
+    {
+      "id": "T05-S01",
+      "track": "T05",
+      "competency": "Probability and statistical inference",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Update a belief after observing evidence.",
+      "options": [
+        "Gradient descent",
+        "Clustering",
+        "Bayesian inference",
+        "Supervised learning"
+      ],
+      "source": "docs/T05-ml.md"
+    },
+    {
+      "id": "T05-S02",
+      "track": "T05",
+      "competency": "supervised learning and generalization",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Predict labels from labeled examples.",
+      "options": [
+        "Held-out evaluation",
+        "Supervised learning",
+        "Clustering",
+        "Bayesian inference"
+      ],
+      "source": "docs/T05-ml.md"
+    },
+    {
+      "id": "T05-S03",
+      "track": "T05",
+      "competency": "unsupervised learning and representation",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Group observations without supplied labels.",
+      "options": [
+        "Supervised learning",
+        "Held-out evaluation",
+        "Clustering",
+        "Bayesian inference"
+      ],
+      "source": "docs/T05-ml.md"
+    },
+    {
+      "id": "T05-S04",
+      "track": "T05",
+      "competency": "optimization and deep learning foundations",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Update parameters in the direction of decreasing loss.",
+      "options": [
+        "Bayesian inference",
+        "Held-out evaluation",
+        "Gradient descent",
+        "Clustering"
+      ],
+      "source": "docs/T05-ml.md"
+    },
+    {
+      "id": "T05-S05",
+      "track": "T05",
+      "competency": "experimental evaluation and generalization",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Measure performance on examples excluded from training.",
+      "options": [
+        "Supervised learning",
+        "Bayesian inference",
+        "Clustering",
+        "Held-out evaluation"
+      ],
+      "source": "docs/T05-ml.md"
+    },
+    {
+      "id": "T06-S01",
+      "track": "T06",
+      "competency": "Security models and threat analysis",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Identify assets, adversaries and trust boundaries.",
+      "options": [
+        "Network security",
+        "Usable security",
+        "Authenticated encryption",
+        "Threat modeling"
+      ],
+      "source": "docs/T06-security.md"
+    },
+    {
+      "id": "T06-S02",
+      "track": "T06",
+      "competency": "systems and network security",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Protect communications crossing an untrusted network.",
+      "options": [
+        "Data minimization",
+        "Authenticated encryption",
+        "Usable security",
+        "Network security"
+      ],
+      "source": "docs/T06-security.md"
+    },
+    {
+      "id": "T06-S03",
+      "track": "T06",
+      "competency": "cryptographic foundations",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Provide confidentiality and integrity for messages.",
+      "options": [
+        "Data minimization",
+        "Network security",
+        "Threat modeling",
+        "Authenticated encryption"
+      ],
+      "source": "docs/T06-security.md"
+    },
+    {
+      "id": "T06-S04",
+      "track": "T06",
+      "competency": "privacy and data protection",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Collect only personal information needed for a purpose.",
+      "options": [
+        "Network security",
+        "Threat modeling",
+        "Usable security",
+        "Data minimization"
+      ],
+      "source": "docs/T06-security.md"
+    },
+    {
+      "id": "T06-S05",
+      "track": "T06",
+      "competency": "secure design and usable security",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Design safeguards people can understand and operate.",
+      "options": [
+        "Data minimization",
+        "Authenticated encryption",
+        "Usable security",
+        "Network security"
+      ],
+      "source": "docs/T06-security.md"
+    },
+    {
+      "id": "T07-S01",
+      "track": "T07",
+      "competency": "Human perception and interaction",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Study how visual contrast affects detection of a signal.",
+      "options": [
+        "Inclusive design",
+        "Qualitative research",
+        "Sociotechnical analysis",
+        "Human perception"
+      ],
+      "source": "docs/T07-hci.md"
+    },
+    {
+      "id": "T07-S02",
+      "track": "T07",
+      "competency": "interface design and evaluation",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Observe participants performing tasks and measure errors.",
+      "options": [
+        "Qualitative research",
+        "Inclusive design",
+        "Human perception",
+        "Usability evaluation"
+      ],
+      "source": "docs/T07-hci.md"
+    },
+    {
+      "id": "T07-S03",
+      "track": "T07",
+      "competency": "accessibility and inclusive design",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Include people with different access needs in design decisions.",
+      "options": [
+        "Sociotechnical analysis",
+        "Qualitative research",
+        "Inclusive design",
+        "Usability evaluation"
+      ],
+      "source": "docs/T07-hci.md"
+    },
+    {
+      "id": "T07-S04",
+      "track": "T07",
+      "competency": "qualitative and quantitative user research",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Analyze interview responses for recurring themes.",
+      "options": [
+        "Qualitative research",
+        "Usability evaluation",
+        "Inclusive design",
+        "Human perception"
+      ],
+      "source": "docs/T07-hci.md"
+    },
+    {
+      "id": "T07-S05",
+      "track": "T07",
+      "competency": "socio-technical context and responsible study practice",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Examine how workplace rules shape use of an interface.",
+      "options": [
+        "Inclusive design",
+        "Qualitative research",
+        "Human perception",
+        "Sociotechnical analysis"
+      ],
+      "source": "docs/T07-hci.md"
+    },
+    {
+      "id": "T08-S01",
+      "track": "T08",
+      "competency": "Linear algebra and numerical representations",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Ask how perturbations in input affect the exact solution.",
+      "options": [
+        "Conditioning",
+        "Numerical stability",
+        "Reproducibility",
+        "Matrix factorization"
+      ],
+      "source": "docs/T08-scientific.md"
+    },
+    {
+      "id": "T08-S02",
+      "track": "T08",
+      "competency": "numerical stability and error",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Ask whether rounding errors grow excessively during computation.",
+      "options": [
+        "Conditioning",
+        "Matrix factorization",
+        "Optimization",
+        "Numerical stability"
+      ],
+      "source": "docs/T08-scientific.md"
+    },
+    {
+      "id": "T08-S03",
+      "track": "T08",
+      "competency": "numerical linear algebra",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Solve a linear system using factors of its coefficient matrix.",
+      "options": [
+        "Reproducibility",
+        "Numerical stability",
+        "Matrix factorization",
+        "Optimization"
+      ],
+      "source": "docs/T08-scientific.md"
+    },
+    {
+      "id": "T08-S04",
+      "track": "T08",
+      "competency": "optimization and simulation",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Find parameters minimizing an objective function.",
+      "options": [
+        "Conditioning",
+        "Reproducibility",
+        "Matrix factorization",
+        "Optimization"
+      ],
+      "source": "docs/T08-scientific.md"
+    },
+    {
+      "id": "T08-S05",
+      "track": "T08",
+      "competency": "scientific reproducibility and uncertainty",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Record inputs, versions and methods so results can be repeated.",
+      "options": [
+        "Reproducibility",
+        "Conditioning",
+        "Optimization",
+        "Matrix factorization"
+      ],
+      "source": "docs/T08-scientific.md"
+    },
+    {
+      "id": "T09-S01",
+      "track": "T09",
+      "competency": "Tokenization and data",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Split text into units represented by token IDs.",
+      "options": [
+        "Tokenization",
+        "Evaluation leakage",
+        "Fine-tuning",
+        "Attention"
+      ],
+      "source": "docs/T09-llms.md"
+    },
+    {
+      "id": "T09-S02",
+      "track": "T09",
+      "competency": "transformer architecture and objectives",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Compute context-dependent weighted combinations of value vectors.",
+      "options": [
+        "Attention",
+        "Fine-tuning",
+        "Tokenization",
+        "Inference batching"
+      ],
+      "source": "docs/T09-llms.md"
+    },
+    {
+      "id": "T09-S03",
+      "track": "T09",
+      "competency": "pretraining and adaptation",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Adapt a pretrained language model using task-specific examples.",
+      "options": [
+        "Fine-tuning",
+        "Evaluation leakage",
+        "Tokenization",
+        "Inference batching"
+      ],
+      "source": "docs/T09-llms.md"
+    },
+    {
+      "id": "T09-S04",
+      "track": "T09",
+      "competency": "evaluation and failure analysis",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? A test example also appears in the training data.",
+      "options": [
+        "Inference batching",
+        "Fine-tuning",
+        "Evaluation leakage",
+        "Tokenization"
+      ],
+      "source": "docs/T09-llms.md"
+    },
+    {
+      "id": "T09-S05",
+      "track": "T09",
+      "competency": "inference systems and responsible deployment",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Serve multiple model requests together to improve throughput.",
+      "options": [
+        "Inference batching",
+        "Tokenization",
+        "Fine-tuning",
+        "Evaluation leakage"
+      ],
+      "source": "docs/T09-llms.md"
+    },
+    {
+      "id": "T10-S01",
+      "track": "T10",
+      "competency": "Search and heuristics",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Use an estimate of remaining cost to guide graph exploration.",
+      "options": [
+        "Expected utility",
+        "Heuristic search",
+        "Constraint satisfaction",
+        "Multi-agent reasoning"
+      ],
+      "source": "docs/T10-classical-ai.md"
+    },
+    {
+      "id": "T10-S02",
+      "track": "T10",
+      "competency": "logic and knowledge representation",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Derive conclusions from formal premises.",
+      "options": [
+        "Heuristic search",
+        "Logical inference",
+        "Constraint satisfaction",
+        "Multi-agent reasoning"
+      ],
+      "source": "docs/T10-classical-ai.md"
+    },
+    {
+      "id": "T10-S03",
+      "track": "T10",
+      "competency": "constraint satisfaction and planning",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Assign values subject to rules between variables.",
+      "options": [
+        "Multi-agent reasoning",
+        "Heuristic search",
+        "Expected utility",
+        "Constraint satisfaction"
+      ],
+      "source": "docs/T10-classical-ai.md"
+    },
+    {
+      "id": "T10-S04",
+      "track": "T10",
+      "competency": "decision-making under uncertainty",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Compare actions by probability-weighted outcomes.",
+      "options": [
+        "Multi-agent reasoning",
+        "Logical inference",
+        "Expected utility",
+        "Constraint satisfaction"
+      ],
+      "source": "docs/T10-classical-ai.md"
+    },
+    {
+      "id": "T10-S05",
+      "track": "T10",
+      "competency": "multi-agent reasoning and evaluation",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Model decisions made by agents with different objectives.",
+      "options": [
+        "Constraint satisfaction",
+        "Multi-agent reasoning",
+        "Expected utility",
+        "Logical inference"
+      ],
+      "source": "docs/T10-classical-ai.md"
+    },
+    {
+      "id": "T11-S01",
+      "track": "T11",
+      "competency": "MDPs and return",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Model states, actions, transition probabilities and rewards.",
+      "options": [
+        "Markov decision process",
+        "Temporal-difference learning",
+        "Off-policy evaluation",
+        "Exploration"
+      ],
+      "source": "docs/T11-reinforcement-learning.md"
+    },
+    {
+      "id": "T11-S02",
+      "track": "T11",
+      "competency": "dynamic programming and value functions",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Repeatedly apply a Bellman optimality update.",
+      "options": [
+        "Value iteration",
+        "Markov decision process",
+        "Temporal-difference learning",
+        "Exploration"
+      ],
+      "source": "docs/T11-reinforcement-learning.md"
+    },
+    {
+      "id": "T11-S03",
+      "track": "T11",
+      "competency": "model-free prediction and control",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Update a value estimate from a sampled transition and a bootstrap estimate.",
+      "options": [
+        "Markov decision process",
+        "Value iteration",
+        "Exploration",
+        "Temporal-difference learning"
+      ],
+      "source": "docs/T11-reinforcement-learning.md"
+    },
+    {
+      "id": "T11-S04",
+      "track": "T11",
+      "competency": "exploration and policy optimization",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Try actions whose rewards are still uncertain.",
+      "options": [
+        "Exploration",
+        "Value iteration",
+        "Temporal-difference learning",
+        "Markov decision process"
+      ],
+      "source": "docs/T11-reinforcement-learning.md"
+    },
+    {
+      "id": "T11-S05",
+      "track": "T11",
+      "competency": "offline evaluation and experimental design",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Estimate a new policy's return from data collected by another policy.",
+      "options": [
+        "Value iteration",
+        "Markov decision process",
+        "Exploration",
+        "Off-policy evaluation"
+      ],
+      "source": "docs/T11-reinforcement-learning.md"
+    },
+    {
+      "id": "T12-S01",
+      "track": "T12",
+      "competency": "Lambda calculus",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Represent a function by binding a variable in an expression.",
+      "options": [
+        "Dependent types",
+        "Parametric polymorphism",
+        "Lambda abstraction",
+        "Type soundness"
+      ],
+      "source": "docs/T12-type-theory.md"
+    },
+    {
+      "id": "T12-S02",
+      "track": "T12",
+      "competency": "typing judgments and normalization",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Reduce a term until no applicable reduction remains.",
+      "options": [
+        "Normalization",
+        "Dependent types",
+        "Lambda abstraction",
+        "Parametric polymorphism"
+      ],
+      "source": "docs/T12-type-theory.md"
+    },
+    {
+      "id": "T12-S03",
+      "track": "T12",
+      "competency": "type soundness and metatheory",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Establish progress and preservation for a type system.",
+      "options": [
+        "Type soundness",
+        "Dependent types",
+        "Parametric polymorphism",
+        "Normalization"
+      ],
+      "source": "docs/T12-type-theory.md"
+    },
+    {
+      "id": "T12-S04",
+      "track": "T12",
+      "competency": "polymorphism and type constructors",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Give one function a type valid for many type arguments.",
+      "options": [
+        "Dependent types",
+        "Normalization",
+        "Parametric polymorphism",
+        "Lambda abstraction"
+      ],
+      "source": "docs/T12-type-theory.md"
+    },
+    {
+      "id": "T12-S05",
+      "track": "T12",
+      "competency": "dependent types and proof assistants",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Allow a type to depend on a term.",
+      "options": [
+        "Dependent types",
+        "Parametric polymorphism",
+        "Lambda abstraction",
+        "Type soundness"
+      ],
+      "source": "docs/T12-type-theory.md"
+    },
+    {
+      "id": "T13-S01",
+      "track": "T13",
+      "competency": "Ethical reasoning",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Evaluate an action by its expected outcomes.",
+      "options": [
+        "Professional duty",
+        "Stakeholder analysis",
+        "Consequentialism",
+        "Governance"
+      ],
+      "source": "docs/T13-ethics.md"
+    },
+    {
+      "id": "T13-S02",
+      "track": "T13",
+      "competency": "professional codes and duties",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Consider an engineer's obligation to disclose a serious risk.",
+      "options": [
+        "Governance",
+        "Case analysis",
+        "Professional duty",
+        "Consequentialism"
+      ],
+      "source": "docs/T13-ethics.md"
+    },
+    {
+      "id": "T13-S03",
+      "track": "T13",
+      "competency": "stakeholder and harm analysis",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Identify who may benefit or be harmed by a system.",
+      "options": [
+        "Case analysis",
+        "Governance",
+        "Professional duty",
+        "Stakeholder analysis"
+      ],
+      "source": "docs/T13-ethics.md"
+    },
+    {
+      "id": "T13-S04",
+      "track": "T13",
+      "competency": "applied technology cases",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Apply ethical considerations to a concrete technology decision.",
+      "options": [
+        "Case analysis",
+        "Stakeholder analysis",
+        "Professional duty",
+        "Governance"
+      ],
+      "source": "docs/T13-ethics.md"
+    },
+    {
+      "id": "T13-S05",
+      "track": "T13",
+      "competency": "governance, policy and responsible deployment",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Set accountable review and appeal processes for deployment.",
+      "options": [
+        "Governance",
+        "Professional duty",
+        "Stakeholder analysis",
+        "Case analysis"
+      ],
+      "source": "docs/T13-ethics.md"
+    },
+    {
+      "id": "T14-S01",
+      "track": "T14",
+      "competency": "User goals and information architecture",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Organize content so users can find it.",
+      "options": [
+        "Prototyping",
+        "Visual hierarchy",
+        "Information architecture",
+        "Interaction feedback"
+      ],
+      "source": "docs/T14-ux-ui.md"
+    },
+    {
+      "id": "T14-S02",
+      "track": "T14",
+      "competency": "interaction patterns and feedback",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Show whether a requested action succeeded.",
+      "options": [
+        "Accessibility evaluation",
+        "Prototyping",
+        "Interaction feedback",
+        "Information architecture"
+      ],
+      "source": "docs/T14-ux-ui.md"
+    },
+    {
+      "id": "T14-S03",
+      "track": "T14",
+      "competency": "visual hierarchy and design systems",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Use size and spacing to guide attention.",
+      "options": [
+        "Prototyping",
+        "Information architecture",
+        "Visual hierarchy",
+        "Accessibility evaluation"
+      ],
+      "source": "docs/T14-ux-ui.md"
+    },
+    {
+      "id": "T14-S04",
+      "track": "T14",
+      "competency": "prototyping and iteration",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Build a low-cost model of an interface to explore alternatives.",
+      "options": [
+        "Interaction feedback",
+        "Prototyping",
+        "Visual hierarchy",
+        "Information architecture"
+      ],
+      "source": "docs/T14-ux-ui.md"
+    },
+    {
+      "id": "T14-S05",
+      "track": "T14",
+      "competency": "usability and accessible interface evaluation",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Check whether keyboard-only users can complete a task.",
+      "options": [
+        "Visual hierarchy",
+        "Prototyping",
+        "Information architecture",
+        "Accessibility evaluation"
+      ],
+      "source": "docs/T14-ux-ui.md"
+    },
+    {
+      "id": "T15-S01",
+      "track": "T15",
+      "competency": "Categories and morphisms",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Specify objects, arrows, identities and associative composition.",
+      "options": [
+        "Adjunction",
+        "Yoneda lemma",
+        "Limit",
+        "Category"
+      ],
+      "source": "docs/T15-category-theory.md"
+    },
+    {
+      "id": "T15-S02",
+      "track": "T15",
+      "competency": "functors and natural transformations",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Map objects and arrows while preserving identities and composition.",
+      "options": [
+        "Functor",
+        "Yoneda lemma",
+        "Category",
+        "Adjunction"
+      ],
+      "source": "docs/T15-category-theory.md"
+    },
+    {
+      "id": "T15-S03",
+      "track": "T15",
+      "competency": "limits and colimits",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe a universal cone to a diagram.",
+      "options": [
+        "Adjunction",
+        "Limit",
+        "Category",
+        "Functor"
+      ],
+      "source": "docs/T15-category-theory.md"
+    },
+    {
+      "id": "T15-S04",
+      "track": "T15",
+      "competency": "representability and Yoneda",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Relate maps from a representable functor to evaluation at an object.",
+      "options": [
+        "Adjunction",
+        "Limit",
+        "Yoneda lemma",
+        "Category"
+      ],
+      "source": "docs/T15-category-theory.md"
+    },
+    {
+      "id": "T15-S05",
+      "track": "T15",
+      "competency": "adjunctions and monads",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe a natural correspondence between two families of morphisms.",
+      "options": [
+        "Functor",
+        "Adjunction",
+        "Category",
+        "Limit"
+      ],
+      "source": "docs/T15-category-theory.md"
+    },
+    {
+      "id": "T16-S01",
+      "track": "T16",
+      "competency": "Pure functions and data types",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Represent alternatives with constructors and inspect them by pattern matching.",
+      "options": [
+        "Algebraic data type",
+        "Cabal",
+        "Type class",
+        "IO"
+      ],
+      "source": "docs/T16-haskell.md"
+    },
+    {
+      "id": "T16-S02",
+      "track": "T16",
+      "competency": "type inference and classes",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Specify operations available for types with instances.",
+      "options": [
+        "Cabal",
+        "Laziness",
+        "Type class",
+        "IO"
+      ],
+      "source": "docs/T16-haskell.md"
+    },
+    {
+      "id": "T16-S03",
+      "track": "T16",
+      "competency": "laziness and strictness",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Delay evaluation until a value is demanded.",
+      "options": [
+        "Cabal",
+        "Algebraic data type",
+        "Laziness",
+        "IO"
+      ],
+      "source": "docs/T16-haskell.md"
+    },
+    {
+      "id": "T16-S04",
+      "track": "T16",
+      "competency": "IO and concurrency",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Sequence computations that interact with the outside world.",
+      "options": [
+        "IO",
+        "Algebraic data type",
+        "Type class",
+        "Cabal"
+      ],
+      "source": "docs/T16-haskell.md"
+    },
+    {
+      "id": "T16-S05",
+      "track": "T16",
+      "competency": "GHC, Cabal and testing",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe package dependencies and build targets.",
+      "options": [
+        "Algebraic data type",
+        "Cabal",
+        "IO",
+        "Laziness"
+      ],
+      "source": "docs/T16-haskell.md"
+    },
+    {
+      "id": "T17-S01",
+      "track": "T17",
+      "competency": "Ownership and lifetimes",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Temporarily access a value through a reference under aliasing rules.",
+      "options": [
+        "Cargo",
+        "Unsafe invariant",
+        "Async runtime",
+        "Borrowing"
+      ],
+      "source": "docs/T17-rust.md"
+    },
+    {
+      "id": "T17-S02",
+      "track": "T17",
+      "competency": "traits and errors",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Represent success or failure in a return value.",
+      "options": [
+        "Borrowing",
+        "Cargo",
+        "Result",
+        "Unsafe invariant"
+      ],
+      "source": "docs/T17-rust.md"
+    },
+    {
+      "id": "T17-S03",
+      "track": "T17",
+      "competency": "crates and Cargo",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Build a crate and resolve its dependencies.",
+      "options": [
+        "Async runtime",
+        "Result",
+        "Borrowing",
+        "Cargo"
+      ],
+      "source": "docs/T17-rust.md"
+    },
+    {
+      "id": "T17-S04",
+      "track": "T17",
+      "competency": "concurrency and async",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Poll futures and schedule work when they can progress.",
+      "options": [
+        "Borrowing",
+        "Result",
+        "Cargo",
+        "Async runtime"
+      ],
+      "source": "docs/T17-rust.md"
+    },
+    {
+      "id": "T17-S05",
+      "track": "T17",
+      "competency": "unsafe invariants and performance",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Document conditions required for an unsafe operation to be sound.",
+      "options": [
+        "Async runtime",
+        "Unsafe invariant",
+        "Borrowing",
+        "Cargo"
+      ],
+      "source": "docs/T17-rust.md"
+    },
+    {
+      "id": "T18-S01",
+      "track": "T18",
+      "competency": "Expressions and evaluation",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Evaluate an expression into an attribute set.",
+      "options": [
+        "Lock file",
+        "Nix evaluation",
+        "Module system",
+        "Derivation"
+      ],
+      "source": "docs/T18-nix.md"
+    },
+    {
+      "id": "T18-S02",
+      "track": "T18",
+      "competency": "derivations and the store",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe a build with specified inputs and outputs.",
+      "options": [
+        "Nix evaluation",
+        "Lock file",
+        "Derivation",
+        "Module system"
+      ],
+      "source": "docs/T18-nix.md"
+    },
+    {
+      "id": "T18-S03",
+      "track": "T18",
+      "competency": "flakes and locking",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Record resolved revisions of flake inputs.",
+      "options": [
+        "Home Manager",
+        "Nix evaluation",
+        "Lock file",
+        "Derivation"
+      ],
+      "source": "docs/T18-nix.md"
+    },
+    {
+      "id": "T18-S04",
+      "track": "T18",
+      "competency": "modules and overlays",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Merge option definitions from several configuration modules.",
+      "options": [
+        "Derivation",
+        "Nix evaluation",
+        "Lock file",
+        "Module system"
+      ],
+      "source": "docs/T18-nix.md"
+    },
+    {
+      "id": "T18-S05",
+      "track": "T18",
+      "competency": "NixOS, Home Manager and packaging",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Manage user-level packages and configuration files.",
+      "options": [
+        "Nix evaluation",
+        "Module system",
+        "Lock file",
+        "Home Manager"
+      ],
+      "source": "docs/T18-nix.md"
+    }
+  ]
+}
