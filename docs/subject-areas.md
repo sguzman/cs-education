@@ -5,7 +5,7 @@ Group tracks by subject area. Track scores remain separate.
 | Subject area | Status | Tracks |
 | --- | --- | --- |
 | Computing | Active | T01–T18, including languages and tools |
-| Physics | Active | T19–T48, mapped to OpenStax University Physics |
+| Physics | Active | T19–T48 introductory; T50–T59 advanced |
 | Biology | Active | T49 Genetics |
 | Mathematics | Possible expansion | Category theory T15 overlaps this area |
 
