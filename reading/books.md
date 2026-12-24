@@ -58,6 +58,7 @@ This is a sourced starter shelf, not a chapter-by-chapter reading plan. Each tit
 | B052 | Introduction to Plasma Physics and Controlled Fusion, Francis F. Chen, 3rd ed. | T56 | Recommended | Unread | [Springer](https://link.springer.com/book/10.1007/978-3-319-22309-4) |
 | B053 | An Introduction to Error Analysis, John R. Taylor, 2nd ed. | T58 | Recommended | Unread | [MIT Press](https://mitpress.mit.edu/9780935702750/introduction-to-error-analysis/) |
 | B054 | Mathematical Methods for Physicists, Tai L. Chow | T59 | Recommended | Unread | [Cambridge University Press](https://www.cambridge.org/core/books/mathematical-methods-for-physicists/A6FFE86CA784537207F4A3C6F5D1F723) |
+| B055 | Computational Complexity: A Modern Approach, Sanjeev Arora and Boaz Barak | T60 | Core | Unread | [Cambridge University Press](https://www.cambridge.org/core/books/computational-complexity/3453CAFDEB0B4820B186FE69A64E1086) |
 
 ## Reading records
 
