@@ -4,7 +4,7 @@ This is the grading model for later assessments. It is a proposed learning rubri
 
 ## Separate scores
 
-Maintain a score from 0 to 100 for each competency in the [competency map](competency-map.md). Each of the eight track scores is the equal-weight mean of its competency scores only after every core competency has a reportable score. Always display all competency scores alongside the track score. Never let strengths in one competency conceal a gap in another.
+Maintain a score from 0 to 100 for each competency in the [competency map](competency-map.md). Each track score is the equal-weight mean of its competency scores only after every core competency has a reportable score. Always display all competency scores alongside the track score. Never let strengths in one competency conceal a gap in another.
 
 Use **not yet assessed** where evidence is insufficient. Do not convert missing work into zero.
 
