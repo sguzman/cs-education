@@ -20,6 +20,10 @@ Reviewed 2026-12-23. These are public program descriptions, not a claim of equiv
 
 Use public materials only when accessible. Archived courses may be dated. Review course versions before adopting assignments. Course references are guides for independently designed work.
 
+## Current research status
+
+This is a first-pass comparison of degree structures and a few course-level examples. It is not a complete curriculum survey. Courses are not yet mapped to each competency. Next research should gather current graduate syllabi from each university, capture prerequisites and learning outcomes, and compare overlaps for every subdomain in the competency map. Then attach readings to the specific course and competency they support.
+
 ## Synthesis
 
 The shared core and optional depth draw on the breadth/depth pattern. The research stages add replication, reproducibility, original investigation and a defense. No institution has approved this plan. Additional university reviews can be added when they change a curriculum decision.
