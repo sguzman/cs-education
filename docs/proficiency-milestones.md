@@ -19,7 +19,7 @@ Use the [grading model](grading-model.md) for the 0–100 score. Concept and app
 
 A stable competency score needs at least 20 reviewed questions across multiple sessions, including varied difficulty and application. Delayed and transfer evidence must be fresh. Keep each competency separate. The track score is the equal-weight mean only when all five competencies have reportable scores. Record component scores, evidence, dates and question versions.
 
-Each track page lists a concrete foundation check for each of its five competencies, followed by grade criteria and examples of work at that depth. Use the checks to identify the knowledge involved and the grade criteria to distinguish guided, routine, independent and advanced work. The examples are illustrative. A single example or short screen cannot establish a grade. Assess the entire track scope using the scoring rules above. An A describes the assessed material and does not establish a degree or research readiness.
+Each track lists five competencies. Each competency has its own A, B, C, D and F working-knowledge criteria, with specific tasks for that subject. Across 60 tracks this gives 300 competency progressions and 1,500 grade descriptions. Use them to select evidence and study targets at the intended depth. A single example or short screen cannot establish a grade. Assess the entire track scope using the scoring rules above. An A describes the assessed material and does not establish a degree or research readiness.
 
 ## Study milestones
 
