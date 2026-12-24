@@ -1,25 +1,35 @@
-# T01 · Theory and algorithms
+# Theory and algorithms
 
 Status: proposed
 
-## Preparation
+## Competencies
 
-Discrete math and proof techniques. Confirm prerequisites with [C01](../campaigns/C01-baseline.md).
+Assess each competency separately. A missing score stays not yet assessed. See the [competency map](competency-map.md) and [grading model](grading-model.md).
 
-## Study sequence
+- Discrete structures and proof
+- data structures and graph algorithms
+- algorithm analysis and design
+- computability and complexity
+- randomized, approximation and advanced algorithms
 
-Prove correctness and complexity for graph algorithms, construct reductions, then study approximation and randomized analysis.
+## Course sequence
 
-Reference [MIT advanced algorithms](https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2008/pages/lecture-notes/). Suggested books are listed in the [catalog](../reading/books.md) under B001, B011, B012.
+Prerequisite repair → Stanford CS161 or Cornell CS4820/5820 → MIT 6.854J or Cornell CS6820 → research paper and algorithm evaluation. The [course pathway index](course-pathways.md) links to the current and archived official material. Course access and prerequisites vary.
 
-## Research direction
+## Recommended books
 
-Compare a graph optimization heuristic against exact solutions on controlled instances.
+B001, B011, B012 in the [book catalog](../reading/books.md). Read the chapters relevant to the current course unit. The catalog is a curated starting point. Not every title has been independently edition-checked yet.
 
-## Exit evidence
+## Milestones
 
-Complete representative advanced exercises with explanations, produce a substantial implementation or study, and write a report comparing the result against a baseline. Set concrete acceptance criteria when opening a depth campaign. Record limitations and unresolved questions.
+1. **Prerequisites** — meet prerequisite outcomes through screening checks or targeted review.
+2. **Graduate breadth** — complete core topics with practice questions and course assignments where available.
+3. **Depth** — finish the advanced course material and score at least 80 on delayed checks for selected core competencies.
+4. **Research** — complete [C10 · C10 Algorithms under uncertainty](../campaigns/C10-theory.md), including its artifact and limitations report.
+5. **Maintenance** — revisit a sample after a delay and record retention separately.
 
-## Optional campaign
+### Completion evidence
 
-[C10 · Algorithms under uncertainty](../campaigns/C10-theory.md) develops this track through a bounded investigation.
+A correct proof or reduction; a written complexity analysis; a benchmark with baselines, repeated trials and a limitations note.
+
+A high multiple-choice score supports the knowledge milestone. Research completion also needs the artifact evidence above.
