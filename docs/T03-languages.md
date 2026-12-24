@@ -1,8 +1,8 @@
-# Languages and verification
+# Programming languages and compilers
 
 Status: proposed
 
-## Competencies
+## Place in the track map\n\nThis track focuses on language semantics and implementation. Type theory has its own [T12 score](T12-type-theory.md).\n\n## Competencies
 
 Assess each competency separately. A missing score stays not yet assessed. See the [competency map](competency-map.md) and [grading model](grading-model.md).
 
