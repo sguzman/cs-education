@@ -1,6 +1,6 @@
 # Study tracks
 
-These are scored specializations, not a closed list. The first eight cover broad computer-science areas. T05, T09, T10 and T11 split AI into machine-learning foundations, language models, reasoning/planning, and reinforcement learning. Parent labels such as AI are organizational only and receive no combined score.
+These are scored specializations, not a closed list. The first eight cover broad computer-science areas. T05, T09, T10 and T11 split AI into machine-learning foundations, language models, reasoning/planning, and reinforcement learning. T12 gives type theory its own score, separate from language implementation. Parent labels such as AI are organizational only and receive no combined score.
 
 | Track | Focus | Course pathway |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ These are scored specializations, not a closed list. The first eight cover broad
 | [T08 Scientific computing](T08-scientific.md) | Numerical methods, simulation and reproducibility | Math → numerical methods → parallel/scientific computing |
 | [T09 LLMs and language models](T09-llms.md) | Language-model data, architecture, training, evaluation and inference | ML foundations → Stanford CS336 → research |
 | [T10 AI reasoning and planning](T10-classical-ai.md) | Search, logic, planning and decision systems | Discrete math/probability → AI methods → research |
-| [T11 Reinforcement learning](T11-reinforcement-learning.md) | Sequential decisions, control and policy evaluation | Probability/optimization → RL methods → research |
+| [T11 Reinforcement learning](T11-reinforcement-learning.md) | Sequential decisions, control and policy evaluation | Probability/optimization → RL methods → research |\n| [T12 Type theory](T12-type-theory.md) | Lambda calculus, formal type systems and proof | Proof/programming foundations → CMU 15-814 → type-theory research |
 
 ## Adding a track
 
