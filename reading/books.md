@@ -24,20 +24,16 @@ This is a sourced starter shelf, not a chapter-by-chapter reading plan. Each tit
 | B018 | Numerical Linear Algebra, Trefethen and Bau | T08 | Recommended | Unread | [Author's book page](https://people.maths.ox.ac.uk/trefethen/text.html) |
 | B019 | Numerical Optimization, Nocedal and Wright, 2nd ed. | T08 | Reference | Unread | [Springer](https://link.springer.com/book/10.1007/978-0-387-40065-5) |
 | B020 | Introduction to Applied Mathematics, Strang | T08 | Reference | Unread | [Author's book page](https://math.mit.edu/~gs/books/itam.html) |
-
 | B021 | Build a Large Language Model (From Scratch), Sebastian Raschka | T09 | Recommended | Unread | [Manning](https://www.manning.com/books/build-a-large-language-model-from-scratch) |
 | B022 | Speech and Language Processing, Jurafsky and Martin, 3rd ed. draft | T09 | Recommended | Unread | [Authors' draft](https://web.stanford.edu/~jurafsky/slp3/) |
 | B023 | Artificial Intelligence: A Modern Approach, Russell and Norvig, 4th ed. | T10 | Core | Unread | [Pearson](https://www.pearson.com/en-us/subject-catalog/p/artificial-intelligence-a-modernapproach/P200000003500/9780134610993) |
 | B024 | Reinforcement Learning: An Introduction, Sutton and Barto, 2nd ed. | T11 | Core | Unread | [Authors' book site](http://incompleteideas.net/book/the-book-2nd.html) |
-
 | B025 | Types and Programming Languages, Benjamin C. Pierce | T12 | Core | Unread | [MIT Press](https://mitpress.mit.edu/9780262162098/types-and-programming-languages/) |
 | B026 | Type Theory and Formal Proof, Nederpelt and Geuvers | T12 | Recommended | Unread | [Cambridge University Press](https://www.cambridge.org/core/books/type-theory-and-formal-proof/0472640AAD34E045C7F140B46A57A67C) |
-
 | B027 | Designing Interfaces, Jenifer Tidwell, Charles Brewer and Aynne Valencia, 3rd ed. | T14 | Core | Unread | [O'Reilly](https://www.oreilly.com/library/view/designing-interfaces-3rd/9781492051954/) |
 | B028 | Ethics and Technology: Controversies, Questions, and Strategies for Ethical Computing, Herman Tavani, 5th ed. | T13 | Core | Unread | [Wiley](https://www.wiley.com/en-us/shop/general-introductory-computer-science/ethics-and-technology-controversies-questions-and-strategies-for-ethical-computing-5th-edition-p-9781119186571R150) |
 | B029 | AI Ethics, Mark Coeckelbergh | T13 | Recommended | Unread | [MIT Press](https://mitpress.mit.edu/9780262357074/ai-ethics/) |
 | B030 | The Design of Everyday Things, Don Norman, revised and expanded edition | T14 | Recommended | Unread | [Hachette](https://www.hachettebookgroup.com/titles/don-norman/the-design-of-everyday-things/9781549116667/) |
-
 | B031 | Category Theory in Context, Emily Riehl, 2016 edition | T15 | Core | Unread | [Author's book page](https://math.jhu.edu/~eriehl/context/) |
 | B032 | Category Theory, Steve Awodey | T15 | Recommended | Unread | [Oxford University Press](https://academic.oup.com/book/7134) |
 | B033 | Categories for Types, Roy L. Crole | T15 | Reference | Unread | [Cambridge University Press](https://www.cambridge.org/core/books/categories-for-types/258841251C62FED1DACD20884E59E61C) |
