@@ -1,0 +1,205 @@
+{
+  "version": "screen-v0.1",
+  "answers": {
+    "T50-S01": {
+      "answer": "D",
+      "explanation": "Lagrangian is the concept associated with the following task or description. Form equations of motion from stationary action in generalized coordinates."
+    },
+    "T50-S02": {
+      "answer": "C",
+      "explanation": "Hamiltonian is the concept associated with the following task or description. Describe dynamics using canonical positions and momenta."
+    },
+    "T50-S03": {
+      "answer": "B",
+      "explanation": "Canonical transformation is the concept associated with the following task or description. Change phase-space coordinates while preserving Hamiltonian structure."
+    },
+    "T50-S04": {
+      "answer": "A",
+      "explanation": "Noether theorem is the concept associated with the following task or description. Associate a continuous symmetry with a conserved quantity."
+    },
+    "T50-S05": {
+      "answer": "B",
+      "explanation": "Perturbation theory is the concept associated with the following task or description. Approximate a system by expanding around a solvable one."
+    },
+    "T51-S01": {
+      "answer": "B",
+      "explanation": "Metric tensor is the concept associated with the following task or description. Specify spacetime intervals in a coordinate system."
+    },
+    "T51-S02": {
+      "answer": "B",
+      "explanation": "Geodesic is the concept associated with the following task or description. Describe free-fall paths in curved spacetime."
+    },
+    "T51-S03": {
+      "answer": "D",
+      "explanation": "Einstein field equations is the concept associated with the following task or description. Relate spacetime curvature to stress-energy."
+    },
+    "T51-S04": {
+      "answer": "C",
+      "explanation": "Schwarzschild geometry is the concept associated with the following task or description. Describe the exterior spacetime of a spherical nonrotating mass."
+    },
+    "T51-S05": {
+      "answer": "D",
+      "explanation": "Gravitational waves is the concept associated with the following task or description. Describe propagating perturbations of spacetime geometry."
+    },
+    "T52-S01": {
+      "answer": "A",
+      "explanation": "Microcanonical ensemble is the concept associated with the following task or description. Model an isolated system with fixed energy."
+    },
+    "T52-S02": {
+      "answer": "B",
+      "explanation": "Canonical ensemble is the concept associated with the following task or description. Assign Boltzmann weights to states in thermal contact with a reservoir."
+    },
+    "T52-S03": {
+      "answer": "A",
+      "explanation": "Partition function is the concept associated with the following task or description. Normalize equilibrium weights and generate thermodynamic quantities."
+    },
+    "T52-S04": {
+      "answer": "B",
+      "explanation": "Quantum statistics is the concept associated with the following task or description. Distinguish Bose and Fermi occupation rules."
+    },
+    "T52-S05": {
+      "answer": "B",
+      "explanation": "Mean-field model is the concept associated with the following task or description. Approximate interactions by an average surrounding field."
+    },
+    "T53-S01": {
+      "answer": "D",
+      "explanation": "Field action is the concept associated with the following task or description. Derive equations for a classical field using a variational principle."
+    },
+    "T53-S02": {
+      "answer": "A",
+      "explanation": "Canonical quantization is the concept associated with the following task or description. Promote field modes to operators with specified commutation relations."
+    },
+    "T53-S03": {
+      "answer": "B",
+      "explanation": "Path integral is the concept associated with the following task or description. Represent amplitudes by a sum over field configurations."
+    },
+    "T53-S04": {
+      "answer": "D",
+      "explanation": "Perturbative expansion is the concept associated with the following task or description. Organize interaction corrections in powers of a coupling."
+    },
+    "T53-S05": {
+      "answer": "D",
+      "explanation": "Renormalization is the concept associated with the following task or description. Relate parameters across scales while controlling divergences."
+    },
+    "T54-S01": {
+      "answer": "C",
+      "explanation": "Qubit is the concept associated with the following task or description. Represent a two-level quantum state."
+    },
+    "T54-S02": {
+      "answer": "A",
+      "explanation": "Entanglement is the concept associated with the following task or description. Identify a composite pure state that cannot factor into subsystem states."
+    },
+    "T54-S03": {
+      "answer": "C",
+      "explanation": "Quantum circuit is the concept associated with the following task or description. Compose quantum gates and measurements."
+    },
+    "T54-S04": {
+      "answer": "D",
+      "explanation": "Quantum channel is the concept associated with the following task or description. Describe general physical transformations of quantum states including noise."
+    },
+    "T54-S05": {
+      "answer": "C",
+      "explanation": "Quantum error correction is the concept associated with the following task or description. Encode information redundantly to detect or correct specified errors."
+    },
+    "T55-S01": {
+      "answer": "A",
+      "explanation": "Hydrostatic balance is the concept associated with the following task or description. Balance pressure gradients against gravity inside a star."
+    },
+    "T55-S02": {
+      "answer": "B",
+      "explanation": "Stellar evolution is the concept associated with the following task or description. Explain changes in a star as its fuel and structure evolve."
+    },
+    "T55-S03": {
+      "answer": "D",
+      "explanation": "Radiative transfer is the concept associated with the following task or description. Model how radiation travels through matter."
+    },
+    "T55-S04": {
+      "answer": "D",
+      "explanation": "Galactic dynamics is the concept associated with the following task or description. Relate orbital speeds to the gravitational mass distribution."
+    },
+    "T55-S05": {
+      "answer": "C",
+      "explanation": "Compact object is the concept associated with the following task or description. Analyze a dense stellar remnant such as a neutron star."
+    },
+    "T56-S01": {
+      "answer": "C",
+      "explanation": "Debye length is the concept associated with the following task or description. Estimate the characteristic electrostatic screening scale of a plasma."
+    },
+    "T56-S02": {
+      "answer": "B",
+      "explanation": "Gyromotion is the concept associated with the following task or description. Describe charged particle motion around a magnetic field line."
+    },
+    "T56-S03": {
+      "answer": "C",
+      "explanation": "Magnetohydrodynamics is the concept associated with the following task or description. Treat a conducting plasma as a fluid coupled to magnetic fields."
+    },
+    "T56-S04": {
+      "answer": "C",
+      "explanation": "Kinetic theory is the concept associated with the following task or description. Describe a plasma with particle distribution functions."
+    },
+    "T56-S05": {
+      "answer": "B",
+      "explanation": "Plasma waves is the concept associated with the following task or description. Analyze collective oscillations of charged particles."
+    },
+    "T57-S01": {
+      "answer": "A",
+      "explanation": "Time integration is the concept associated with the following task or description. Approximate a dynamical trajectory step by step."
+    },
+    "T57-S02": {
+      "answer": "D",
+      "explanation": "Discretization is the concept associated with the following task or description. Replace a continuous differential equation with a finite representation."
+    },
+    "T57-S03": {
+      "answer": "B",
+      "explanation": "Convergence is the concept associated with the following task or description. Check whether numerical solutions approach a limit under refinement."
+    },
+    "T57-S04": {
+      "answer": "C",
+      "explanation": "Monte Carlo is the concept associated with the following task or description. Estimate a quantity by repeated random sampling."
+    },
+    "T57-S05": {
+      "answer": "B",
+      "explanation": "Verification is the concept associated with the following task or description. Compare a numerical solver with a known solution."
+    },
+    "T58-S01": {
+      "answer": "C",
+      "explanation": "Calibration is the concept associated with the following task or description. Compare an instrument's readings with a reference standard."
+    },
+    "T58-S02": {
+      "answer": "C",
+      "explanation": "Uncertainty propagation is the concept associated with the following task or description. Estimate how input errors affect a derived result."
+    },
+    "T58-S03": {
+      "answer": "D",
+      "explanation": "Model fitting is the concept associated with the following task or description. Estimate parameters from observed measurements."
+    },
+    "T58-S04": {
+      "answer": "C",
+      "explanation": "Lab notebook is the concept associated with the following task or description. Record methods and raw observations so an analysis can be reconstructed."
+    },
+    "T58-S05": {
+      "answer": "B",
+      "explanation": "Safety planning is the concept associated with the following task or description. Identify hazards and required supervision before an experiment."
+    },
+    "T59-S01": {
+      "answer": "B",
+      "explanation": "Eigenfunction expansion is the concept associated with the following task or description. Represent a function in modes of a linear operator."
+    },
+    "T59-S02": {
+      "answer": "B",
+      "explanation": "Green's function is the concept associated with the following task or description. Construct a solution of a linear boundary problem from a point-source response."
+    },
+    "T59-S03": {
+      "answer": "A",
+      "explanation": "Contour integration is the concept associated with the following task or description. Evaluate a complex integral along a path."
+    },
+    "T59-S04": {
+      "answer": "C",
+      "explanation": "Asymptotic expansion is the concept associated with the following task or description. Approximate a function in a limiting regime."
+    },
+    "T59-S05": {
+      "answer": "B",
+      "explanation": "Variational method is the concept associated with the following task or description. Find a stationary value of a functional."
+    }
+  }
+}
