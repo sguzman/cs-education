@@ -14,6 +14,8 @@ An independent study catalog for computing, physics, and genetics, with room for
 - [Grading model](docs/grading-model.md) — separate 100-point competency scores.
 - [Tracks](docs/tracks.md) — fifty-nine scored tracks, expandable with new specializations.
 - [Competency map](docs/competency-map.md) — the separate skills to assess.
+- [Assessment screens](assessments/README.md) — optional rounds of up to 10 questions.
+- [Assessment session protocol](docs/assessment-sessions.md) — scoring and private records.
 - [Assessment model](docs/assessment.md) — multiple-choice scoring and reporting.
 - [Campaign board](docs/campaign-board.md) — current work, dependencies and evidence.
 - [Book catalog](reading/books.md) — recommended books and reading status.
