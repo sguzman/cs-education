@@ -1,6 +1,6 @@
 # Recommended book catalog
 
-All entries are recommendations. Status begins as unread until study evidence is recorded. Core books support shared foundations, recommended books support tracks, and reference books can be consulted selectively. Add entries using the [template](../templates/book-entry.md).
+This is a starter shelf, not a completed reading plan. Several entries still need authoritative edition checks and links. Books are not yet mapped to exact course units or competencies. All entries are recommendations. Status begins as unread until study evidence is recorded. Core books support shared foundations, recommended books support tracks, and reference books can be consulted selectively. Add entries using the [template](../templates/book-entry.md).
 
 | ID | Title and author | Track | Priority | Status | Source |
 | --- | --- | --- | --- | --- | --- |
