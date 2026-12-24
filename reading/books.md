@@ -38,6 +38,10 @@ This is a sourced starter shelf, not a chapter-by-chapter reading plan. Each tit
 | B029 | AI Ethics, Mark Coeckelbergh | T13 | Recommended | Unread | [MIT Press](https://mitpress.mit.edu/9780262357074/ai-ethics/) |
 | B030 | The Design of Everyday Things, Don Norman, revised and expanded edition | T14 | Recommended | Unread | [Hachette](https://www.hachettebookgroup.com/titles/don-norman/the-design-of-everyday-things/9781549116667/) |
 
+| B031 | Category Theory in Context, Emily Riehl, 2016 edition | T15 | Core | Unread | [Author's book page](https://math.jhu.edu/~eriehl/context/) |
+| B032 | Category Theory, Steve Awodey | T15 | Recommended | Unread | [Oxford University Press](https://academic.oup.com/book/7134) |
+| B033 | Categories for Types, Roy L. Crole | T15 | Reference | Unread | [Cambridge University Press](https://www.cambridge.org/core/books/categories-for-types/258841251C62FED1DACD20884E59E61C) |
+
 ## Reading records
 
 For each reading session, record the book ID, chapter or section, date, notes and evidence of exercises in `evidence/`. Mark a book finished only after the intended reading scope is recorded. A reference consultation can remain unread. Record edition changes when relevant.
