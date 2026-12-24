@@ -1,0 +1,385 @@
+{
+  "version": "screen-v0.1",
+  "answers": {
+    "T01-S01": {
+      "answer": "A",
+      "explanation": "Induction needs a base case and an implication from n to n+1."
+    },
+    "T01-S02": {
+      "answer": "B",
+      "explanation": "A partial order also requires antisymmetry. Reflexivity and transitivity alone do not imply it."
+    },
+    "T01-S03": {
+      "answer": "B",
+      "explanation": "Breadth-first search visits vertices in nondecreasing distance in edges."
+    },
+    "T01-S04": {
+      "answer": "B",
+      "explanation": "Sifting up traverses at most the height of the heap, excluding occasional array resizing."
+    },
+    "T01-S05": {
+      "answer": "A",
+      "explanation": "Halving the remaining interval gives logarithmically many steps."
+    },
+    "T01-S06": {
+      "answer": "C",
+      "explanation": "The geometric series of copies totals O(n), in addition to n writes."
+    },
+    "T01-S07": {
+      "answer": "B",
+      "explanation": "No algorithm decides halting correctly for every program and input."
+    },
+    "T01-S08": {
+      "answer": "A",
+      "explanation": "NP is characterized by polynomial-time verification of polynomial-size certificates for yes instances."
+    },
+    "T01-S09": {
+      "answer": "B",
+      "explanation": "Uniform random pivots yield expected Θ(n log n) comparisons."
+    },
+    "T01-S10": {
+      "answer": "B",
+      "explanation": "A 2-approximation bounds the returned cost above by 2 times the optimum."
+    },
+    "T02-S01": {
+      "answer": "B",
+      "explanation": "Cache locality is the concept associated with the following task or description. Explain faster access when nearby memory addresses are reused."
+    },
+    "T02-S02": {
+      "answer": "C",
+      "explanation": "Virtual memory is the concept associated with the following task or description. Translate a process's addresses through page tables."
+    },
+    "T02-S03": {
+      "answer": "A",
+      "explanation": "Mutex is the concept associated with the following task or description. Permit only one thread at a time into a critical section."
+    },
+    "T02-S04": {
+      "answer": "C",
+      "explanation": "Filesystem durability is the concept associated with the following task or description. Reason about data surviving a crash after a write."
+    },
+    "T02-S05": {
+      "answer": "B",
+      "explanation": "Benchmarking is the concept associated with the following task or description. Compare performance with controlled workloads and repeated measurements."
+    },
+    "T03-S01": {
+      "answer": "C",
+      "explanation": "Operational semantics is the concept associated with the following task or description. Describe evaluation through individual execution steps."
+    },
+    "T03-S02": {
+      "answer": "B",
+      "explanation": "Compiler optimization is the concept associated with the following task or description. Transform a program while preserving observable behavior."
+    },
+    "T03-S03": {
+      "answer": "B",
+      "explanation": "Static analysis is the concept associated with the following task or description. Infer a property without executing the program."
+    },
+    "T03-S04": {
+      "answer": "C",
+      "explanation": "Code generation is the concept associated with the following task or description. Translate an intermediate representation to target instructions."
+    },
+    "T03-S05": {
+      "answer": "C",
+      "explanation": "Runtime system is the concept associated with the following task or description. Manage services such as allocation and garbage collection during execution."
+    },
+    "T04-S01": {
+      "answer": "D",
+      "explanation": "Query planning is the concept associated with the following task or description. Choose between an index scan and a table scan."
+    },
+    "T04-S02": {
+      "answer": "B",
+      "explanation": "Transaction isolation is the concept associated with the following task or description. Determine which concurrent transaction effects are visible."
+    },
+    "T04-S03": {
+      "answer": "A",
+      "explanation": "Failure model is the concept associated with the following task or description. Specify whether nodes crash or send arbitrary messages."
+    },
+    "T04-S04": {
+      "answer": "D",
+      "explanation": "Consensus is the concept associated with the following task or description. Have replicas agree on a value despite failures."
+    },
+    "T04-S05": {
+      "answer": "C",
+      "explanation": "Partitioning is the concept associated with the following task or description. Distribute different ranges of a dataset across machines."
+    },
+    "T05-S01": {
+      "answer": "C",
+      "explanation": "Bayesian inference is the concept associated with the following task or description. Update a belief after observing evidence."
+    },
+    "T05-S02": {
+      "answer": "B",
+      "explanation": "Supervised learning is the concept associated with the following task or description. Predict labels from labeled examples."
+    },
+    "T05-S03": {
+      "answer": "C",
+      "explanation": "Clustering is the concept associated with the following task or description. Group observations without supplied labels."
+    },
+    "T05-S04": {
+      "answer": "C",
+      "explanation": "Gradient descent is the concept associated with the following task or description. Update parameters in the direction of decreasing loss."
+    },
+    "T05-S05": {
+      "answer": "D",
+      "explanation": "Held-out evaluation is the concept associated with the following task or description. Measure performance on examples excluded from training."
+    },
+    "T06-S01": {
+      "answer": "D",
+      "explanation": "Threat modeling is the concept associated with the following task or description. Identify assets, adversaries and trust boundaries."
+    },
+    "T06-S02": {
+      "answer": "D",
+      "explanation": "Network security is the concept associated with the following task or description. Protect communications crossing an untrusted network."
+    },
+    "T06-S03": {
+      "answer": "D",
+      "explanation": "Authenticated encryption is the concept associated with the following task or description. Provide confidentiality and integrity for messages."
+    },
+    "T06-S04": {
+      "answer": "D",
+      "explanation": "Data minimization is the concept associated with the following task or description. Collect only personal information needed for a purpose."
+    },
+    "T06-S05": {
+      "answer": "C",
+      "explanation": "Usable security is the concept associated with the following task or description. Design safeguards people can understand and operate."
+    },
+    "T07-S01": {
+      "answer": "D",
+      "explanation": "Human perception is the concept associated with the following task or description. Study how visual contrast affects detection of a signal."
+    },
+    "T07-S02": {
+      "answer": "D",
+      "explanation": "Usability evaluation is the concept associated with the following task or description. Observe participants performing tasks and measure errors."
+    },
+    "T07-S03": {
+      "answer": "C",
+      "explanation": "Inclusive design is the concept associated with the following task or description. Include people with different access needs in design decisions."
+    },
+    "T07-S04": {
+      "answer": "A",
+      "explanation": "Qualitative research is the concept associated with the following task or description. Analyze interview responses for recurring themes."
+    },
+    "T07-S05": {
+      "answer": "D",
+      "explanation": "Sociotechnical analysis is the concept associated with the following task or description. Examine how workplace rules shape use of an interface."
+    },
+    "T08-S01": {
+      "answer": "A",
+      "explanation": "Conditioning is the concept associated with the following task or description. Ask how perturbations in input affect the exact solution."
+    },
+    "T08-S02": {
+      "answer": "D",
+      "explanation": "Numerical stability is the concept associated with the following task or description. Ask whether rounding errors grow excessively during computation."
+    },
+    "T08-S03": {
+      "answer": "C",
+      "explanation": "Matrix factorization is the concept associated with the following task or description. Solve a linear system using factors of its coefficient matrix."
+    },
+    "T08-S04": {
+      "answer": "D",
+      "explanation": "Optimization is the concept associated with the following task or description. Find parameters minimizing an objective function."
+    },
+    "T08-S05": {
+      "answer": "A",
+      "explanation": "Reproducibility is the concept associated with the following task or description. Record inputs, versions and methods so results can be repeated."
+    },
+    "T09-S01": {
+      "answer": "A",
+      "explanation": "Tokenization is the concept associated with the following task or description. Split text into units represented by token IDs."
+    },
+    "T09-S02": {
+      "answer": "A",
+      "explanation": "Attention is the concept associated with the following task or description. Compute context-dependent weighted combinations of value vectors."
+    },
+    "T09-S03": {
+      "answer": "A",
+      "explanation": "Fine-tuning is the concept associated with the following task or description. Adapt a pretrained language model using task-specific examples."
+    },
+    "T09-S04": {
+      "answer": "C",
+      "explanation": "Evaluation leakage is the concept associated with the following task or description. A test example also appears in the training data."
+    },
+    "T09-S05": {
+      "answer": "A",
+      "explanation": "Inference batching is the concept associated with the following task or description. Serve multiple model requests together to improve throughput."
+    },
+    "T10-S01": {
+      "answer": "B",
+      "explanation": "Heuristic search is the concept associated with the following task or description. Use an estimate of remaining cost to guide graph exploration."
+    },
+    "T10-S02": {
+      "answer": "B",
+      "explanation": "Logical inference is the concept associated with the following task or description. Derive conclusions from formal premises."
+    },
+    "T10-S03": {
+      "answer": "D",
+      "explanation": "Constraint satisfaction is the concept associated with the following task or description. Assign values subject to rules between variables."
+    },
+    "T10-S04": {
+      "answer": "C",
+      "explanation": "Expected utility is the concept associated with the following task or description. Compare actions by probability-weighted outcomes."
+    },
+    "T10-S05": {
+      "answer": "B",
+      "explanation": "Multi-agent reasoning is the concept associated with the following task or description. Model decisions made by agents with different objectives."
+    },
+    "T11-S01": {
+      "answer": "A",
+      "explanation": "Markov decision process is the concept associated with the following task or description. Model states, actions, transition probabilities and rewards."
+    },
+    "T11-S02": {
+      "answer": "A",
+      "explanation": "Value iteration is the concept associated with the following task or description. Repeatedly apply a Bellman optimality update."
+    },
+    "T11-S03": {
+      "answer": "D",
+      "explanation": "Temporal-difference learning is the concept associated with the following task or description. Update a value estimate from a sampled transition and a bootstrap estimate."
+    },
+    "T11-S04": {
+      "answer": "A",
+      "explanation": "Exploration is the concept associated with the following task or description. Try actions whose rewards are still uncertain."
+    },
+    "T11-S05": {
+      "answer": "D",
+      "explanation": "Off-policy evaluation is the concept associated with the following task or description. Estimate a new policy's return from data collected by another policy."
+    },
+    "T12-S01": {
+      "answer": "C",
+      "explanation": "Lambda abstraction is the concept associated with the following task or description. Represent a function by binding a variable in an expression."
+    },
+    "T12-S02": {
+      "answer": "A",
+      "explanation": "Normalization is the concept associated with the following task or description. Reduce a term until no applicable reduction remains."
+    },
+    "T12-S03": {
+      "answer": "A",
+      "explanation": "Type soundness is the concept associated with the following task or description. Establish progress and preservation for a type system."
+    },
+    "T12-S04": {
+      "answer": "C",
+      "explanation": "Parametric polymorphism is the concept associated with the following task or description. Give one function a type valid for many type arguments."
+    },
+    "T12-S05": {
+      "answer": "A",
+      "explanation": "Dependent types is the concept associated with the following task or description. Allow a type to depend on a term."
+    },
+    "T13-S01": {
+      "answer": "C",
+      "explanation": "Consequentialism is the concept associated with the following task or description. Evaluate an action by its expected outcomes."
+    },
+    "T13-S02": {
+      "answer": "C",
+      "explanation": "Professional duty is the concept associated with the following task or description. Consider an engineer's obligation to disclose a serious risk."
+    },
+    "T13-S03": {
+      "answer": "D",
+      "explanation": "Stakeholder analysis is the concept associated with the following task or description. Identify who may benefit or be harmed by a system."
+    },
+    "T13-S04": {
+      "answer": "A",
+      "explanation": "Case analysis is the concept associated with the following task or description. Apply ethical considerations to a concrete technology decision."
+    },
+    "T13-S05": {
+      "answer": "A",
+      "explanation": "Governance is the concept associated with the following task or description. Set accountable review and appeal processes for deployment."
+    },
+    "T14-S01": {
+      "answer": "C",
+      "explanation": "Information architecture is the concept associated with the following task or description. Organize content so users can find it."
+    },
+    "T14-S02": {
+      "answer": "C",
+      "explanation": "Interaction feedback is the concept associated with the following task or description. Show whether a requested action succeeded."
+    },
+    "T14-S03": {
+      "answer": "C",
+      "explanation": "Visual hierarchy is the concept associated with the following task or description. Use size and spacing to guide attention."
+    },
+    "T14-S04": {
+      "answer": "B",
+      "explanation": "Prototyping is the concept associated with the following task or description. Build a low-cost model of an interface to explore alternatives."
+    },
+    "T14-S05": {
+      "answer": "D",
+      "explanation": "Accessibility evaluation is the concept associated with the following task or description. Check whether keyboard-only users can complete a task."
+    },
+    "T15-S01": {
+      "answer": "D",
+      "explanation": "Category is the concept associated with the following task or description. Specify objects, arrows, identities and associative composition."
+    },
+    "T15-S02": {
+      "answer": "A",
+      "explanation": "Functor is the concept associated with the following task or description. Map objects and arrows while preserving identities and composition."
+    },
+    "T15-S03": {
+      "answer": "B",
+      "explanation": "Limit is the concept associated with the following task or description. Describe a universal cone to a diagram."
+    },
+    "T15-S04": {
+      "answer": "C",
+      "explanation": "Yoneda lemma is the concept associated with the following task or description. Relate maps from a representable functor to evaluation at an object."
+    },
+    "T15-S05": {
+      "answer": "B",
+      "explanation": "Adjunction is the concept associated with the following task or description. Describe a natural correspondence between two families of morphisms."
+    },
+    "T16-S01": {
+      "answer": "A",
+      "explanation": "Algebraic data type is the concept associated with the following task or description. Represent alternatives with constructors and inspect them by pattern matching."
+    },
+    "T16-S02": {
+      "answer": "C",
+      "explanation": "Type class is the concept associated with the following task or description. Specify operations available for types with instances."
+    },
+    "T16-S03": {
+      "answer": "C",
+      "explanation": "Laziness is the concept associated with the following task or description. Delay evaluation until a value is demanded."
+    },
+    "T16-S04": {
+      "answer": "A",
+      "explanation": "IO is the concept associated with the following task or description. Sequence computations that interact with the outside world."
+    },
+    "T16-S05": {
+      "answer": "B",
+      "explanation": "Cabal is the concept associated with the following task or description. Describe package dependencies and build targets."
+    },
+    "T17-S01": {
+      "answer": "D",
+      "explanation": "Borrowing is the concept associated with the following task or description. Temporarily access a value through a reference under aliasing rules."
+    },
+    "T17-S02": {
+      "answer": "C",
+      "explanation": "Result is the concept associated with the following task or description. Represent success or failure in a return value."
+    },
+    "T17-S03": {
+      "answer": "D",
+      "explanation": "Cargo is the concept associated with the following task or description. Build a crate and resolve its dependencies."
+    },
+    "T17-S04": {
+      "answer": "D",
+      "explanation": "Async runtime is the concept associated with the following task or description. Poll futures and schedule work when they can progress."
+    },
+    "T17-S05": {
+      "answer": "B",
+      "explanation": "Unsafe invariant is the concept associated with the following task or description. Document conditions required for an unsafe operation to be sound."
+    },
+    "T18-S01": {
+      "answer": "B",
+      "explanation": "Nix evaluation is the concept associated with the following task or description. Evaluate an expression into an attribute set."
+    },
+    "T18-S02": {
+      "answer": "C",
+      "explanation": "Derivation is the concept associated with the following task or description. Describe a build with specified inputs and outputs."
+    },
+    "T18-S03": {
+      "answer": "C",
+      "explanation": "Lock file is the concept associated with the following task or description. Record resolved revisions of flake inputs."
+    },
+    "T18-S04": {
+      "answer": "D",
+      "explanation": "Module system is the concept associated with the following task or description. Merge option definitions from several configuration modules."
+    },
+    "T18-S05": {
+      "answer": "D",
+      "explanation": "Home Manager is the concept associated with the following task or description. Manage user-level packages and configuration files."
+    }
+  }
+}
