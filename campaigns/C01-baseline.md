@@ -7,9 +7,9 @@ Depends on: none
 
 Identify which undergraduate foundations need refreshing before graduate work.
 
-## Diagnostic worksheet
+## Assessment route
 
-Start with the [written diagnostic](../diagnostics/baseline.md). Attempt it before opening the [answer guide](../diagnostics/answer-guide.md). Record your own reasoning and gaps.
+The first check can happen in chat as short multiple-choice sets. Use the [assessment model](../docs/assessment.md) and [competency map](../docs/competency-map.md). The [written diagnostic](../diagnostics/baseline.md) and [answer guide](../diagnostics/answer-guide.md) are optional follow-up evidence for later.
 
 ## Tasks
 
