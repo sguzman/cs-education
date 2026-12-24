@@ -10,15 +10,17 @@ These are scored specializations, not a closed list. The first eight cover broad
 | [T04 Databases and distributed systems](T04-distributed.md) | Data management, transactions and distributed computation | Database foundations → distributed research |
 | [T05 Machine learning foundations](T05-ml.md) | Statistical learning, optimization and evaluation | Probability/math → ML → advanced ML |
 | [T06 Security and privacy](T06-security.md) | Threats, secure systems, cryptography and privacy | Systems foundations → security |
-| [T07 Human-computer interaction](T07-hci.md) | Interaction, accessibility, methods and social context | HCI design → research/evaluation |
+| [T07 HCI research and human factors](T07-hci.md) | Human perception, accessibility and user research | HCI foundations → research/evaluation |
 | [T08 Scientific computing](T08-scientific.md) | Numerical methods, simulation and reproducibility | Math → numerical methods → parallel/scientific computing |
 | [T09 LLMs and language models](T09-llms.md) | Language-model data, architecture, training, evaluation and inference | ML foundations → Stanford CS336 → research |
 | [T10 AI reasoning and planning](T10-classical-ai.md) | Search, logic, planning and decision systems | Discrete math/probability → AI methods → research |
 | [T11 Reinforcement learning](T11-reinforcement-learning.md) | Sequential decisions, control and policy evaluation | Probability/optimization → RL methods → research |
 | [T12 Type theory](T12-type-theory.md) | Lambda calculus, formal type systems and proof | Proof/programming foundations → CMU 15-814 → type-theory research |
+| [T13 Ethics and technology](T13-ethics.md) | Professional duties, stakeholder harms, technology policy | Ethical frameworks → case analysis → decision memo |
+| [T14 UX and UI design](T14-ux-ui.md) | Interaction patterns, visual design, prototyping and usability | Design foundations → iterative prototype → evaluation |
 
 ## Adding a track
 
-Create a new track when an area becomes a sustained interest. Give it a distinct score, competencies, prerequisite path, course sources, books, milestones and a bounded research campaign. Connect it to related tracks without merging scores. Possible future specializations include natural language processing, computer vision, robotics, databases, and programming-language theory if you want them separated further.
+Create a new track when an area becomes a sustained interest. Give it a distinct score, competencies, prerequisite path, course sources, books, milestones and a bounded research campaign. Connect it to related tracks without merging scores. Possible future specializations include natural language processing, computer vision and robotics if you want them separated further.
 
 Course examples and references are collected in [course pathways](course-pathways.md). Competencies are listed in the [competency map](competency-map.md). Score interpretation is in the [grading model](grading-model.md).
