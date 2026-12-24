@@ -1,0 +1,345 @@
+{
+  "version": "screen-v0.1",
+  "answers": {
+    "T33-S01": {
+      "answer": "C",
+      "explanation": "Coulomb's law is the concept associated with the following task or description. Calculate force between two point charges."
+    },
+    "T33-S02": {
+      "answer": "B",
+      "explanation": "Electric field is the concept associated with the following task or description. Describe force per unit positive test charge."
+    },
+    "T33-S03": {
+      "answer": "D",
+      "explanation": "Gauss's law is the concept associated with the following task or description. Relate electric flux through a closed surface to enclosed charge."
+    },
+    "T33-S04": {
+      "answer": "B",
+      "explanation": "Electric potential is the concept associated with the following task or description. Express electric potential energy per unit charge."
+    },
+    "T33-S05": {
+      "answer": "B",
+      "explanation": "Potential gradient is the concept associated with the following task or description. Obtain the electric field from the negative gradient of potential."
+    },
+    "T34-S01": {
+      "answer": "A",
+      "explanation": "Capacitance is the concept associated with the following task or description. Relate stored charge to potential difference."
+    },
+    "T34-S02": {
+      "answer": "D",
+      "explanation": "Field energy is the concept associated with the following task or description. Calculate energy stored in an electric field."
+    },
+    "T34-S03": {
+      "answer": "C",
+      "explanation": "Series capacitors is the concept associated with the following task or description. Combine capacitors carrying equal charge in an ideal series arrangement."
+    },
+    "T34-S04": {
+      "answer": "A",
+      "explanation": "Dielectric polarization is the concept associated with the following task or description. Explain how a material responds to an applied electric field."
+    },
+    "T34-S05": {
+      "answer": "B",
+      "explanation": "Fixed-voltage energy is the concept associated with the following task or description. Analyze a capacitor's energy while a voltage source remains connected."
+    },
+    "T35-S01": {
+      "answer": "D",
+      "explanation": "Current density is the concept associated with the following task or description. Describe current per unit cross-sectional area."
+    },
+    "T35-S02": {
+      "answer": "C",
+      "explanation": "Ohm's law is the concept associated with the following task or description. Relate voltage, current and resistance for an ohmic element."
+    },
+    "T35-S03": {
+      "answer": "A",
+      "explanation": "Kirchhoff's current law is the concept associated with the following task or description. Balance currents at a circuit junction."
+    },
+    "T35-S04": {
+      "answer": "C",
+      "explanation": "Kirchhoff's voltage law is the concept associated with the following task or description. Sum potential changes around an ideal circuit loop."
+    },
+    "T35-S05": {
+      "answer": "C",
+      "explanation": "RC time constant is the concept associated with the following task or description. Describe the exponential charging timescale of a resistor-capacitor circuit."
+    },
+    "T36-S01": {
+      "answer": "B",
+      "explanation": "Lorentz magnetic force is the concept associated with the following task or description. Calculate magnetic force on a moving charge."
+    },
+    "T36-S02": {
+      "answer": "C",
+      "explanation": "Cyclotron motion is the concept associated with the following task or description. Describe circular motion of a charge in a uniform magnetic field."
+    },
+    "T36-S03": {
+      "answer": "D",
+      "explanation": "Force on a current is the concept associated with the following task or description. Find the magnetic force on a straight current-carrying wire."
+    },
+    "T36-S04": {
+      "answer": "C",
+      "explanation": "Biot–Savart law is the concept associated with the following task or description. Integrate contributions to a magnetic field from current elements."
+    },
+    "T36-S05": {
+      "answer": "D",
+      "explanation": "Ampère's law is the concept associated with the following task or description. Use symmetry to find the field around a long straight wire."
+    },
+    "T37-S01": {
+      "answer": "C",
+      "explanation": "Faraday's law is the concept associated with the following task or description. Relate induced emf to the rate of change of magnetic flux."
+    },
+    "T37-S02": {
+      "answer": "B",
+      "explanation": "Lenz's law is the concept associated with the following task or description. Determine the direction of an induced response opposing a flux change."
+    },
+    "T37-S03": {
+      "answer": "D",
+      "explanation": "Motional emf is the concept associated with the following task or description. Explain voltage across a conductor moving through a magnetic field."
+    },
+    "T37-S04": {
+      "answer": "A",
+      "explanation": "Mutual inductance is the concept associated with the following task or description. Relate changing current in one coil to emf in another."
+    },
+    "T37-S05": {
+      "answer": "A",
+      "explanation": "RL transient is the concept associated with the following task or description. Describe the time dependence of current in a resistor-inductor circuit."
+    },
+    "T38-S01": {
+      "answer": "D",
+      "explanation": "Phasor is the concept associated with the following task or description. Represent a sinusoidal signal by a complex amplitude."
+    },
+    "T38-S02": {
+      "answer": "B",
+      "explanation": "Reactance is the concept associated with the following task or description. Describe the frequency-dependent opposition of an ideal capacitor or inductor."
+    },
+    "T38-S03": {
+      "answer": "A",
+      "explanation": "Impedance is the concept associated with the following task or description. Combine resistive and reactive opposition in complex form."
+    },
+    "T38-S04": {
+      "answer": "C",
+      "explanation": "RLC resonance is the concept associated with the following task or description. Identify the frequency where inductive and capacitive reactances cancel in series."
+    },
+    "T38-S05": {
+      "answer": "A",
+      "explanation": "Power factor is the concept associated with the following task or description. Relate average real power to apparent power."
+    },
+    "T39-S01": {
+      "answer": "C",
+      "explanation": "Displacement current is the concept associated with the following task or description. Account for changing electric flux in the magnetic field equation."
+    },
+    "T39-S02": {
+      "answer": "C",
+      "explanation": "Maxwell equations is the concept associated with the following task or description. Describe the coupled laws governing electric and magnetic fields."
+    },
+    "T39-S03": {
+      "answer": "D",
+      "explanation": "Plane wave is the concept associated with the following task or description. Relate transverse electric and magnetic fields in a traveling wave."
+    },
+    "T39-S04": {
+      "answer": "B",
+      "explanation": "Poynting vector is the concept associated with the following task or description. Describe electromagnetic energy flux."
+    },
+    "T39-S05": {
+      "answer": "C",
+      "explanation": "Polarization is the concept associated with the following task or description. Specify the orientation of an electromagnetic wave's electric field."
+    },
+    "T40-S01": {
+      "answer": "D",
+      "explanation": "Reflection is the concept associated with the following task or description. Determine the outgoing ray angle from a mirror."
+    },
+    "T40-S02": {
+      "answer": "C",
+      "explanation": "Snell's law is the concept associated with the following task or description. Relate ray angles across a boundary between media."
+    },
+    "T40-S03": {
+      "answer": "D",
+      "explanation": "Total internal reflection is the concept associated with the following task or description. Identify when a ray cannot transmit into a lower-index medium."
+    },
+    "T40-S04": {
+      "answer": "D",
+      "explanation": "Thin lens equation is the concept associated with the following task or description. Relate object distance, image distance and focal length."
+    },
+    "T40-S05": {
+      "answer": "D",
+      "explanation": "Magnification is the concept associated with the following task or description. Compare image height with object height."
+    },
+    "T41-S01": {
+      "answer": "C",
+      "explanation": "Coherence is the concept associated with the following task or description. Describe a stable phase relationship between waves."
+    },
+    "T41-S02": {
+      "answer": "C",
+      "explanation": "Two-source interference is the concept associated with the following task or description. Predict bright and dark fringes from path differences."
+    },
+    "T41-S03": {
+      "answer": "D",
+      "explanation": "Thin-film interference is the concept associated with the following task or description. Explain colors from reflections at two film surfaces."
+    },
+    "T41-S04": {
+      "answer": "B",
+      "explanation": "Single-slit diffraction is the concept associated with the following task or description. Predict the spread of light after a narrow aperture."
+    },
+    "T41-S05": {
+      "answer": "C",
+      "explanation": "Resolving power is the concept associated with the following task or description. Estimate the ability to distinguish nearby sources."
+    },
+    "T42-S01": {
+      "answer": "C",
+      "explanation": "Lorentz transformation is the concept associated with the following task or description. Convert spacetime coordinates between inertial frames."
+    },
+    "T42-S02": {
+      "answer": "A",
+      "explanation": "Time dilation is the concept associated with the following task or description. Compare elapsed proper time with coordinate time for a moving clock."
+    },
+    "T42-S03": {
+      "answer": "C",
+      "explanation": "Length contraction is the concept associated with the following task or description. Compare a moving object's measured length along its motion."
+    },
+    "T42-S04": {
+      "answer": "C",
+      "explanation": "Relativistic energy is the concept associated with the following task or description. Relate total energy, momentum and rest mass."
+    },
+    "T42-S05": {
+      "answer": "C",
+      "explanation": "Spacetime interval is the concept associated with the following task or description. Identify the invariant separation between two events."
+    },
+    "T43-S01": {
+      "answer": "C",
+      "explanation": "Photoelectric effect is the concept associated with the following task or description. Relate emitted electron energy to incident photon frequency."
+    },
+    "T43-S02": {
+      "answer": "A",
+      "explanation": "De Broglie wavelength is the concept associated with the following task or description. Associate a wavelength with particle momentum."
+    },
+    "T43-S03": {
+      "answer": "C",
+      "explanation": "Born rule is the concept associated with the following task or description. Interpret squared wave-function magnitude as probability density."
+    },
+    "T43-S04": {
+      "answer": "D",
+      "explanation": "Schrödinger equation is the concept associated with the following task or description. Describe time evolution of a nonrelativistic quantum state."
+    },
+    "T43-S05": {
+      "answer": "B",
+      "explanation": "Uncertainty relation is the concept associated with the following task or description. Bound the product of position and momentum spreads."
+    },
+    "T44-S01": {
+      "answer": "C",
+      "explanation": "Atomic spectrum is the concept associated with the following task or description. Identify discrete photon frequencies emitted by an atom."
+    },
+    "T44-S02": {
+      "answer": "A",
+      "explanation": "Bohr model is the concept associated with the following task or description. Approximate hydrogen energy levels using quantized orbits."
+    },
+    "T44-S03": {
+      "answer": "B",
+      "explanation": "Quantum numbers is the concept associated with the following task or description. Label allowed atomic states by discrete indices."
+    },
+    "T44-S04": {
+      "answer": "B",
+      "explanation": "Atomic orbital is the concept associated with the following task or description. Describe a spatial quantum state of an electron."
+    },
+    "T44-S05": {
+      "answer": "C",
+      "explanation": "Selection rules is the concept associated with the following task or description. Determine which transitions are allowed in a specified approximation."
+    },
+    "T45-S01": {
+      "answer": "D",
+      "explanation": "Crystal lattice is the concept associated with the following task or description. Describe a repeating arrangement of sites in a solid."
+    },
+    "T45-S02": {
+      "answer": "A",
+      "explanation": "Bonding is the concept associated with the following task or description. Compare mechanisms that hold atoms together in solids."
+    },
+    "T45-S03": {
+      "answer": "D",
+      "explanation": "Band structure is the concept associated with the following task or description. Describe allowed electron energies across crystal momentum."
+    },
+    "T45-S04": {
+      "answer": "B",
+      "explanation": "Band gap is the concept associated with the following task or description. Identify the energy range between valence and conduction bands."
+    },
+    "T45-S05": {
+      "answer": "A",
+      "explanation": "Carrier behavior is the concept associated with the following task or description. Explain how electrons and holes contribute to semiconductor conduction."
+    },
+    "T46-S01": {
+      "answer": "D",
+      "explanation": "Nuclear binding energy is the concept associated with the following task or description. Relate mass defect to the energy binding a nucleus."
+    },
+    "T46-S02": {
+      "answer": "D",
+      "explanation": "Half-life is the concept associated with the following task or description. Find the time for an expected radioactive population to halve."
+    },
+    "T46-S03": {
+      "answer": "C",
+      "explanation": "Decay law is the concept associated with the following task or description. Model the exponential decrease of an unstable population."
+    },
+    "T46-S04": {
+      "answer": "D",
+      "explanation": "Conservation laws is the concept associated with the following task or description. Check charge and nucleon number in a symbolic nuclear reaction."
+    },
+    "T46-S05": {
+      "answer": "C",
+      "explanation": "Reaction energetics is the concept associated with the following task or description. Compare initial and final rest masses to estimate energy change."
+    },
+    "T47-S01": {
+      "answer": "A",
+      "explanation": "Particle classification is the concept associated with the following task or description. Distinguish leptons, quarks and composite hadrons."
+    },
+    "T47-S02": {
+      "answer": "C",
+      "explanation": "Interaction mediator is the concept associated with the following task or description. Associate a fundamental interaction with its mediating field."
+    },
+    "T47-S03": {
+      "answer": "D",
+      "explanation": "Charge conservation is the concept associated with the following task or description. Check total electric charge before and after a reaction."
+    },
+    "T47-S04": {
+      "answer": "A",
+      "explanation": "Quark content is the concept associated with the following task or description. Describe a proton using its valence quark content."
+    },
+    "T47-S05": {
+      "answer": "D",
+      "explanation": "Standard Model scope is the concept associated with the following task or description. Identify which interactions the Standard Model describes."
+    },
+    "T48-S01": {
+      "answer": "C",
+      "explanation": "Cosmological redshift is the concept associated with the following task or description. Relate observed wavelength stretching to cosmic expansion."
+    },
+    "T48-S02": {
+      "answer": "C",
+      "explanation": "Hubble relation is the concept associated with the following task or description. Compare recession speed and distance at low redshift."
+    },
+    "T48-S03": {
+      "answer": "C",
+      "explanation": "Cosmic microwave background is the concept associated with the following task or description. Identify relic thermal radiation from the early universe."
+    },
+    "T48-S04": {
+      "answer": "D",
+      "explanation": "Dark matter is the concept associated with the following task or description. Explain the gravitational evidence motivating unseen matter."
+    },
+    "T48-S05": {
+      "answer": "A",
+      "explanation": "Cosmic history is the concept associated with the following task or description. Order major epochs in standard cosmological evolution."
+    },
+    "T49-S01": {
+      "answer": "A",
+      "explanation": "Mendelian inheritance is the concept associated with the following task or description. Predict genotype ratios in a simple hypothetical cross."
+    },
+    "T49-S02": {
+      "answer": "A",
+      "explanation": "Meiosis is the concept associated with the following task or description. Explain how chromosome segregation produces haploid gametes."
+    },
+    "T49-S03": {
+      "answer": "D",
+      "explanation": "Gene expression is the concept associated with the following task or description. Relate a gene's information to an RNA or protein product."
+    },
+    "T49-S04": {
+      "answer": "B",
+      "explanation": "Genetic linkage is the concept associated with the following task or description. Explain why nearby loci may be inherited together."
+    },
+    "T49-S05": {
+      "answer": "D",
+      "explanation": "Hardy–Weinberg equilibrium is the concept associated with the following task or description. Relate allele frequencies to expected genotype frequencies under stated assumptions."
+    }
+  }
+}
