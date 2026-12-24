@@ -2,7 +2,9 @@
 
 ## Format
 
-Use [screen-v0.1](../assessments/README.md) for optional chat rounds of at most 10 questions. A round may cover one track or two five-question screens. The learner chooses which tracks to take. Present four choices per question without the answer key. Accept numbered letters, `IDK` for an attempted unknown, and `skip` for an unassessed item. Do not penalize guessing beyond an incorrect response.
+Use the in-chat interactive single-select quiz widget for optional rounds of at most 10 questions. The learner selects a track and explicitly opts in before any quiz is displayed. The interface should provide selectable answers and its submission control. Do not start a quiz from a request to prepare or discuss assessments. If the widget is unavailable, explain that and let the learner choose an alternative. Do not silently substitute a text test.
+
+Use [screen-v0.1](../assessments/README.md) as draft material. A round may cover one track or two five-question screens. Keep answer keys out of the prompt. After submission, record results only when the selections are available to the assistant. Widget results may stay in the interface. In that case ask the learner to share the selections or result if they want a persistent record. Skips remain unassessed. Do not penalize guessing beyond an incorrect response.
 
 ## Scoring
 
@@ -19,4 +21,4 @@ For each attempt record date, track, question IDs, version, submitted answers, o
 
 ## Form development
 
-The current screens are drafts. T02–T59 primarily test recognition. Develop additional independent forms with worked applications, varied difficulty and reviewed distractors for each competency. Schedule delayed forms after a gap and use fresh questions for transfer. Record sources and review status before treating a form as stable. Optional short written or project evidence follows the grading model.
+The current screens are drafts. T02–T59 primarily test recognition. T60 has no question form yet. Develop additional independent forms with worked applications, varied difficulty and reviewed distractors for each competency. Schedule delayed forms after a gap and use fresh questions for transfer. Record sources and review status before treating a form as stable. Optional short written or project evidence follows the grading model.
