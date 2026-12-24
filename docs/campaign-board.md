@@ -45,3 +45,6 @@ Choose campaigns during C03. These are alternatives and can be pursued independe
 | [C20 reinforcement learning](../campaigns/C20-reinforcement-learning.md) | Planned | T05 foundations and probability | None recorded |
 
 | [C21 Type theory foundations](../campaigns/C21-type-theory.md) | Planned | Proof skills and programming fundamentals | None recorded |
+
+| [C22 UX/UI redesign](../campaigns/C22-ux-ui.md) | Planned | Basic programming or design-tool familiarity | None recorded |
+| [C23 Technology ethics casebook](../campaigns/C23-ethics.md) | Planned | None | None recorded |
