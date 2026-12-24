@@ -43,7 +43,9 @@ Question files are in `banks/`. Answer keys and explanations are in `keys/`. Bot
 
 ## Use in chat
 
-Present only questions and options. Accept answers such as `1B 2D 3A`, with optional `skip` or `IDK`. After submission, use the key to explain the results and record the version, IDs, responses and per-track counts. Do not show the key before submission. Use a different form for a later mastery check.
+No quiz is started until the learner explicitly opts in. Use the in-chat single-select widget with its submission control when available. See the [session protocol](../docs/assessment-sessions.md) for result handling. T60 is planned and has no question form yet. The earlier text-only R01 display was a preview, not a completed attempt.
+
+Use selectable options and the widget's submit control. After submission, use the key to explain results and record available responses privately. Use a different form for a later mastery check.
 
 ## Scope and limitations
 
