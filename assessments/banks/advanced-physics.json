@@ -1,0 +1,706 @@
+{
+  "version": "screen-v0.1",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "T50-S01",
+      "track": "T50",
+      "competency": "Variational principles",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Form equations of motion from stationary action in generalized coordinates.",
+      "options": [
+        "Perturbation theory",
+        "Hamiltonian",
+        "Canonical transformation",
+        "Lagrangian"
+      ],
+      "source": "docs/T50-analytical-mechanics.md"
+    },
+    {
+      "id": "T50-S02",
+      "track": "T50",
+      "competency": "Generalized coordinates and constraints",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe dynamics using canonical positions and momenta.",
+      "options": [
+        "Lagrangian",
+        "Canonical transformation",
+        "Hamiltonian",
+        "Perturbation theory"
+      ],
+      "source": "docs/T50-analytical-mechanics.md"
+    },
+    {
+      "id": "T50-S03",
+      "track": "T50",
+      "competency": "Hamiltonian and canonical transformations",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Change phase-space coordinates while preserving Hamiltonian structure.",
+      "options": [
+        "Lagrangian",
+        "Canonical transformation",
+        "Hamiltonian",
+        "Perturbation theory"
+      ],
+      "source": "docs/T50-analytical-mechanics.md"
+    },
+    {
+      "id": "T50-S04",
+      "track": "T50",
+      "competency": "Noether symmetries and conservation",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Associate a continuous symmetry with a conserved quantity.",
+      "options": [
+        "Noether theorem",
+        "Lagrangian",
+        "Canonical transformation",
+        "Perturbation theory"
+      ],
+      "source": "docs/T50-analytical-mechanics.md"
+    },
+    {
+      "id": "T50-S05",
+      "track": "T50",
+      "competency": "Perturbation theory and phase-space dynamics",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Approximate a system by expanding around a solvable one.",
+      "options": [
+        "Noether theorem",
+        "Perturbation theory",
+        "Lagrangian",
+        "Canonical transformation"
+      ],
+      "source": "docs/T50-analytical-mechanics.md"
+    },
+    {
+      "id": "T51-S01",
+      "track": "T51",
+      "competency": "Tensor calculus and spacetime geometry",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Specify spacetime intervals in a coordinate system.",
+      "options": [
+        "Gravitational waves",
+        "Metric tensor",
+        "Geodesic",
+        "Schwarzschild geometry"
+      ],
+      "source": "docs/T51-general-relativity.md"
+    },
+    {
+      "id": "T51-S02",
+      "track": "T51",
+      "competency": "Geodesics and equivalence principle",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe free-fall paths in curved spacetime.",
+      "options": [
+        "Metric tensor",
+        "Geodesic",
+        "Schwarzschild geometry",
+        "Einstein field equations"
+      ],
+      "source": "docs/T51-general-relativity.md"
+    },
+    {
+      "id": "T51-S03",
+      "track": "T51",
+      "competency": "Einstein field equations",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Relate spacetime curvature to stress-energy.",
+      "options": [
+        "Schwarzschild geometry",
+        "Metric tensor",
+        "Gravitational waves",
+        "Einstein field equations"
+      ],
+      "source": "docs/T51-general-relativity.md"
+    },
+    {
+      "id": "T51-S04",
+      "track": "T51",
+      "competency": "Schwarzschild geometry and tests",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe the exterior spacetime of a spherical nonrotating mass.",
+      "options": [
+        "Einstein field equations",
+        "Metric tensor",
+        "Schwarzschild geometry",
+        "Geodesic"
+      ],
+      "source": "docs/T51-general-relativity.md"
+    },
+    {
+      "id": "T51-S05",
+      "track": "T51",
+      "competency": "Gravitational waves and cosmological metrics",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe propagating perturbations of spacetime geometry.",
+      "options": [
+        "Metric tensor",
+        "Einstein field equations",
+        "Geodesic",
+        "Gravitational waves"
+      ],
+      "source": "docs/T51-general-relativity.md"
+    },
+    {
+      "id": "T52-S01",
+      "track": "T52",
+      "competency": "Microcanonical and canonical ensembles",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Model an isolated system with fixed energy.",
+      "options": [
+        "Microcanonical ensemble",
+        "Quantum statistics",
+        "Canonical ensemble",
+        "Mean-field model"
+      ],
+      "source": "docs/T52-statistical-mechanics.md"
+    },
+    {
+      "id": "T52-S02",
+      "track": "T52",
+      "competency": "Partition functions and thermodynamic potentials",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Assign Boltzmann weights to states in thermal contact with a reservoir.",
+      "options": [
+        "Mean-field model",
+        "Canonical ensemble",
+        "Microcanonical ensemble",
+        "Quantum statistics"
+      ],
+      "source": "docs/T52-statistical-mechanics.md"
+    },
+    {
+      "id": "T52-S03",
+      "track": "T52",
+      "competency": "Quantum statistics",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Normalize equilibrium weights and generate thermodynamic quantities.",
+      "options": [
+        "Partition function",
+        "Quantum statistics",
+        "Canonical ensemble",
+        "Microcanonical ensemble"
+      ],
+      "source": "docs/T52-statistical-mechanics.md"
+    },
+    {
+      "id": "T52-S04",
+      "track": "T52",
+      "competency": "Interacting systems and mean-field models",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Distinguish Bose and Fermi occupation rules.",
+      "options": [
+        "Mean-field model",
+        "Quantum statistics",
+        "Canonical ensemble",
+        "Microcanonical ensemble"
+      ],
+      "source": "docs/T52-statistical-mechanics.md"
+    },
+    {
+      "id": "T52-S05",
+      "track": "T52",
+      "competency": "Fluctuations and limits of equilibrium models",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Approximate interactions by an average surrounding field.",
+      "options": [
+        "Canonical ensemble",
+        "Mean-field model",
+        "Quantum statistics",
+        "Microcanonical ensemble"
+      ],
+      "source": "docs/T52-statistical-mechanics.md"
+    },
+    {
+      "id": "T53-S01",
+      "track": "T53",
+      "competency": "Classical fields and action principles",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Derive equations for a classical field using a variational principle.",
+      "options": [
+        "Canonical quantization",
+        "Path integral",
+        "Renormalization",
+        "Field action"
+      ],
+      "source": "docs/T53-quantum-field-theory.md"
+    },
+    {
+      "id": "T53-S02",
+      "track": "T53",
+      "competency": "Canonical quantization of free fields",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Promote field modes to operators with specified commutation relations.",
+      "options": [
+        "Canonical quantization",
+        "Field action",
+        "Renormalization",
+        "Path integral"
+      ],
+      "source": "docs/T53-quantum-field-theory.md"
+    },
+    {
+      "id": "T53-S03",
+      "track": "T53",
+      "competency": "Path integrals and correlation functions",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Represent amplitudes by a sum over field configurations.",
+      "options": [
+        "Renormalization",
+        "Path integral",
+        "Field action",
+        "Canonical quantization"
+      ],
+      "source": "docs/T53-quantum-field-theory.md"
+    },
+    {
+      "id": "T53-S04",
+      "track": "T53",
+      "competency": "Perturbation theory and scattering",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Organize interaction corrections in powers of a coupling.",
+      "options": [
+        "Field action",
+        "Renormalization",
+        "Path integral",
+        "Perturbative expansion"
+      ],
+      "source": "docs/T53-quantum-field-theory.md"
+    },
+    {
+      "id": "T53-S05",
+      "track": "T53",
+      "competency": "Renormalization and symmetry concepts",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Relate parameters across scales while controlling divergences.",
+      "options": [
+        "Canonical quantization",
+        "Perturbative expansion",
+        "Field action",
+        "Renormalization"
+      ],
+      "source": "docs/T53-quantum-field-theory.md"
+    },
+    {
+      "id": "T54-S01",
+      "track": "T54",
+      "competency": "Qubits and quantum measurement",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Represent a two-level quantum state.",
+      "options": [
+        "Quantum channel",
+        "Quantum error correction",
+        "Qubit",
+        "Entanglement"
+      ],
+      "source": "docs/T54-quantum-information.md"
+    },
+    {
+      "id": "T54-S02",
+      "track": "T54",
+      "competency": "Entanglement and composite systems",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Identify a composite pure state that cannot factor into subsystem states.",
+      "options": [
+        "Entanglement",
+        "Quantum circuit",
+        "Quantum channel",
+        "Quantum error correction"
+      ],
+      "source": "docs/T54-quantum-information.md"
+    },
+    {
+      "id": "T54-S03",
+      "track": "T54",
+      "competency": "Quantum circuits and algorithms",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Compose quantum gates and measurements.",
+      "options": [
+        "Qubit",
+        "Entanglement",
+        "Quantum circuit",
+        "Quantum error correction"
+      ],
+      "source": "docs/T54-quantum-information.md"
+    },
+    {
+      "id": "T54-S04",
+      "track": "T54",
+      "competency": "Quantum channels and noise",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe general physical transformations of quantum states including noise.",
+      "options": [
+        "Qubit",
+        "Entanglement",
+        "Quantum circuit",
+        "Quantum channel"
+      ],
+      "source": "docs/T54-quantum-information.md"
+    },
+    {
+      "id": "T54-S05",
+      "track": "T54",
+      "competency": "Error correction and complexity basics",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Encode information redundantly to detect or correct specified errors.",
+      "options": [
+        "Qubit",
+        "Quantum channel",
+        "Quantum error correction",
+        "Quantum circuit"
+      ],
+      "source": "docs/T54-quantum-information.md"
+    },
+    {
+      "id": "T55-S01",
+      "track": "T55",
+      "competency": "Stellar structure and hydrostatic balance",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Balance pressure gradients against gravity inside a star.",
+      "options": [
+        "Hydrostatic balance",
+        "Galactic dynamics",
+        "Compact object",
+        "Stellar evolution"
+      ],
+      "source": "docs/T55-astrophysics.md"
+    },
+    {
+      "id": "T55-S02",
+      "track": "T55",
+      "competency": "Stellar evolution and energy sources",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Explain changes in a star as its fuel and structure evolve.",
+      "options": [
+        "Galactic dynamics",
+        "Stellar evolution",
+        "Compact object",
+        "Radiative transfer"
+      ],
+      "source": "docs/T55-astrophysics.md"
+    },
+    {
+      "id": "T55-S03",
+      "track": "T55",
+      "competency": "Radiation and observational inference",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Model how radiation travels through matter.",
+      "options": [
+        "Stellar evolution",
+        "Hydrostatic balance",
+        "Galactic dynamics",
+        "Radiative transfer"
+      ],
+      "source": "docs/T55-astrophysics.md"
+    },
+    {
+      "id": "T55-S04",
+      "track": "T55",
+      "competency": "Galactic dynamics",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Relate orbital speeds to the gravitational mass distribution.",
+      "options": [
+        "Radiative transfer",
+        "Hydrostatic balance",
+        "Compact object",
+        "Galactic dynamics"
+      ],
+      "source": "docs/T55-astrophysics.md"
+    },
+    {
+      "id": "T55-S05",
+      "track": "T55",
+      "competency": "Compact objects and dark matter models",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Analyze a dense stellar remnant such as a neutron star.",
+      "options": [
+        "Hydrostatic balance",
+        "Galactic dynamics",
+        "Compact object",
+        "Stellar evolution"
+      ],
+      "source": "docs/T55-astrophysics.md"
+    },
+    {
+      "id": "T56-S01",
+      "track": "T56",
+      "competency": "Collective behavior and plasma scales",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Estimate the characteristic electrostatic screening scale of a plasma.",
+      "options": [
+        "Gyromotion",
+        "Plasma waves",
+        "Debye length",
+        "Magnetohydrodynamics"
+      ],
+      "source": "docs/T56-plasma-physics.md"
+    },
+    {
+      "id": "T56-S02",
+      "track": "T56",
+      "competency": "Charged particle motion in fields",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe charged particle motion around a magnetic field line.",
+      "options": [
+        "Magnetohydrodynamics",
+        "Gyromotion",
+        "Plasma waves",
+        "Kinetic theory"
+      ],
+      "source": "docs/T56-plasma-physics.md"
+    },
+    {
+      "id": "T56-S03",
+      "track": "T56",
+      "competency": "Fluid and magnetohydrodynamic models",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Treat a conducting plasma as a fluid coupled to magnetic fields.",
+      "options": [
+        "Gyromotion",
+        "Debye length",
+        "Magnetohydrodynamics",
+        "Kinetic theory"
+      ],
+      "source": "docs/T56-plasma-physics.md"
+    },
+    {
+      "id": "T56-S04",
+      "track": "T56",
+      "competency": "Kinetic descriptions and distribution functions",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Describe a plasma with particle distribution functions.",
+      "options": [
+        "Debye length",
+        "Magnetohydrodynamics",
+        "Kinetic theory",
+        "Plasma waves"
+      ],
+      "source": "docs/T56-plasma-physics.md"
+    },
+    {
+      "id": "T56-S05",
+      "track": "T56",
+      "competency": "Waves and stability",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Analyze collective oscillations of charged particles.",
+      "options": [
+        "Gyromotion",
+        "Plasma waves",
+        "Magnetohydrodynamics",
+        "Debye length"
+      ],
+      "source": "docs/T56-plasma-physics.md"
+    },
+    {
+      "id": "T57-S01",
+      "track": "T57",
+      "competency": "Numerical integration of dynamical systems",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Approximate a dynamical trajectory step by step.",
+      "options": [
+        "Time integration",
+        "Convergence",
+        "Verification",
+        "Monte Carlo"
+      ],
+      "source": "docs/T57-computational-physics.md"
+    },
+    {
+      "id": "T57-S02",
+      "track": "T57",
+      "competency": "Discretization of PDEs",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Replace a continuous differential equation with a finite representation.",
+      "options": [
+        "Monte Carlo",
+        "Convergence",
+        "Verification",
+        "Discretization"
+      ],
+      "source": "docs/T57-computational-physics.md"
+    },
+    {
+      "id": "T57-S03",
+      "track": "T57",
+      "competency": "Stability, convergence and error",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Check whether numerical solutions approach a limit under refinement.",
+      "options": [
+        "Monte Carlo",
+        "Convergence",
+        "Verification",
+        "Discretization"
+      ],
+      "source": "docs/T57-computational-physics.md"
+    },
+    {
+      "id": "T57-S04",
+      "track": "T57",
+      "competency": "Monte Carlo methods and uncertainty",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Estimate a quantity by repeated random sampling.",
+      "options": [
+        "Time integration",
+        "Discretization",
+        "Monte Carlo",
+        "Convergence"
+      ],
+      "source": "docs/T57-computational-physics.md"
+    },
+    {
+      "id": "T57-S05",
+      "track": "T57",
+      "competency": "Reproducible simulation and verification",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Compare a numerical solver with a known solution.",
+      "options": [
+        "Discretization",
+        "Verification",
+        "Convergence",
+        "Time integration"
+      ],
+      "source": "docs/T57-computational-physics.md"
+    },
+    {
+      "id": "T58-S01",
+      "track": "T58",
+      "competency": "Measurement design and calibration",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Compare an instrument's readings with a reference standard.",
+      "options": [
+        "Lab notebook",
+        "Safety planning",
+        "Calibration",
+        "Uncertainty propagation"
+      ],
+      "source": "docs/T58-experimental-physics.md"
+    },
+    {
+      "id": "T58-S02",
+      "track": "T58",
+      "competency": "Uncertainty propagation and systematic error",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Estimate how input errors affect a derived result.",
+      "options": [
+        "Safety planning",
+        "Calibration",
+        "Uncertainty propagation",
+        "Lab notebook"
+      ],
+      "source": "docs/T58-experimental-physics.md"
+    },
+    {
+      "id": "T58-S03",
+      "track": "T58",
+      "competency": "Statistical fitting and model comparison",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Estimate parameters from observed measurements.",
+      "options": [
+        "Uncertainty propagation",
+        "Lab notebook",
+        "Safety planning",
+        "Model fitting"
+      ],
+      "source": "docs/T58-experimental-physics.md"
+    },
+    {
+      "id": "T58-S04",
+      "track": "T58",
+      "competency": "Reproducible lab records and reporting",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Record methods and raw observations so an analysis can be reconstructed.",
+      "options": [
+        "Uncertainty propagation",
+        "Calibration",
+        "Lab notebook",
+        "Safety planning"
+      ],
+      "source": "docs/T58-experimental-physics.md"
+    },
+    {
+      "id": "T58-S05",
+      "track": "T58",
+      "competency": "Experimental ethics and safety planning",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Identify hazards and required supervision before an experiment.",
+      "options": [
+        "Uncertainty propagation",
+        "Safety planning",
+        "Calibration",
+        "Lab notebook"
+      ],
+      "source": "docs/T58-experimental-physics.md"
+    },
+    {
+      "id": "T59-S01",
+      "track": "T59",
+      "competency": "Linear operators and eigenfunction expansions",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Represent a function in modes of a linear operator.",
+      "options": [
+        "Contour integration",
+        "Eigenfunction expansion",
+        "Green's function",
+        "Asymptotic expansion"
+      ],
+      "source": "docs/T59-mathematical-physics.md"
+    },
+    {
+      "id": "T59-S02",
+      "track": "T59",
+      "competency": "Green's functions and boundary problems",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Construct a solution of a linear boundary problem from a point-source response.",
+      "options": [
+        "Contour integration",
+        "Green's function",
+        "Variational method",
+        "Eigenfunction expansion"
+      ],
+      "source": "docs/T59-mathematical-physics.md"
+    },
+    {
+      "id": "T59-S03",
+      "track": "T59",
+      "competency": "Complex analysis and integral methods",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Evaluate a complex integral along a path.",
+      "options": [
+        "Contour integration",
+        "Eigenfunction expansion",
+        "Asymptotic expansion",
+        "Variational method"
+      ],
+      "source": "docs/T59-mathematical-physics.md"
+    },
+    {
+      "id": "T59-S04",
+      "track": "T59",
+      "competency": "Asymptotic and perturbation methods",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Approximate a function in a limiting regime.",
+      "options": [
+        "Variational method",
+        "Contour integration",
+        "Asymptotic expansion",
+        "Eigenfunction expansion"
+      ],
+      "source": "docs/T59-mathematical-physics.md"
+    },
+    {
+      "id": "T59-S05",
+      "track": "T59",
+      "competency": "Variational methods and symmetry",
+      "level": "recognition",
+      "prompt": "Which concept is most directly associated with this task or description? Find a stationary value of a functional.",
+      "options": [
+        "Contour integration",
+        "Variational method",
+        "Green's function",
+        "Eigenfunction expansion"
+      ],
+      "source": "docs/T59-mathematical-physics.md"
+    }
+  ]
+}
