@@ -1,6 +1,6 @@
 # Study tracks
 
-All tracks are proposed. Start with [C01](../campaigns/C01-baseline.md) and [C02](../campaigns/C02-graduate-core.md). Choose depth after assessing readiness. Each track links to a possible research question and an artifact.
+Eight provisional tracks are defined. Their competencies and score policy are in the [competency map](competency-map.md) and [assessment model](assessment.md). Full course sequences and question banks are not complete. Each track links to a proposed depth campaign.
 
 | Track | Prerequisites | Depth topics | Example artifact |
 | --- | --- | --- | --- |
