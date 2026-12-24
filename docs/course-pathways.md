@@ -13,8 +13,10 @@ Reviewed 2026-12-24. These are a self-study sequence assembled from public unive
 | T10 AI reasoning and planning | Discrete math and probability | Stanford CS221; CMU 15-780 | B008, B023 |
 | T11 Reinforcement learning | Probability and optimization | Stanford CS229 RL module; Cornell CS6756 | B008, B010, B024 |
 | T12 Type theory | Proof and programming foundations | CMU 15-814 Types and Programming Languages | B005, B025, B026 |
+| T13 Ethics and technology | ACM professional ethics and applied cases | Stanford CS182 Ethics, Public Policy, and Technological Change | B028, B029 |
+| T14 UX and UI design | Cornell INFO 3450; Stanford CS147 | CMU 05-410/610; MIT 6.831/6.813 | B016, B027, B030 |
 | T06 Security and privacy | Stanford CS155; CMU 15-330 | Cornell CS5430; Stanford CS350S | B014, B015 |
-| T07 Human-computer interaction | Cornell INFO 3450; Stanford HCI specialization and CS147 | CMU 05-410/610 user-centered research and evaluation; MIT 6.831/6.813 interface design; Stanford CS347 | B016, B017 |
+| T07 HCI research and human factors | Stanford CS347; CMU 05-410/610 research and evaluation | Accessibility, research methods and socio-technical study | B016, B017 |
 | T08 Scientific computing | MIT 18.06 and 18.335J | Cornell CS4220/5223 and CS5220 | B013, B018, B019, B020 |
 
 ## How to study a pathway
