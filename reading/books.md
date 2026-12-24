@@ -48,8 +48,16 @@ This is a sourced starter shelf, not a chapter-by-chapter reading plan. Each tit
 | B042 | Classical Mechanics, John R. Taylor | T20–T26, T28 | Recommended | Unread | [MIT Press](https://mitpress.mit.edu/9781891389221/classical-mechanics/) |
 | B043 | Introduction to Electrodynamics, David J. Griffiths, 4th ed. | T33–T40 | Recommended | Unread | [Cambridge University Press](https://www.cambridge.org/highereducation/books/introduction-to-electrodynamics/3AB220820DBB628E5A43D52C4B011ED4) |
 | B044 | Introduction to Quantum Mechanics, Griffiths and Schroeter, 3rd ed. | T43–T47 | Recommended | Unread | [Cambridge University Press](https://www.cambridge.org/highereducation/books/introduction-to-quantum-mechanics/990799CA07A83FC5312402AF6860311E) |
-| B045 | Statistical Physics of Particles, Mehran Kardar | T30–T32 | Reference | Unread | [MIT course reference](https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/) |
+| B045 | Statistical Physics of Particles, Mehran Kardar | T30–T32 | Reference | Unread | [Cambridge University Press](https://www.cambridge.org/highereducation/books/statistical-physics-of-particles/3CC2F33BD9F8DC56758DBDDB5B870558) |
 | B046 | An Introduction to Genetic Analysis, Griffiths et al., 7th ed. | T49 | Recommended | Unread | [MIT syllabus recommendation](https://ocw.mit.edu/courses/7-03-genetics-fall-2004/pages/syllabus/) |
+| B047 | Classical Mechanics, Goldstein, Poole and Safko, 3rd ed. | T50 | Recommended | Unread | [Pearson](https://www.pearson.com/en-gb/subject-catalog/p/Goldstein-Classical-Mechanics-Pearson-New-International-Edition-3rd-Edition/P200000004309?view=educator) |
+| B048 | Spacetime and Geometry, Sean M. Carroll | T51 | Recommended | Unread | [Cambridge University Press](https://www.cambridge.org/highereducation/books/spacetime-and-geometry/38EDABF9E2BADCE6FBCF2B22DC12BFFE) |
+| B049 | Quantum Field Theory, Mark Srednicki | T53 | Recommended | Unread | [Cambridge University Press](https://www.cambridge.org/highereducation/books/quantum-field-theory/718DD037728FB3745F48A40A6D9A8A1C) |
+| B050 | Quantum Computation and Quantum Information, Nielsen and Chuang, 10th anniversary ed. | T54 | Recommended | Unread | [Cambridge University Press](https://www.cambridge.org/highereducation/books/quantum-computation-and-quantum-information/01E10196D0A682A6AEFFEA52D53BE9AE) |
+| B051 | An Introduction to Modern Astrophysics, Carroll and Ostlie, 2nd ed. | T55 | Recommended | Unread | [Cambridge University Press](https://www.cambridge.org/highereducation/books/an-introduction-to-modern-astrophysics/140DDF8A480C3841DCCD76D66984D858) |
+| B052 | Introduction to Plasma Physics and Controlled Fusion, Francis F. Chen, 3rd ed. | T56 | Recommended | Unread | [Springer](https://link.springer.com/book/10.1007/978-3-319-22309-4) |
+| B053 | An Introduction to Error Analysis, John R. Taylor, 2nd ed. | T58 | Recommended | Unread | [MIT Press](https://mitpress.mit.edu/9780935702750/introduction-to-error-analysis/) |
+| B054 | Mathematical Methods for Physicists, Tai L. Chow | T59 | Recommended | Unread | [Cambridge University Press](https://www.cambridge.org/core/books/mathematical-methods-for-physicists/A6FFE86CA784537207F4A3C6F5D1F723) |
 
 ## Reading records
 
