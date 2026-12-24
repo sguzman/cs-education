@@ -1,0 +1,285 @@
+{
+  "version": "screen-v0.1",
+  "answers": {
+    "T19-S01": {
+      "answer": "D",
+      "explanation": "Dimensional analysis is the concept associated with the following task or description. Check that both sides of an equation have compatible units."
+    },
+    "T19-S02": {
+      "answer": "D",
+      "explanation": "Measurement uncertainty is the concept associated with the following task or description. Report a measured value with its estimated uncertainty."
+    },
+    "T19-S03": {
+      "answer": "C",
+      "explanation": "Vector components is the concept associated with the following task or description. Express a displacement along chosen coordinate axes."
+    },
+    "T19-S04": {
+      "answer": "D",
+      "explanation": "Cross product is the concept associated with the following task or description. Find a vector perpendicular to two given vectors."
+    },
+    "T19-S05": {
+      "answer": "B",
+      "explanation": "Dimensional scaling is the concept associated with the following task or description. Estimate how a physical quantity changes with characteristic length."
+    },
+    "T20-S01": {
+      "answer": "D",
+      "explanation": "Velocity is the concept associated with the following task or description. Differentiate position with respect to time."
+    },
+    "T20-S02": {
+      "answer": "A",
+      "explanation": "Acceleration is the concept associated with the following task or description. Differentiate velocity with respect to time."
+    },
+    "T20-S03": {
+      "answer": "C",
+      "explanation": "Projectile motion is the concept associated with the following task or description. Model a launched object under gravity with drag neglected."
+    },
+    "T20-S04": {
+      "answer": "D",
+      "explanation": "Relative velocity is the concept associated with the following task or description. Compare motion as seen from two moving frames."
+    },
+    "T20-S05": {
+      "answer": "C",
+      "explanation": "Circular kinematics is the concept associated with the following task or description. Find inward acceleration for motion around a circle."
+    },
+    "T21-S01": {
+      "answer": "A",
+      "explanation": "Newton's second law is the concept associated with the following task or description. Relate net force to mass times acceleration."
+    },
+    "T21-S02": {
+      "answer": "D",
+      "explanation": "Free-body diagram is the concept associated with the following task or description. Draw the external forces acting on a selected object."
+    },
+    "T21-S03": {
+      "answer": "D",
+      "explanation": "Friction is the concept associated with the following task or description. Model the tangential contact force opposing relative sliding."
+    },
+    "T21-S04": {
+      "answer": "B",
+      "explanation": "Centripetal acceleration is the concept associated with the following task or description. Identify the acceleration toward the center of a circular path."
+    },
+    "T21-S05": {
+      "answer": "B",
+      "explanation": "Coupled equations is the concept associated with the following task or description. Solve for the accelerations of connected masses."
+    },
+    "T22-S01": {
+      "answer": "C",
+      "explanation": "Work integral is the concept associated with the following task or description. Calculate work by integrating force along a path."
+    },
+    "T22-S02": {
+      "answer": "A",
+      "explanation": "Work-energy theorem is the concept associated with the following task or description. Relate net work to a change in kinetic energy."
+    },
+    "T22-S03": {
+      "answer": "D",
+      "explanation": "Potential energy is the concept associated with the following task or description. Describe stored energy associated with a conservative force."
+    },
+    "T22-S04": {
+      "answer": "C",
+      "explanation": "Energy balance is the concept associated with the following task or description. Include dissipative work when tracking total mechanical energy."
+    },
+    "T22-S05": {
+      "answer": "D",
+      "explanation": "Power is the concept associated with the following task or description. Measure the rate of doing work."
+    },
+    "T23-S01": {
+      "answer": "C",
+      "explanation": "Impulse is the concept associated with the following task or description. Integrate force over time to find change in momentum."
+    },
+    "T23-S02": {
+      "answer": "B",
+      "explanation": "Momentum conservation is the concept associated with the following task or description. Track total momentum of an isolated system."
+    },
+    "T23-S03": {
+      "answer": "D",
+      "explanation": "Inelastic collision is the concept associated with the following task or description. Identify a collision where kinetic energy is not conserved."
+    },
+    "T23-S04": {
+      "answer": "D",
+      "explanation": "Center of mass is the concept associated with the following task or description. Compute the mass-weighted position of a system."
+    },
+    "T23-S05": {
+      "answer": "B",
+      "explanation": "Variable-mass motion is the concept associated with the following task or description. Account for momentum carried away by expelled mass."
+    },
+    "T24-S01": {
+      "answer": "D",
+      "explanation": "Torque is the concept associated with the following task or description. Compute the turning effect of a force about an axis."
+    },
+    "T24-S02": {
+      "answer": "B",
+      "explanation": "Moment of inertia is the concept associated with the following task or description. Measure resistance to angular acceleration about an axis."
+    },
+    "T24-S03": {
+      "answer": "D",
+      "explanation": "Rolling without slipping is the concept associated with the following task or description. Relate translational speed to angular speed and radius."
+    },
+    "T24-S04": {
+      "answer": "C",
+      "explanation": "Angular momentum is the concept associated with the following task or description. Identify the conserved rotational quantity when external torque vanishes."
+    },
+    "T24-S05": {
+      "answer": "A",
+      "explanation": "Gyroscopic precession is the concept associated with the following task or description. Explain the slow change in direction of a spinning axis."
+    },
+    "T25-S01": {
+      "answer": "D",
+      "explanation": "Static equilibrium is the concept associated with the following task or description. Require both net force and net torque to vanish."
+    },
+    "T25-S02": {
+      "answer": "B",
+      "explanation": "Stability is the concept associated with the following task or description. Use the center of gravity and support area to assess tipping."
+    },
+    "T25-S03": {
+      "answer": "C",
+      "explanation": "Stress is the concept associated with the following task or description. Compute force per cross-sectional area."
+    },
+    "T25-S04": {
+      "answer": "A",
+      "explanation": "Strain is the concept associated with the following task or description. Compute fractional change in length."
+    },
+    "T25-S05": {
+      "answer": "D",
+      "explanation": "Young's modulus is the concept associated with the following task or description. Relate axial stress to small longitudinal strain."
+    },
+    "T26-S01": {
+      "answer": "D",
+      "explanation": "Gravitational field is the concept associated with the following task or description. Describe gravitational force per unit test mass."
+    },
+    "T26-S02": {
+      "answer": "D",
+      "explanation": "Gravitational potential is the concept associated with the following task or description. Express potential energy per unit mass."
+    },
+    "T26-S03": {
+      "answer": "C",
+      "explanation": "Orbital energy is the concept associated with the following task or description. Use kinetic and potential energy to classify a bound orbit."
+    },
+    "T26-S04": {
+      "answer": "A",
+      "explanation": "Kepler's laws is the concept associated with the following task or description. Relate orbital period and semimajor axis for a fixed central mass."
+    },
+    "T26-S05": {
+      "answer": "A",
+      "explanation": "Escape velocity is the concept associated with the following task or description. Find the minimum launch speed for an unpowered escape in an ideal model."
+    },
+    "T27-S01": {
+      "answer": "D",
+      "explanation": "Pressure is the concept associated with the following task or description. Compute normal force per unit area in a fluid."
+    },
+    "T27-S02": {
+      "answer": "D",
+      "explanation": "Buoyancy is the concept associated with the following task or description. Explain the upward force equal to displaced fluid weight."
+    },
+    "T27-S03": {
+      "answer": "A",
+      "explanation": "Continuity is the concept associated with the following task or description. Relate flow rates through different cross sections."
+    },
+    "T27-S04": {
+      "answer": "B",
+      "explanation": "Bernoulli equation is the concept associated with the following task or description. Relate pressure, speed and height along an ideal steady streamline."
+    },
+    "T27-S05": {
+      "answer": "B",
+      "explanation": "Viscosity is the concept associated with the following task or description. Describe resistance to relative motion between fluid layers."
+    },
+    "T28-S01": {
+      "answer": "C",
+      "explanation": "Simple harmonic motion is the concept associated with the following task or description. Model motion with acceleration proportional to negative displacement."
+    },
+    "T28-S02": {
+      "answer": "A",
+      "explanation": "Oscillator energy is the concept associated with the following task or description. Track exchange between kinetic and spring potential energy."
+    },
+    "T28-S03": {
+      "answer": "A",
+      "explanation": "Damping is the concept associated with the following task or description. Describe decay of oscillation amplitude over time."
+    },
+    "T28-S04": {
+      "answer": "D",
+      "explanation": "Resonance is the concept associated with the following task or description. Identify enhanced response near a driven system's natural frequency."
+    },
+    "T28-S05": {
+      "answer": "A",
+      "explanation": "Phase response is the concept associated with the following task or description. Compare the timing of a periodic response with its driving force."
+    },
+    "T29-S01": {
+      "answer": "A",
+      "explanation": "Traveling wave is the concept associated with the following task or description. Describe a disturbance that propagates through space."
+    },
+    "T29-S02": {
+      "answer": "C",
+      "explanation": "Standing wave is the concept associated with the following task or description. Identify fixed nodes from superposed counterpropagating waves."
+    },
+    "T29-S03": {
+      "answer": "C",
+      "explanation": "Wave intensity is the concept associated with the following task or description. Measure power per unit area carried by a wave."
+    },
+    "T29-S04": {
+      "answer": "B",
+      "explanation": "Decibel level is the concept associated with the following task or description. Express an intensity ratio on a logarithmic scale."
+    },
+    "T29-S05": {
+      "answer": "A",
+      "explanation": "Doppler effect is the concept associated with the following task or description. Explain a frequency shift from relative source and observer motion."
+    },
+    "T30-S01": {
+      "answer": "A",
+      "explanation": "Thermal equilibrium is the concept associated with the following task or description. Identify when bodies in contact have no net heat transfer."
+    },
+    "T30-S02": {
+      "answer": "D",
+      "explanation": "Thermal expansion is the concept associated with the following task or description. Predict a change in length as temperature rises."
+    },
+    "T30-S03": {
+      "answer": "D",
+      "explanation": "Heat capacity is the concept associated with the following task or description. Relate heat added to a temperature change."
+    },
+    "T30-S04": {
+      "answer": "B",
+      "explanation": "Latent heat is the concept associated with the following task or description. Account for energy absorbed during a phase change at constant temperature."
+    },
+    "T30-S05": {
+      "answer": "C",
+      "explanation": "Convection is the concept associated with the following task or description. Describe heat transfer by bulk motion of a fluid."
+    },
+    "T31-S01": {
+      "answer": "D",
+      "explanation": "Ideal gas law is the concept associated with the following task or description. Relate pressure, volume, temperature and amount of gas."
+    },
+    "T31-S02": {
+      "answer": "C",
+      "explanation": "Maxwell speed distribution is the concept associated with the following task or description. Describe the distribution of molecular speeds at equilibrium."
+    },
+    "T31-S03": {
+      "answer": "D",
+      "explanation": "Equipartition is the concept associated with the following task or description. Relate quadratic degrees of freedom to mean energy in a classical regime."
+    },
+    "T31-S04": {
+      "answer": "C",
+      "explanation": "Kinetic pressure is the concept associated with the following task or description. Explain gas pressure using molecular momentum transfer."
+    },
+    "T31-S05": {
+      "answer": "D",
+      "explanation": "Mean free path is the concept associated with the following task or description. Estimate distance traveled between molecular collisions."
+    },
+    "T32-S01": {
+      "answer": "A",
+      "explanation": "First law is the concept associated with the following task or description. Relate internal energy change to heat and work."
+    },
+    "T32-S02": {
+      "answer": "D",
+      "explanation": "Isothermal process is the concept associated with the following task or description. Describe a process at constant temperature."
+    },
+    "T32-S03": {
+      "answer": "A",
+      "explanation": "Carnot efficiency is the concept associated with the following task or description. Find the ideal efficiency bound for two reservoir temperatures."
+    },
+    "T32-S04": {
+      "answer": "B",
+      "explanation": "Entropy is the concept associated with the following task or description. Track a state function constrained by the second law."
+    },
+    "T32-S05": {
+      "answer": "D",
+      "explanation": "Refrigerator coefficient of performance is the concept associated with the following task or description. Compare heat removed with work supplied."
+    }
+  }
+}
