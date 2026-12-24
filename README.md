@@ -5,7 +5,9 @@ An independent, graduate-level computer science education plan. Start from a CS 
 ## Start here
 
 - [Program](docs/program.md) — stages, standards and workload.
-- [Curriculum research](docs/university-review.md) — comparison of university programs and design decisions.
+- [Curriculum research](docs/university-review.md) — four university program structures.
+- [Course pathways](docs/course-pathways.md) — sequence by track with official syllabi.
+- [Grading model](docs/grading-model.md) — separate 100-point competency scores.
 - [Tracks](docs/tracks.md) — eight areas and their subdomains.
 - [Competency map](docs/competency-map.md) — the separate skills to assess.
 - [Assessment model](docs/assessment.md) — multiple-choice scoring and reporting.
