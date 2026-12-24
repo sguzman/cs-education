@@ -1,0 +1,22 @@
+# CS Education
+
+An independent, graduate-level computer science education plan. Start from a CS bachelor's foundation, develop breadth and depth, learn to conduct original research, and continue beyond the dissertation stage. This is a self-study program and does not confer a degree.
+
+## Start here
+
+- [Program](docs/program.md) — stages, standards and workload.
+- [Curriculum research](docs/university-review.md) — comparison of university programs and design decisions.
+- [Tracks](docs/tracks.md) — eight areas of study and their prerequisites.
+- [Campaign board](docs/campaign-board.md) — current work, dependencies and evidence.
+- [Book catalog](reading/books.md) — recommended books and reading status.
+- [Research practice](docs/research.md) — papers, experiments and research milestones.
+
+## First action
+
+Begin [C01](campaigns/C01-baseline.md). Assess existing knowledge with small problems and artifacts. Record gaps and use the results to tailor the graduate core. All study and assessment work is currently unverified.
+
+## Repository guide
+
+Campaigns contain concrete deliverables. Track pages describe optional depth pathways. Templates support new campaigns, paper notes and book entries. Keep personal details out of this public repository. Store private notes separately if needed.
+
+Run `python3 scripts/check.py` to check local Markdown links and catalog identifiers.
