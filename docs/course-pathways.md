@@ -63,6 +63,7 @@ Reviewed 2026-12-24. These are a self-study sequence assembled from public unive
 | [T57 Computational physics](T57-computational-physics.md) | T08, T19–T22; linear algebra, ODEs and PDEs | [MIT 18.085 Computational Science and Engineering I](https://ocw.mit.edu/courses/18-085-computational-science-and-engineering-i-summer-2020/) | B018, B020 |
 | [T58 Experimental physics](T58-experimental-physics.md) | T19; statistics, uncertainty and basic mechanics | [MIT 8.13–14 Experimental Physics](https://ocw.mit.edu/courses/8-13-14-experimental-physics-i-ii-junior-lab-fall-2016-spring-2017/) | B053 |
 | [T59 Mathematical physics](T59-mathematical-physics.md) | T19; multivariable calculus, linear algebra, ODEs and proofs | [MIT 18.305 Advanced Analytic Methods](https://ocw.mit.edu/courses/18-305-advanced-analytic-methods-in-science-and-engineering-fall-2004/) | B054 |
+| [T60 Computational complexity theory](T60-computational-complexity.md) | T01; proofs and computability | [CMU 15-455](https://www.csd.cs.cmu.edu/course/15455/s27) → [CMU 15-855](https://www.cs.cmu.edu/~odonnell/complexity17/) or [Stanford CS254](https://theory.stanford.edu/~liyang/teaching/complexity20.html) | B012, B055 |
 
 ## Advanced physics
 
