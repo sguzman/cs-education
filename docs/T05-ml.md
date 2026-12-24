@@ -19,3 +19,7 @@ Which modeling choices improve out-of-distribution performance under a fixed eva
 ## Exit evidence
 
 Complete representative advanced exercises with explanations, produce a substantial implementation or study, and write a report comparing the result against a baseline. Set concrete acceptance criteria when opening a depth campaign. Record limitations and unresolved questions.
+
+## Optional campaign
+
+[C14 · Generalization and evaluation](../campaigns/C14-ml.md) develops this track through a bounded investigation.

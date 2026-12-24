@@ -19,3 +19,7 @@ How does an accessible interface affect task completion in an ethically reviewed
 ## Exit evidence
 
 Complete representative advanced exercises with explanations, produce a substantial implementation or study, and write a report comparing the result against a baseline. Set concrete acceptance criteria when opening a depth campaign. Record limitations and unresolved questions.
+
+## Optional campaign
+
+[C16 · Accessible interaction](../campaigns/C16-hci.md) develops this track through a bounded investigation.

@@ -19,3 +19,18 @@ C01 is ready to begin. The bachelor's degree is the starting assumption. Specifi
 
 - 2026-12-23 — Start with diagnostic work, then graduate breadth and depth. Review university programs as design references.
 - 2026-12-23 — Keep all depth tracks open until the baseline provides evidence. Use flexible time estimates.
+
+## Optional depth campaign backlog
+
+Choose campaigns during C03. These are alternatives and can be pursued independently after their prerequisites.
+
+| Campaign | State |
+| --- | --- |
+| [C10 · Algorithms under uncertainty](../campaigns/C10-theory.md) | Planned |
+| [C11 · Concurrent storage](../campaigns/C11-systems.md) | Planned |
+| [C12 · Type systems and interpreters](../campaigns/C12-languages.md) | Planned |
+| [C13 · Replication and consistency](../campaigns/C13-distributed.md) | Planned |
+| [C14 · Generalization and evaluation](../campaigns/C14-ml.md) | Planned |
+| [C15 · Defensive system design](../campaigns/C15-security.md) | Planned |
+| [C16 · Accessible interaction](../campaigns/C16-hci.md) | Planned |
+| [C17 · Numerical stability](../campaigns/C17-scientific.md) | Planned |

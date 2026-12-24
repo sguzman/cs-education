@@ -19,3 +19,7 @@ Which type-system restriction rules out a class of runtime errors?
 ## Exit evidence
 
 Complete representative advanced exercises with explanations, produce a substantial implementation or study, and write a report comparing the result against a baseline. Set concrete acceptance criteria when opening a depth campaign. Record limitations and unresolved questions.
+
+## Optional campaign
+
+[C12 · Type systems and interpreters](../campaigns/C12-languages.md) develops this track through a bounded investigation.

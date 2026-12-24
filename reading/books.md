@@ -16,7 +16,7 @@ All entries are recommendations. Status begins as unread until study evidence is
 | B010 | Deep Learning, Goodfellow, Bengio and Courville | T05 | Recommended | Unread | [Book site](https://www.deeplearningbook.org/) |
 | B011 | Algorithm Design, Kleinberg and Tardos | T01 | Recommended | Unread | Curator recommendation |
 | B012 | Introduction to the Theory of Computation, Sipser | T01 | Recommended | Unread | Curator recommendation |
-| B013 | Mathematics for Computer Science, Lehman, Leighton and Meyer | Core | Recommended | Unread | [MIT course](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/) |
+| B013 | Mathematics for Computer Science, Lehman, Leighton and Meyer | Shared | Core | Unread | [MIT course](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/) |
 | B014 | Security Engineering, Anderson | T06 | Recommended | Unread | Curator recommendation |
 | B015 | Cryptography Engineering, Ferguson, Schneier and Kohno | T06 | Reference | Unread | Curator recommendation |
 | B016 | Designing with the Mind in Mind, Johnson | T07 | Recommended | Unread | Curator recommendation |

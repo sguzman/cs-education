@@ -19,3 +19,7 @@ Measure a concurrent storage design across workloads and explain bottlenecks.
 ## Exit evidence
 
 Complete representative advanced exercises with explanations, produce a substantial implementation or study, and write a report comparing the result against a baseline. Set concrete acceptance criteria when opening a depth campaign. Record limitations and unresolved questions.
+
+## Optional campaign
+
+[C11 · Concurrent storage](../campaigns/C11-systems.md) develops this track through a bounded investigation.
