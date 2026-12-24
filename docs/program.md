@@ -26,3 +26,7 @@ Core breadth covers discrete mathematics and probability, algorithms, systems, p
 ## Assessment
 
 Use the separate competency score system in the [grading model](grading-model.md). It combines multiple-choice checks, delayed retention, transfer and a small applied component. Show unassessed competencies explicitly. The track scores remain separate. Reading alone does not establish mastery. The model is a practical learning rubric, not a validated psychometric scale or an accredited degree grade.
+
+## Possible expansion
+
+The track catalog can grow into mathematics and physics if those become sustained interests. Category theory already connects CS and mathematics. Future subject areas can have their own courses, books, competencies and scores. No broader mathematics or physics curriculum has been selected yet.
