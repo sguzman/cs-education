@@ -2,34 +2,35 @@
 
 Status: proposed
 
+## What this track covers
+
+HCI studies how people interact with computing systems and how those systems can be designed and evaluated. It includes interface design, usability, accessibility, user research, and the social context in which technology is used. It is broader than engineering ethics. Research ethics and social impact are relevant here and across the whole curriculum.
+
 ## Competencies
 
-Assess each competency separately. A missing score stays not yet assessed. See the [competency map](competency-map.md) and [grading model](grading-model.md).
-
 - Human perception and interaction
-- interface design and evaluation
-- accessibility and inclusive design
-- qualitative and quantitative research methods
-- ethics and social impact
+- Interface design and evaluation
+- Accessibility and inclusive design
+- Qualitative and quantitative user research
+- Socio-technical context and responsible study practice
 
 ## Course sequence
 
-Research-methods and statistics preparation → Stanford HCI specialization and CS147 design examples → Stanford CS347 → accessible prototype and approved study plan. The [course pathway index](course-pathways.md) links to the current and archived official material. Course access and prerequisites vary.
+Statistics and design preparation → Cornell INFO 3450 or MIT 6.831/6.813 → CMU 05-410/610 or Stanford CS347 → accessible prototype and approved study plan. See [course pathways](course-pathways.md).
 
 ## Recommended books
 
-B016, B017 in the [book catalog](../reading/books.md). Read the chapters relevant to the current course unit. The catalog is a curated starting point. Not every title has been independently edition-checked yet.
+B016 and B017 in the [book catalog](../reading/books.md).
 
 ## Milestones
 
-1. **Prerequisites** — meet prerequisite outcomes through screening checks or targeted review.
-2. **Graduate breadth** — complete core topics with practice questions and course assignments where available.
-3. **Depth** — finish the advanced course material and score at least 80 on delayed checks for selected core competencies.
-4. **Research** — complete [C16 · C16 Accessible interaction](../campaigns/C16-hci.md), including its artifact and limitations report.
-5. **Maintenance** — revisit a sample after a delay and record retention separately.
+1. **Foundations** — pass checks on perception, interaction and usability.
+2. **Design** — evaluate and revise an interface against explicit user goals.
+3. **Accessibility** — assess keyboard and assistive-technology access.
+4. **Methods** — choose suitable qualitative or quantitative measures and identify bias.
+5. **Research** — complete [C16 Accessible interaction](../campaigns/C16-hci.md). Any participant study requires appropriate review first.
+6. **Maintenance** — revisit evaluation and accessibility principles.
 
-### Completion evidence
+## Completion evidence
 
-An accessible prototype review; a study protocol with measures and consent safeguards; a critique of limitations. Do not recruit participants without applicable review.
-
-A high multiple-choice score supports the knowledge milestone. Research completion also needs the artifact evidence above.
+An accessible prototype review, a study protocol with measures and safeguards, and a limitations discussion. Ethical engineering concerns remain cross-cutting. If they become a sustained interest, add a separate ethics and technology policy track.
