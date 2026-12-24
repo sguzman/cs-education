@@ -37,6 +37,10 @@ This is a sourced starter shelf, not a chapter-by-chapter reading plan. Each tit
 | B031 | Category Theory in Context, Emily Riehl, 2016 edition | T15 | Core | Unread | [Author's book page](https://math.jhu.edu/~eriehl/context/) |
 | B032 | Category Theory, Steve Awodey | T15 | Recommended | Unread | [Oxford University Press](https://academic.oup.com/book/7134) |
 | B033 | Categories for Types, Roy L. Crole | T15 | Reference | Unread | [Cambridge University Press](https://www.cambridge.org/core/books/categories-for-types/258841251C62FED1DACD20884E59E61C) |
+| B034 | Programming in Haskell, Graham Hutton, 2nd ed. | T16 | Core | Unread | [Cambridge University Press](https://www.cambridge.org/highereducation/books/programming-in-haskell/8FED82E807EF12D390DE0D16FDE217E4) |
+| B035 | Haskell Programming from First Principles, Christopher Allen and Julie Moronuki | T16 | Recommended | Unread | [Book site](https://haskellbook.com/) |
+| B036 | The Rust Programming Language, Steve Klabnik and Carol Nichols | T17 | Core | Unread | [Rust project](https://doc.rust-lang.org/book/) |
+| B037 | Rust for Rustaceans, Jon Gjengset | T17 | Recommended | Unread | [No Starch Press](https://nostarch.com/rust-rustaceans) |
 
 ## Reading records
 
