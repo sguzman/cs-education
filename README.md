@@ -11,6 +11,7 @@ An independent study catalog for computing, physics, and genetics, with room for
 - [Program](docs/program.md) — stages, standards and workload.
 - [Curriculum research](docs/university-review.md) — four university program structures.
 - [Course pathways](docs/course-pathways.md) — sequence by track with official syllabi.
+- [Proficiency milestones](docs/proficiency-milestones.md) — knowledge and performance targets for every track and grade.
 - [Grading model](docs/grading-model.md) — separate 100-point competency scores.
 - [Tracks](docs/tracks.md) — sixty scored tracks, expandable with new specializations.
 - [Competency map](docs/competency-map.md) — the separate skills to assess.
