@@ -55,6 +55,35 @@ A noalias contract can provide useful information, but its meaning depends on wh
 
 When an optimization fails to occur, inspect the actual accesses and call effects. A conservative result can be correct even if a particular execution happens to use disjoint objects. Improving precision requires evidence valid for all executions covered by the transformation.
 
+
+## Following a potential clobber
+
+Consider two stores followed by a load. All accesses in this example are valid, aligned, ordinary i32 accesses.
+
+```llvm
+define i32 @last(ptr %p, ptr %q) {
+entry:
+  store i32 4, ptr %p, align 4
+  store i32 9, ptr %q, align 4
+  %v = load i32, ptr %p, align 4
+  ret i32 %v
+}
+```
+
+If p and q designate the same i32, the result is 9. If the accessed ranges are disjoint, the result is 4. When overlap is possible, forwarding 4 unconditionally is unsound. If the ranges partially overlap, the resulting bytes depend on the target's byte order and the overlapping region.
+
+A MemorySSA view can represent the first store as a memory definition, the second as another definition and the load as a use. A clobber query for the load asks which preceding definition may affect its location. If alias analysis proves the second store disjoint, a walker can skip it and reach the first store. Otherwise the second store remains a possible clobber.
+
+The graph alone does not prove that a load can be replaced by a stored value. A forwarding transformation also needs compatible access sizes and types, the right reaching definition on every path and the relevant ordering rules. A store on only one arm of a branch cannot supply the value on the other arm.
+
+## Conservatism in practice
+
+An analysis can return MayAlias even when a particular run uses different allocations. The transformation must be correct for all inputs allowed by the function's contract. A conservative answer can prevent an optimization while remaining correct.
+
+Suppose the function has a branch that stores through q only on one path. At the join, the memory state can merge the path with the store and the path without it. A query must account for both incoming states. If q cannot alias p, both paths can lead back to the same relevant store. If q may alias p, the paths can produce different values and a single unconditional replacement needs more evidence.
+
+Pointer inequality is insufficient for arbitrary byte ranges. A four-byte access beginning at offset 0 overlaps a four-byte access beginning at offset 2. A proof must describe the locations and sizes actually accessed.
+
 ---
 
 **[← Previous](18-poison-and-undefined-behavior.md) · [Index](README.md) · [Next →](20-loops-and-analysis.md)**
