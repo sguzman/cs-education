@@ -2,79 +2,92 @@
 
 **Stage** — C · Foundation
 
-SSA names represent values, while memory contains mutable state. LLVM separates address calculation from memory access. The distinction lets a compiler compute an address without immediately reading the object at that address.
+An SSA value names a result that never changes. A memory location can change over time. LLVM makes this distinction visible through separate instructions for calculating an address, reading it and writing it. Understanding that separation is essential when reading optimized code or implementing a frontend.
 
-## Indexed addresses
+## Address calculation
 
-The `getelementptr` instruction, often called GEP, calculates an address using a base pointer and type information.
+The `getelementptr` instruction, usually called GEP, calculates a pointer using a base pointer and indices. It does not read memory. Its source element type tells LLVM how to interpret the indices.
 
 ```llvm
 define i32 @element(ptr %base, i64 %index) {
 entry:
   %address = getelementptr i32, ptr %base, i64 %index
-  %value = load i32, ptr %address
+  %value = load i32, ptr %address, align 4
   ret i32 %value
 }
 ```
 
-The index is scaled by the allocation size of the element type according to the data layout. The load performs the read. GEP itself does not load the element.
+Assume the base points to the first element of an array, the index is valid and the address is four-byte aligned. On a target with a four-byte allocation size for i32, index 2 advances eight bytes. The load reads the four bytes at that address. The alignment is justified by the assumptions, not by GEP itself.
 
-If the base points to the first element of a valid array of 32-bit integers, index 2 identifies the third element. The caller must provide a pointer and index for which the load is valid. Adding `inbounds` to a GEP introduces additional semantic constraints and should follow from a justified property of the program.
-
-## Aliasing
-
-Two pointers may identify overlapping storage. A store through one can affect a later load through the other. An optimizer needs evidence about overlap before replacing a load with an earlier value.
-
-Memory operations also have alignment and ordering properties. Atomic and volatile accesses have specific rules that ordinary loads and stores do not provide. These properties become especially important when code interacts with concurrent threads or externally observable memory.
-
-## Worked address calculation
-
-Suppose an array begins at address 1000 and each element occupies four bytes on the target. An index of 3 gives an address of 1012. GEP computes this address from the base and the element size. A subsequent load reads the bytes at that address.
-
-For a struct, field offsets can include padding. GEP uses the structure's layout to select a field. The calculation depends on the type supplied to GEP even though the pointer itself is opaque.
-
-If a later store changes those bytes, a second load may produce a different value. Reusing the first load is legal only when the compiler can establish the relevant memory conditions.
-
-## Following a pointer through a store
-
-The following function makes the distinction between an address and its contents visible.
+For structures, the first index steps through objects of the source type and the next index selects a field. Structure field indices must be constant integers. Array indices can be computed at run time.
 
 ```llvm
-define i32 @update_second(ptr %base) {
+%Record = type { i8, i32 }
+
+define i32 @field(ptr %records, i64 %index) {
 entry:
-  %second = getelementptr i32, ptr %base, i64 1
-  %old = load i32, ptr %second, align 4
-  %new = add i32 %old, 5
-  store i32 %new, ptr %second, align 4
-  ret i32 %old
+  %p = getelementptr %Record, ptr %records, i64 %index, i32 1
+  %v = load i32, ptr %p, align 4
+  ret i32 %v
 }
 ```
 
-Assume base points to an aligned array containing 4, 10 and 20. GEP identifies the second element. The load reads 10, the addition computes 15, and the store changes the array to 4, 15 and 20. The return still produces 10 because it refers to the earlier SSA value.
+Under the layout from chapter 04, each record occupies eight bytes and the second field begins at offset four. The calculated address is the base plus index × 8 + 4. If the first index were zero, the expression would select a field of the first record. The initial index is needed because the base is a pointer to a record.
 
-The alignment annotation is a promise about the address. If the address is not aligned as claimed, the access can have undefined behavior. A frontend must derive alignment from the source language and address computation rather than copying a convenient number into every load.
+## Bounds and promises
 
-## Tracking a memory update
+Ordinary GEP can calculate an address outside the object. That does not make an eventual load valid. An `inbounds` GEP imposes additional constraints on the pointer calculation and can produce poison when those constraints are violated. A pointer one past an array may be useful as an iteration sentinel, but it cannot be dereferenced as an element.
+
+A frontend translating a checked array access can branch on the index before loading. If indices are signed, checking only that the index is less than the length admits negative values. An unsigned comparison can implement both bounds checks when the length and index representations satisfy the intended range assumptions.
+
+## Reading and writing
+
+A store changes memory and produces no SSA result. Consider two loads separated by a store.
 
 ```llvm
-define i32 @update(ptr %base) {
+define i32 @difference(ptr %p, ptr %q) {
 entry:
-  %p = getelementptr i32, ptr %base, i64 2
-  %old = load i32, ptr %p, align 4
-  %new = add i32 %old, 5
-  store i32 %new, ptr %p, align 4
-  ret i32 %old
+  %before = load i32, ptr %p, align 4
+  store i32 9, ptr %q, align 4
+  %after = load i32, ptr %p, align 4
+  %delta = sub i32 %after, %before
+  ret i32 %delta
 }
 ```
 
-Assume base points to a valid, four-byte-aligned array containing 2, 4 and 9. GEP computes the address of the third element. The load reads 9, the addition produces 14 and the store changes the third element. The function returns 9. A later read of the array observes 14 at that position in this single-threaded example.
+If p and q refer to the same valid i32 object, the second load reads 9. If their accessed byte ranges are disjoint, the second load reads the same value as the first, assuming no other relevant changes. The distinction is called aliasing. Distinct pointer names do not establish disjointness. A compiler needs evidence about the underlying objects and access sizes before eliminating the second load.
 
-The pointer value p remains unchanged throughout. SSA constrains the definitions of values, while the memory reached through the pointer can change. Replacing the return with new would change the function's behavior.
+The example uses ordinary memory accesses. Concurrent access has additional language and LLVM rules. Atomic instructions carry an ordering that constrains interactions with other atomic operations. Volatile accesses preserve certain observable accesses and are useful for cases such as some device interfaces. Volatile does not by itself provide interthread synchronization.
 
-## Why the optimizer needs alias information
+## Local variables and promotion
 
-Suppose a second pointer q is introduced and a store through q occurs between the load and return. If q points to the same element, a fresh load through p observes the store. If q points to a disjoint element, the original value remains available. Different pointer values can also describe partially overlapping accesses.
+A frontend can represent a mutable local using an allocation in the entry block.
 
-A load-elimination pass must establish the relevant memory relationship. Without a proof of disjointness or another sufficient fact, it must account for the possible write. This is why memory optimization is more involved than replacing an arithmetic expression with an equal one.
+```llvm
+define i32 @increment(i32 %x) {
+entry:
+  %slot = alloca i32, align 4
+  store i32 %x, ptr %slot, align 4
+  %old = load i32, ptr %slot, align 4
+  %next = add i32 %old, 1
+  store i32 %next, ptr %slot, align 4
+  %result = load i32, ptr %slot, align 4
+  ret i32 %result
+}
+```
+
+The slot has storage for an i32 during the function invocation. When its address does not escape and its uses satisfy the promotion pass's requirements, LLVM can replace the loads and stores with SSA values. Here the result can be represented by a single addition. If the address is passed to a function that may retain or modify it, promotion becomes a different problem.
+
+The distinction matters for language implementation. A mutable source variable does not require a mutable machine location throughout execution. Its storage may disappear after optimization. A source-level address that can be observed, on the other hand, introduces constraints that a compiler must preserve.
+
+## Inspecting a transformation
+
+Save the preceding function in `increment.ll` and use a compatible LLVM installation.
+
+```sh
+opt -passes='mem2reg' -S increment.ll -o promoted.ll
+```
+
+Inspect `promoted.ll` for the disappearance of the slot and its accesses. Promotion constructs SSA values where control flow requires them. Chapter 17 explains how dominance and merge points determine those values.
 
 [Course index](README.md)
