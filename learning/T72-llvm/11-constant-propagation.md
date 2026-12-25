@@ -54,4 +54,25 @@ The reasoning proceeds through three distinct facts. The operands are constants.
 
 If the addition were replaced by a call with unknown effects, the same reasoning would not justify removing the call. Even a known return value does not imply that evaluating the call has no observable effect.
 
+## Propagating a constant through control flow
+
+```llvm
+define i32 @fold() {
+entry:
+  %a = add i32 4, 5
+  %test = icmp sgt i32 %a, 6
+  br i1 %test, label %yes, label %no
+yes:
+  ret i32 %a
+no:
+  ret i32 0
+}
+```
+
+The addition folds to 9. Substituting 9 into the comparison gives true. The conditional branch can become an unconditional branch to yes. Once no is unreachable, its return can be removed. The remaining function can return 9 directly.
+
+In a larger function, a removed edge may supply an operand to a phi. The transformation must remove the corresponding incoming entry and simplify the phi where appropriate. The control-flow graph and value graph must stay consistent.
+
+An unused instruction can be removed only when its effects permit removal. An unused call can still write memory or otherwise affect observable behavior. A volatile access has additional constraints. Dead-code reasoning therefore considers effects as well as use counts.
+
 [Course index](README.md)
