@@ -22,4 +22,12 @@ An ABI specifies where arguments and return values are placed and which register
 
 The IR can name many values, while a processor has a limited number of registers. Register allocation assigns machine locations to values that are live at the same time. When registers are insufficient, some values may be spilled to memory. The resulting loads and stores can affect performance.
 
+## A call across a boundary
+
+Imagine a function computes a value, calls another function, and uses the value afterward. The backend must ensure that the value survives the call. It may place the value in a callee-saved register or spill it to the stack.
+
+The ABI determines which registers are preserved. A function using a callee-saved register must restore the caller's original value before returning. Stack alignment rules also apply at call boundaries.
+
+These requirements explain instructions that appear unrelated to the source expression. They are part of the contract that allows independently compiled functions to cooperate.
+
 [Course index](README.md)
