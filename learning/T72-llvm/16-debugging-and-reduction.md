@@ -36,4 +36,24 @@ A reducer can remove unrelated functions and instructions while preserving a spe
 
 The final report should include the reduced input, expected and actual behavior, commands, versions and target. A small case makes the violated precondition easier to identify.
 
+## A diagnostic investigation
+
+Consider a report that a function returns different values at optimization levels O0 and O2. Preserve the original source and the exact command lines first. Record the compiler version and target. A reproducible difference is evidence of a problem worth investigating, but source-language undefined behavior can make the comparison invalid.
+
+For example, signed overflow in C can invalidate the expected result. If the input causes overflow, the optimized program is not required to behave like a wrapping arithmetic model. Check the source contract before examining optimizer output.
+
+## Comparing adjacent stages
+
+Once the input is known to be defined, capture IR from the frontend and inspect the relevant function. If its behavior already disagrees with the source, the frontend or the interpretation of the source contract needs investigation.
+
+If the initial IR is correct, examine successive transformation boundaries. A pass may introduce a change that becomes observable only after another pass runs. Compare the actual meaning of the functions, including flags and memory effects, rather than relying on textual differences alone.
+
+A pipeline can be narrowed to isolate a transformation. Record the smallest pipeline that reproduces the discrepancy and retain the original pipeline for context. A reduced pipeline can change the shape of the input, so failure to reproduce after removing a pass does not automatically identify that pass as incorrect.
+
+## Preserving the result
+
+A useful report includes a reduced source or IR file, the expected and observed results, the exact invocation and the target. Explain why the input is defined. When possible, identify the first transformation whose output violates the intended semantics.
+
+The verifier remains valuable throughout. It can identify malformed IR close to the point where it was introduced. A successful verifier run leaves semantic investigation open.
+
 [Course index](README.md)
