@@ -45,13 +45,7 @@ join:
 
 The `icmp` instruction compares integers. The predicate `sgt` means signed greater than. The result is an `i1`, which can be used as the condition of a branch. The branch names two destinations, with the true destination first.
 
-```mermaid
-flowchart TD
-  E["entry: a > b"] -->|true| L["left"]
-  E -->|false| R["right"]
-  L --> J["join: select incoming value"]
-  R --> J
-```
+![Conditional control flow and the join block](assets/02-control-flow-and-phi-1.png)
 
 The arrows represent possible transfers, not simultaneous execution. For one invocation, control takes one branch. The join is reachable from either predecessor.
 
@@ -132,13 +126,7 @@ Consider a running total that starts at zero and changes on each loop iteration.
 
 The loop from earlier contains two phi instructions. One tracks the index and the other tracks the accumulated sum. Both select initial values on the edge from `entry`. Both select values produced by `body` on the back edge.
 
-```mermaid
-flowchart TD
-  E["entry · initial values"] --> T["test · select index and sum"]
-  T -->|continue| B["body · compute next values"]
-  B --> T
-  T -->|stop| X["exit · return sum"]
-```
+![Loop header, body and exit control flow](assets/02-control-flow-and-phi-2.png)
 
 The back edge explains why a phi can refer to a name whose definition appears later in the textual listing. The value must be available on that incoming edge. Textual order across blocks does not by itself determine execution order.
 

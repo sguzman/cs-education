@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="90" viewBox="0 0 600 90" role="img" aria-labelledby="title desc">
+<title id="title">LLVM diagram 01-from-source-to-ir-2</title><desc id="desc">initial, add 3, first, add 5, second</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#35536b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/><g font-family="DejaVu Sans, sans-serif">
+<polyline points="103,45 145,45" fill="none" stroke="#35536b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="223,45 265,45" fill="none" stroke="#35536b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="343,45 385,45" fill="none" stroke="#35536b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="463,45 505,45" fill="none" stroke="#35536b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="16" y="24" width="87" height="42" rx="8" fill="#e7f0f7" stroke="#45647d" stroke-width="1.5"/><text x="59.5" y="50.5" text-anchor="middle" font-size="16" fill="#142b3d">initial</text>
+<rect x="145" y="24" width="78" height="42" rx="8" fill="#e7f0f7" stroke="#45647d" stroke-width="1.5"/><text x="184" y="50.5" text-anchor="middle" font-size="16" fill="#142b3d">add 3</text>
+<rect x="265" y="24" width="78" height="42" rx="8" fill="#e7f0f7" stroke="#45647d" stroke-width="1.5"/><text x="304" y="50.5" text-anchor="middle" font-size="16" fill="#142b3d">first</text>
+<rect x="385" y="24" width="78" height="42" rx="8" fill="#e7f0f7" stroke="#45647d" stroke-width="1.5"/><text x="424" y="50.5" text-anchor="middle" font-size="16" fill="#142b3d">add 5</text>
+<rect x="505" y="24" width="79" height="42" rx="8" fill="#e7f0f7" stroke="#45647d" stroke-width="1.5"/><text x="544.5" y="50.5" text-anchor="middle" font-size="16" fill="#142b3d">second</text>
+</g></svg>

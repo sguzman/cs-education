@@ -33,13 +33,7 @@ A token is already more useful than a raw string. The parser can distinguish the
 
 The parser constructs a tree describing how the tokens fit together. Multiplication has higher precedence than addition, so the right child of the addition is a multiplication.
 
-```mermaid
-flowchart TD
-  A["Addition"] --> B["Name x"]
-  A --> C["Multiplication"]
-  C --> D["Integer 3"]
-  C --> E["Name y"]
-```
+![Expression tree for x plus three times y](assets/07-frontend-pipeline-1.png)
 
 The example uses precedence climbing. Each binary operator has a numeric precedence. A call to `expression(minimum)` reads an initial operand and then consumes operators whose precedence is at least the minimum. When it parses the right operand, it raises the minimum by one. This makes operators of the same precedence associate to the left.
 

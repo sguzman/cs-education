@@ -63,16 +63,7 @@ This example assumes a target with 64-bit address indices and four-byte alignmen
 
 The header phi for the index selects zero on the first visit. On later visits it selects the incremented value from the latch. The total has a similar header phi. A second phi in the latch merges the case where the element was skipped with the case where it was added.
 
-```mermaid
-flowchart TD
-  E["Entry"] --> T["Test index"]
-  T -->|continue| B["Load element"]
-  T -->|stop| X["Return total"]
-  B -->|positive| A["Add value"]
-  B -->|otherwise| L["Latch"]
-  A --> L
-  L --> T
-```
+![Control flow of the positive-sum loop](assets/33-case-study-1.png)
 
 The graph shows possible control transfers. The value dependencies are a separate layer. In particular, the latch chooses a total according to its predecessor. The next iteration receives that selected value through the header phi.
 

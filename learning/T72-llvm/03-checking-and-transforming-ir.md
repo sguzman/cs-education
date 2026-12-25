@@ -36,13 +36,7 @@ done:
 
 The value `%x` is defined in `yes`. The block `done` can also be reached through `no`. Along that path, control never passes through the definition of `%x`.
 
-```mermaid
-flowchart TD
-  E["entry"] --> Y["yes: define x"]
-  E --> N["no"]
-  Y --> D["done: return x"]
-  N --> D
-```
+![Invalid definition on one path to a join](assets/03-checking-and-transforming-ir-1.png)
 
 A definition dominates a use when every path from the function entry to the use passes through the definition. The definition in `yes` does not dominate the return in `done`. LLVM therefore rejects the function.
 
@@ -110,13 +104,7 @@ entry:
 
 The transformation reduces the number of instructions and leaves the result unchanged for ordinary values. LLVM's full semantics also include poison and other special cases. A general optimization must respect the applicable rules for those values and any instruction flags.
 
-```mermaid
-flowchart LR
-  A["Original IR"] --> B["Analyze legality"]
-  B --> C["Transform"]
-  C --> D["Verify structure"]
-  D --> E["Check behavior"]
-```
+![Transformation and verification stages](assets/03-checking-and-transforming-ir-2.png)
 
 To inspect a standard optimization pipeline, save the original function and run
 

@@ -61,14 +61,7 @@ These components can be used together, but their boundaries matter. Clang unders
 
 A language designer can build a frontend that emits LLVM IR, then reuse optimization and code generation facilities. That still leaves substantial language-specific work. The frontend must implement its type rules, evaluation order, runtime representation and any required memory-management or exception behavior. LLVM cannot infer those decisions from a language's syntax alone.
 
-```mermaid
-flowchart TD
-  S["Source language"] --> F["Frontend"]
-  F --> I["LLVM IR"]
-  I --> O["IR optimization"]
-  O --> B["Target backend"]
-  B --> M["Machine code"]
-```
+![LLVM compilation pipeline from source to machine code](assets/00-prologue-1.png)
 
 This diagram describes a common path. Real systems can also optimize across module boundaries at link time or compile code during execution. Some frontends use additional intermediate representations before lowering to LLVM IR.
 

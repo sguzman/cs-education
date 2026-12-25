@@ -13,13 +13,7 @@ A compiler begins with a program written for people and ends with instructions t
 
 The central idea is that a compiler can reason about a program more easily when the program's operations, types and control flow are explicit. An expression that looks like one line in C may become several instructions in IR. Those instructions can then be analyzed and transformed before the backend chooses machine instructions.
 
-```mermaid
-flowchart LR
-  A["Source program"] --> B["Frontend"]
-  B --> C["LLVM IR"]
-  C --> D["Optimization"]
-  D --> E["Target code"]
-```
+![Source program through frontend and optimization to target code](assets/01-from-source-to-ir-1.png)
 
 The frontend interprets the source language. It resolves names, checks types and translates language constructs into IR. Optimization operates on the resulting representation. The backend maps it to the target machine. Real compiler pipelines may contain many passes, and some decisions depend on the target early in compilation.
 
@@ -71,13 +65,7 @@ Suppose a source expression changes a running total twice. An SSA representation
 
 The two names make the dependency visible.
 
-```mermaid
-flowchart LR
-  A["initial"] --> B["add 3"]
-  B --> C["first"]
-  C --> D["add 5"]
-  D --> E["second"]
-```
+![Two additions and their intermediate values](assets/01-from-source-to-ir-2.png)
 
 An optimizer can inspect where `%first` is used without first determining which assignment most recently changed a source variable. This is particularly useful when a function contains branches or loops. At a join, LLVM uses a special instruction called phi to represent a value selected according to the incoming control-flow edge. The next chapter develops that mechanism.
 

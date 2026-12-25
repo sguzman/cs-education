@@ -18,14 +18,7 @@ A block D dominates a reachable block U when every path from the function entry 
 
 Consider this control-flow graph.
 
-```mermaid
-flowchart TD
-  E["Entry"] --> L["Left"]
-  E --> R["Right"]
-  L --> J["Join"]
-  R --> J
-  J --> X["Exit"]
-```
+![Control flow graph for dominance example](assets/17-dominance-and-ssa-1.png)
 
 Left dominates itself, but it cannot dominate Join. The path through Right reaches Join without visiting Left. Join dominates Exit because every path to Exit passes through Join.
 

@@ -14,12 +14,7 @@ LLVM organizes many transformations as passes. A pass examines an IR unit, such 
 
 A pass can expose opportunities for a later pass. Promoting a local stack slot to SSA values may reveal a constant expression. Folding that expression may make a branch unreachable. Removing the unreachable block may simplify a phi.
 
-```mermaid
-flowchart LR
-  A["Promote local storage"] --> B["Fold constants"]
-  B --> C["Simplify branches"]
-  C --> D["Remove dead code"]
-```
+![Conceptual optimization pass sequence](assets/10-pass-pipelines-1.png)
 
 This is a conceptual sequence. Real LLVM pipelines vary with optimization level, target and version. Some passes combine several of these operations.
 
@@ -61,12 +56,7 @@ Take a function that stores 4 into a local slot, loads it and branches on whethe
 
 Promotion can replace the load with 4 when the slot is eligible. Constant folding can replace the comparison with true. Control-flow simplification can remove the unreachable branch. Dead-code elimination can then remove computations no longer used.
 
-```mermaid
-flowchart LR
-  A["Memory-based function"] --> B["Promoted values"]
-  B --> C["Constant condition"]
-  C --> D["Single return of 6"]
-```
+![Simplifying a memory-based function to a constant return](assets/10-pass-pipelines-2.png)
 
 This diagram separates conceptual steps. LLVM passes may combine them. When diagnosing a change, capture IR at specific pass boundaries and compare the relevant function. A final diff alone cannot tell which pass introduced a particular change.
 
