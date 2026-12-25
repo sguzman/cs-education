@@ -9,3 +9,5 @@ Use primary university, author and publisher sources for curriculum and reading 
 Keep this public repository free of personal records, private credentials and sensitive data. Store sanitized work under `evidence/`. Respect licenses and research ethics. Run `python3 scripts/check.py` after edits.
 
 Use the project stages and stop at the agreed exit criteria. Do not invent extra campaigns to extend work.
+
+For textbook and pedagogical writing, follow the [textbook writing guide](docs/textbook-writing-guide.md). Keep requested assessments separate from reading material.
