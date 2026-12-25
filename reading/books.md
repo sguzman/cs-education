@@ -60,6 +60,11 @@ This is a sourced starter shelf, not a chapter-by-chapter reading plan. Each tit
 | B054 | Mathematical Methods for Physicists, Tai L. Chow | T59 | Recommended | Unread | [Cambridge University Press](https://www.cambridge.org/core/books/mathematical-methods-for-physicists/A6FFE86CA784537207F4A3C6F5D1F723) |
 | B055 | Computational Complexity: A Modern Approach, Sanjeev Arora and Boaz Barak | T60 | Core | Unread | [Cambridge University Press](https://www.cambridge.org/core/books/computational-complexity/3453CAFDEB0B4820B186FE69A64E1086) |
 
+| B056 | The Linux Command Line, William Shotts, 3rd ed. | T61 | Recommended | Unread | [Author's site](https://linuxcommand.sourceforge.io/tlcl.php) |
+| B057 | Programming with 64-Bit ARM Assembly Language, Stephen Smith | T63 | Recommended | Unread | [Apress](https://doi.org/10.1007/978-1-4842-5881-1) |
+| B058 | Computer Organization and Design RISC-V Edition, Patterson and Hennessy, 2nd ed. | T64 | Core | Unread | [Elsevier](https://shop.elsevier.com/books/computer-organization-and-design-risc-v-edition/patterson/978-0-12-820331-6) |
+| B059 | Programming in Lua, Roberto Ierusalimschy, 4th ed. | T65 | Core | Unread | [Author's site](https://www.lua.org/pil/) |
+
 ## Reading records
 
 For each reading session, record the book ID, chapter or section, date, notes and evidence of exercises in `evidence/`. Mark a book finished only after the intended reading scope is recorded. A reference consultation can remain unread. Record edition changes when relevant.
