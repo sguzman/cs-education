@@ -58,4 +58,31 @@ llvm-as expression.ll -o expression.bc
 
 The second command requires a compatible LLVM installation. Successful assembly checks the IR's structural validity. Establishing that the compiled function implements the intended source expression requires an additional semantic argument or comparison.
 
+## Implementation · The command-line boundary
+
+The final part of the expression compiler separates generated output from diagnostics.
+
+```python
+if __name__ == "__main__":
+    try:
+        if len(sys.argv) != 2:
+            raise ValueError("usage: expression.py 'x + 3 * y'")
+        print(compile_expression(sys.argv[1]), end="")
+    except ValueError as error:
+        print(error, file=sys.stderr)
+        sys.exit(1)
+```
+
+The argument count is checked before reading the expression. A ValueError from tokenization, parsing or name resolution is caught at the boundary. The program prints the message to standard error and exits with status 1. Successful compilation prints only IR to standard output.
+
+For example, the command below writes a module to a file when compilation succeeds.
+
+```sh
+python3 examples/expression.py '(x + y) * (x - y)' > expression.ll
+```
+
+A shell may create or truncate the output file before Python starts. A failed invocation therefore does not guarantee that the destination is unchanged. A build system that needs atomic replacement can write to a temporary file and rename it only after the compiler and verifier succeed.
+
+The implementation reports the first error encountered. A production frontend may recover at statement boundaries and report several errors, but recovery requires a rule for where parsing resumes. Without one, a single missing delimiter can produce many misleading follow-on messages.
+
 [Course index](README.md)
