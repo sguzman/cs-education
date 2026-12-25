@@ -127,3 +127,13 @@ See the [resource directory](language-resources.md) for official Haskell, Rust a
 ## Limits
 
 This is a curated route, not a claim that each university offers a matching degree track. The HCI examples now include official offerings from Stanford, CMU, MIT and Cornell, but the pathway still needs a stronger research-methods sequence and comparison of graduate-level course depth. Some course materials are archived, restricted, or semester-specific. Record access issues rather than assuming a course can be completed remotely.
+
+## Shell, assembly and Lua pathways
+
+| Track | Preparation and practice | Depth and evidence | Reading |
+| --- | --- | --- | --- |
+| T61 Fish | [Fish tutorial](https://fishshell.com/docs/current/tutorial.html) and [language reference](https://fishshell.com/docs/current/language.html) | Build and test reusable commands and completions. These are official self-study resources. | B056 for general shell background, often Bash syntax |
+| T62 x86-64 | [CMU 15-213](https://www.csd.cs.cmu.edu/course/15213/m26), [Intel manuals](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html) | Study [System V AMD64 ABI](https://gitlab.com/x86-psABIs/x86-64-ABI), debugger and performance work. | B002 |
+| T63 AArch64 | [Arm A64 guide](https://support.arm.com/documentation/102374/0104) | Use [Arm ABI specifications](https://github.com/ARM-software/abi-aa) for a native or emulated library. Official guide and reference. | B057 |
+| T64 RISC-V | [Berkeley CS 61C RISC-V notes](https://notes.cs61c.org/content/rv-intro/) | Extend to RV64 and [ELF psABI](https://github.com/riscv-non-isa/riscv-elf-psabi-doc); record extensions used. | B058 |
+| T65 Lua | [Lua 5.4 manual](https://www.lua.org/manual/5.4/) and [Programming in Lua](https://www.lua.org/pil/) | Study metatables, coroutines and C embedding. The book targets 5.3. Official self-study resources. | B059 |
