@@ -44,4 +44,24 @@ Take a structure with fields `i8`, `i32` and `i16`. Assume the target gives them
 
 The stride between array elements is the allocation size of the structure, including trailing padding. A frontend that assumes a stride of seven bytes would address the wrong elements. LLVM's DataLayout facilities provide target-specific sizes and offsets.
 
+## Alignment, stride and address calculations
+
+Consider an array of structures with fields `i8`, `i32` and `i16`. On a target where their alignments are 1, 4 and 2 bytes and the structure alignment is 4, the field offsets are 0, 4 and 8. The structure's allocation size is 12 bytes after trailing padding.
+
+| Byte offsets | Contents |
+| --- | --- |
+| 0 | i8 field |
+| 1–3 | Padding |
+| 4–7 | i32 field |
+| 8–9 | i16 field |
+| 10–11 | Trailing padding |
+
+The second structure begins 12 bytes after the first. Its i32 field begins at offset 16 from the array base. A frontend using the sum of field widths as the stride would calculate an incorrect address.
+
+LLVM's DataLayout describes target-specific representation properties. Use its allocation-size and struct-layout facilities when implementing a frontend. A packed structure has different layout rules, and its fields may need lower alignment on loads and stores.
+
+## Integer interpretation
+
+The same i8 bits can represent 255 under unsigned interpretation or -1 under signed interpretation. Sign extension to i16 copies the high bit, producing the representation of -1. Zero extension fills the new bits with zero, producing 255. The conversion instruction records the interpretation that the type alone does not supply.
+
 [Course index](README.md)
