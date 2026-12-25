@@ -39,4 +39,18 @@ If analysis proves x is nonnegative, the replacement agrees on every permitted o
 
 This example separates three questions. Does the rewrite produce valid IR? Does it preserve the permitted behavior? Does the target execute it efficiently? A positive answer to one does not establish the others. The backend may already lower division by a constant efficiently, so a manual rewrite can add complexity without improving runtime.
 
+## A legality argument with a counterexample
+
+Consider replacing signed division by two with an arithmetic right shift by one. For positive 6, both produce 3. For negative -3, division rounds toward zero and produces -1. Arithmetic right shift preserves the sign bit and produces -2.
+
+The counterexample identifies the missing condition. If analysis proves the input nonnegative at the instruction, the ordinary integer results agree. Without that fact, the proposed rewrite is invalid. A proof must cover every permitted input, including the cases excluded by earlier control flow.
+
+## Flags and speculative execution
+
+Adding `nsw` to an integer addition can create poison on signed overflow. A pass may add the flag only when the relevant no-overflow condition is justified for the operation. A fact about values on one incoming path does not automatically hold after a join.
+
+Moving an operation out of a conditional can also change its execution domain. A division originally guarded against a zero denominator may become undefined if moved before the guard. An arithmetic instruction that merely produces unobserved poison has different speculation rules. The legality argument must identify the instruction's actual semantics.
+
+Profitability is a separate question. Even a legal rewrite may increase code size or register pressure. Compare target output and representative measurements before attributing a performance improvement to the transformation.
+
 [Course index](README.md)
