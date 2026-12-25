@@ -2,84 +2,51 @@
 
 **Stage** — A · Advanced study
 
-An optimizer often wants to move a load or reuse a previous value. It needs to know whether intervening writes can affect the loaded location.
+Memory makes optimization harder because the same bytes can be accessed through different pointers. An optimizer needs evidence about those accesses before moving a load, eliminating a store or reusing an earlier value.
 
-If p and q may overlap, a store through q can invalidate a value previously loaded through p. If analysis establishes that the accessed byte ranges are disjoint, the optimizer may have more freedom. Access sizes matter because distinct starting addresses can still describe overlapping ranges.
-
-Alias analysis answers questions about possible relationships between memory locations. Other analyses describe whether calls may read or write memory. A conservative answer may prevent an optimization while preserving correctness.
-
-MemorySSA provides a representation of memory definitions, uses and joins for reasoning about memory dependencies. It is an analysis structure, separate from the SSA names in the original IR. Its precision depends on the analyses and operations involved.
-
-## An overlapping access
-
-Consider a load of four bytes starting at p, followed by a store of four bytes starting at q. If q equals p plus two bytes, the accesses overlap even though the pointers differ.
-
-```mermaid
-flowchart TD
-  A["Load bytes p through p+3"] --> B["Store bytes p+2 through p+5"]
-  B --> C["Second load may differ"]
-```
-
-The diagram assumes both accesses are valid. The exact numeric result depends on byte order and the stored value. The important fact is that the second load reads some bytes modified by the store.
-
-An alias query therefore concerns memory locations and sizes. Proving that two pointer values are unequal is insufficient. Calls introduce another dimension because they may access memory through arguments or other reachable state. A conservative analysis retains the load when it cannot establish the required facts.
-
-## Working through a load elimination
-
-Consider this fragment within a function.
+## A load across a store
 
 ```llvm
-%before = load i32, ptr %p, align 1
-store i32 7, ptr %q, align 1
-%after = load i32, ptr %p, align 1
+define i32 @difference(ptr %p, ptr %q) {
+entry:
+  %before = load i32, ptr %p, align 4
+  store i32 9, ptr %q, align 4
+  %after = load i32, ptr %p, align 4
+  %delta = sub i32 %after, %before
+  ret i32 %delta
+}
 ```
 
-Replacing after with before requires establishing that the store cannot change the bytes read through p. If p and q identify the same location, after is 7. If they partially overlap, the result can combine old and newly stored bytes. Only a suitable disjointness or value argument permits the replacement.
+Assume valid aligned accesses to ordinary memory. If p and q refer to the same i32 object, the store changes the value read by the second load. If their accessed byte ranges are disjoint, the second load reads the same value as the first and the difference is zero. Distinct SSA pointer names alone establish neither case.
 
-## Locations and sizes
+For a concrete same-object execution, let the initial value be 4. The first load reads 4, the store writes 9, the second load reads 9 and the result is 5. Replacing the second load with the first would incorrectly return zero.
 
-Alias analysis reasons about locations that include an address and an access size. Imagine p points to byte 0 of an array and q to byte 4. Two four-byte accesses do not overlap. If q points to byte 2, the accesses overlap despite having different addresses.
+## Querying locations
 
-A conservative analysis can return a possibility of aliasing when it cannot prove disjointness. The optimizer must then retain the load or use another justified strategy. Precision is useful because it enables more transformations, but soundness is essential because a false disjointness claim can produce wrong code.
+LLVM alias analysis reasons about memory locations, including access size and available pointer information. NoAlias establishes disjointness for the query. MustAlias indicates the same starting location. PartialAlias describes known overlap without identical starting locations. MayAlias is conservative when the available information cannot establish a stronger answer.
 
-## Calls and memory state
+Access size matters. A four-byte load starting at offset zero overlaps a four-byte store starting at offset two. Different addresses can therefore overlap. A one-byte store at offset eight would be disjoint from that load when the offsets refer to the same valid object.
 
-A call between the loads might modify the location even when no explicit store appears nearby. Function attributes and analysis results can describe memory effects. The optimizer must respect the exact scope of those descriptions.
+The query result is only part of a legality argument. Volatile operations have observable access requirements, and atomics have ordering rules. A pass must account for those semantics before deleting or moving operations.
 
-MemorySSA represents memory definitions and uses in an analysis graph. A memory definition can represent an operation that may modify memory. A memory phi merges possible memory states at a control-flow join. Walking this graph with alias information can identify the relevant clobber for a load.
+## Calls and effects
 
-The graph is an aid to reasoning about memory, not a replacement for the original program's memory semantics. Volatile and atomic operations impose additional constraints that a simple ordinary-load example does not capture.
+A call can modify memory even when its result is unused. It may write through a pointer argument, access global state or interact with other observable resources. LLVM attributes can summarize relevant effects, but an incorrect summary can make an otherwise reasonable optimization unsound.
 
-## Deriving the byte-level result
+Consider a load from p, a call to update(q), and another load from p. If the call may write through q and p may alias q, the second load cannot generally be replaced by the first. If analysis establishes that the call cannot modify p's location, reuse may become legal, subject to the other access rules.
 
-Assume little-endian storage and an aligned or explicitly byte-aligned access to a valid buffer. A four-byte load at offset zero reads bytes 0 through 3. A four-byte store at offset two changes bytes 2 through 5. The next load at offset zero reads two original bytes and two modified bytes.
+## MemorySSA
 
-For instance, if the initial bytes are 01 02 03 04 05 06 and the store writes the 32-bit value 0xAABBCCDD, the stored bytes are DD CC BB AA. The buffer becomes 01 02 DD CC BB AA. The four-byte load at offset zero now yields 0xCCDD0201.
+MemorySSA organizes potential memory dependencies into a graph. A MemoryDef represents an operation that may modify memory or impose relevant ordering. A MemoryUse represents a read-like access. A MemoryPhi merges incoming memory states at control-flow joins.
 
-This concrete result shows why comparing pointer values is insufficient. The starting addresses differ, but the accessed intervals overlap. An alias query must account for the size of each access.
+Imagine a store to p followed by a store to q and then a load from p. The memory graph can connect the load to the later store as a potential clobber. A walker can consult alias information to skip the store to q if it cannot affect p, then reach the earlier store. The memory graph organizes the search, while alias analysis supplies location-specific evidence.
 
-## Interpreting conservative results
+MemorySSA is not a separate SSA value for every byte. A memory definition can affect many locations, and a potential clobber is not proof of an actual overlap. Transformations must update the representation or invalidate it when their changes require that.
 
-An analysis can establish that locations do not alias, must refer to the same location, or may overlap under the information available. A partial overlap can also be relevant. The precise result depends on the query and LLVM's analysis interfaces.
+## Limits of inference
 
-A transformation that needs disjointness should proceed only when it has established the required fact. A may-alias result represents uncertainty. It does not establish that the locations actually overlap in every execution.
+A noalias contract can provide useful information, but its meaning depends on where and how it is attached. It is not a blanket assertion that every pointer in a function is distinct. Frontends must establish the contract before emitting it.
 
-Consider a call between two loads. Even if the call has no direct SSA dependency on the loaded value, it may modify the memory. Memory effect information can help rule out a clobber. If that information is unavailable, the optimizer must account for the possibility.
-
-MemorySSA provides a graph for navigating potential memory dependencies. Alias analysis can refine the search for a relevant clobber. Neither mechanism removes the need to respect volatile and atomic semantics.
-
-## Access sizes are part of the question
-
-Two different starting addresses can still refer to overlapping bytes. A four-byte load at p overlaps a four-byte store at p + 2. A query about the pointer values alone cannot establish that these memory accesses are independent. LLVM alias queries use locations that include size information when available.
-
-The usual answers distinguish no alias, may alias, partial alias and must alias. Must alias describes locations that begin at the same address under the query's conditions. May alias is a conservative answer and does not establish that overlap occurs at runtime.
-
-## Walking a memory dependence
-
-Consider a load from p, a store through q and a second load from p. If analysis proves the store cannot affect the first location, the second load may be replaceable by the first value. If the answer is may alias, the optimizer needs more information or must retain the load.
-
-MemorySSA represents memory effects using a graph of memory definitions, uses and phis. A store can introduce a MemoryDef. A load can be represented as a MemoryUse. At a control-flow merge, a MemoryPhi combines reaching memory states. This representation organizes potential dependencies. Alias analysis can help a walker skip a definition that cannot clobber the queried location.
-
-A call requires a summary of its effects. A function can read or write memory reachable through arguments, access other memory, or have effects described by its attributes. Incorrectly declaring a function's memory behavior can invalidate subsequent optimizations. The relevant question is whether the call can affect the specific location and ordering being analyzed.
+When an optimization fails to occur, inspect the actual accesses and call effects. A conservative result can be correct even if a particular execution happens to use disjoint objects. Improving precision requires evidence valid for all executions covered by the transformation.
 
 [Course index](README.md)
