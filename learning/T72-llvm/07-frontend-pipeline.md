@@ -59,4 +59,90 @@ The program writes an LLVM function named `expression`. Its first arithmetic ins
 
 The implementation is deliberately limited. It has no declarations, floating-point values, function calls or control flow. Those features require additional syntax and semantic rules. The next chapter follows the existing tree into SSA values and explains where control flow changes that process.
 
+## Implementation · Tokens and parsing
+
+The following two listings are the first part of the example. The token records preserve both spelling and position. The scanner anchors each match at the current offset, so invalid characters cannot disappear between matches.
+
+```python
+"""Compile an integer expression over x and y to LLVM IR."""
+import re
+import sys
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class Token:
+    kind: str
+    text: str
+    pos: int
+
+def tokenize(source):
+    tokens = []
+    pattern = re.compile(r"\s+|[0-9]+|[A-Za-z_][A-Za-z_0-9]*|[()+*\-]")
+    pos = 0
+    while pos < len(source):
+        match = pattern.match(source, pos)
+        if not match:
+            raise ValueError(f"unexpected character at column {pos + 1}")
+        s = match.group()
+        if not s.isspace():
+            kind = "int" if s.isdigit() else "name" if s[0].isalpha() or s[0] == "_" else s
+            tokens.append(Token(kind, s, pos))
+        pos = match.end()
+    tokens.append(Token("end", "", pos))
+    return tokens
+```
+
+The end token makes the end of input explicit. It also gives a position for errors such as an expression ending with a plus sign. The parser can inspect the next token without separately handling an empty list.
+
+```python
+class Parser:
+    def __init__(self, tokens):
+        self.tokens = tokens
+        self.i = 0
+
+    def peek(self):
+        return self.tokens[self.i]
+
+    def take(self):
+        t = self.peek()
+        self.i += 1
+        return t
+
+    def expect(self, kind):
+        if self.peek().kind != kind:
+            raise ValueError(f"expected {kind} at column {self.peek().pos + 1}")
+        return self.take()
+
+    def expression(self, minimum=0):
+        t = self.take()
+        if t.kind == "int":
+            n = int(t.text)
+            if n >= 2**64:
+                raise ValueError(f"integer out of range at column {t.pos + 1}")
+            left = ("int", n)
+        elif t.kind == "name":
+            left = ("name", t.text, t.pos)
+        elif t.kind == "-":
+            left = ("neg", self.expression(30))
+        elif t.kind == "(":
+            left = self.expression()
+            self.expect(")")
+        else:
+            raise ValueError(f"expected expression at column {t.pos + 1}")
+        precedence = {"+": 10, "-": 10, "*": 20}
+        while precedence.get(self.peek().kind, -1) >= minimum:
+            op = self.take().kind
+            right = self.expression(precedence[op] + 1)
+            left = (op, left, right)
+        return left
+```
+
+The call to expression with a minimum precedence is the key to grouping. For x + 3 * y, the outer call first reads x. It consumes plus and asks for a right operand with minimum 11. That call reads 3 and then accepts multiplication because 20 is at least 11. The multiplication's right operand is parsed with minimum 21 and contains y. When the parser reaches the end marker, it returns the multiplication to the addition.
+
+The precedence table gives the end marker and closing parenthesis a fallback precedence of minus one. Since normal minimum values are nonnegative, these tokens end the binary-operator loop. The surrounding caller then checks whether the token is the expected closing parenthesis or end marker.
+
+For x - y - 1, the right operand of the first subtraction is parsed with minimum 11. The next subtraction has precedence 10, so it remains for the outer call. The resulting tree groups the operations from the left. Raising the right-hand minimum is what makes this associativity explicit.
+
+The parser constructs a tree and does not emit instructions. This separation allows the compiler to change its output representation without changing precedence rules. Chapter 08 supplies the emitter for this tree.
+
 [Course index](README.md)
