@@ -27,4 +27,10 @@ Function attributes communicate properties such as memory effects or whether a c
 
 The IR function signature captures types, but the target ABI also defines how arguments and results are passed. Calling conventions and parameter attributes can affect that interface. When integrating generated code with a host program, match the target triple, data layout and calling convention to the host.
 
+## A module boundary
+
+Imagine one module defines `@count_plus_one` and another defines `@external_count`. The first module can declare the latter's signature before its body is available. The linker connects references to definitions when producing the final program.
+
+A signature mismatch is particularly dangerous at a native boundary. A caller expecting an integer and a callee returning a value through a different ABI mechanism may disagree about where the result resides. Matching the source-level type names alone does not establish a compatible machine interface.
+
 [Course index](README.md)
