@@ -55,4 +55,25 @@ A transformation must preserve exits and any effects performed by the body. Movi
 
 Scalar Evolution can derive symbolic properties of induction variables. Its conclusions depend on predicates and overflow assumptions. A recurrence describing an index does not by itself prove that every access using that index is within bounds.
 
+## Deriving a loop's behavior
+
+For the sum-indices function, the loop header carries two values. At entry, the index and sum are both zero. After one body execution, the index is one and the sum remains zero. After the next execution, the index is two and the sum is one. The next execution produces index three and sum three.
+
+| Header visit | Index | Sum | Continue when n = 3 |
+| --- | ---: | ---: | --- |
+| 1 | 0 | 0 | yes |
+| 2 | 1 | 0 | yes |
+| 3 | 2 | 1 | yes |
+| 4 | 3 | 3 | no |
+
+An invariant is a statement that holds at each relevant point. Here, for the small nonoverflowing example, the sum at the header is the sum of the integers strictly below the current index. Initialization establishes the invariant. One body execution adds the current index and increments it, preserving the statement. The exit condition then connects the invariant to the result.
+
+## Fixed-width arithmetic
+
+The actual IR uses a fixed-width sum. A mathematical proof can instead state that the accumulated value is congruent to the mathematical sum modulo 2 to the power 32. This formulation accommodates wrapping arithmetic.
+
+Replacing the loop with a closed formula requires care. Multiplication followed by division in a fixed-width type may lose information before division. A wider intermediate or another justified formulation may be required.
+
+Loop transformations use these facts to reason about iteration counts and dependencies. A correct transformation must account for zero iterations, exits and arithmetic constraints as well as the common positive case.
+
 [Course index](README.md)
