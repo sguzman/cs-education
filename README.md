@@ -4,6 +4,8 @@ An independent study catalog for computing, physics, and genetics, with room for
 
 ## Start here
 
+- [Learning content map](docs/learning-content-map.md) — staged outlines and lesson writing preferences.
+
 - [Subject areas](docs/subject-areas.md) — current and possible areas of study.
 - [Advanced physics pathways](docs/advanced-physics.md) — ten independently scored specialties.
 - [Physics and genetics pathways](docs/physics-pathways.md) — thirty physics tracks and one genetics track.
