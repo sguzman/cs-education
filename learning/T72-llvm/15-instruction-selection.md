@@ -70,6 +70,23 @@ llc -mtriple=x86_64-linux-gnu indexed.ll -o indexed.s
 ```
 
 Inspect the function's argument registers, memory operand and return. The target must be supported by the installed LLVM build. Machine IR in chapter 24 exposes the representation used to study later backend decisions. For performance conclusions, inspect the actual output and measure on the intended processor.
+
+## A scheduling model in numbers
+
+Assume an illustrative processor where a load has four cycles of latency and an addition has one. Two independent loads produce a and b, then an addition consumes both. Assume the machine can issue both loads in adjacent cycles and that neither misses in cache.
+
+| Cycle | Operation issued | Result available |
+| --- | --- | --- |
+| 0 | Load a | 4 |
+| 1 | Load b | 5 |
+| 5 | Add a and b | 6 |
+
+The addition must wait until both inputs are available. Issuing the second load early overlaps its latency with the first. The numbers describe a simplified model, not a measured processor.
+
+Now suppose a store may overlap the second load. The scheduler needs a memory-dependence reason before moving that load across the store. Even when moving it is legal, the earlier definition can lengthen a live range and increase pressure on registers.
+
+The compiler's scheduling model is an approximation. Cache misses, execution-port contention and the surrounding instruction stream can change the observed behavior. A performance investigation should connect the chosen schedule to measured target behavior.
+
 ---
 
 **[← Previous](14-targets-and-assembly.md) · [Index](README.md) · [Next →](16-debugging-and-reduction.md)**
