@@ -18,4 +18,12 @@ A processor can have different latencies and execution resources for different o
 
 Start with the function interface and identify argument locations. Follow the instructions that compute the return value. Then account for stack adjustments, saved registers and calls. This order makes the machine-level bookkeeping easier to distinguish from the computation.
 
+## Addressing modes
+
+An expression that reads element i from a four-byte array computes a base address plus four times the index. On x86-64, a suitable addressing mode can represent a base, scaled index and displacement in a memory operand.
+
+Another target may require separate address arithmetic. The source computation remains the same, but the selected instruction sequence differs.
+
+Instruction selection considers available patterns and target constraints. Scheduling then considers dependencies and resource costs. Counting instructions alone cannot determine which sequence is faster on a particular processor.
+
 [Course index](README.md)
