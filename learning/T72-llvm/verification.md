@@ -40,9 +40,13 @@ LLVM 19.1's shared library emitted the assembly and MIR snapshots in [the target
 
 The lab's pass benchmark ran on 500 generated functions. Seven paired observations followed warm-ups. The verifier-only pipeline retained 500 add-zero patterns and InstCombine followed by verification retained zero. The recorded median pass times were 0.357 ms and 4.913 ms respectively. The [raw observations](examples/target-lab/bench.json) preserve the individual times. This measures one process and does not establish runtime or whole-compilation performance.
 
-## Toolchain verification still outstanding
+## GitHub Actions toolchain verification
 
-The environment used for this review did not provide the full LLVM command-line toolchain or development headers. The C++ pass plugin, ORC host example, FileCheck invocation and toolchain command sequences remain unbuilt or unexecuted end to end. The regression fixture's IR structure was checked, but its pass-output assertions remain unverified.
+The [LLVM textbook workflow](../../.github/workflows/llvm-textbook.yml) builds the C++ pass plugin and the [ORC JIT example](examples/orc-jit/main.cpp) with LLVM 18 on Ubuntu 24.04. It runs the plugin through `opt` and FileCheck, checks the JIT output against 42, and runs the repository link checker.
+
+The [first CI run](https://github.com/sguzman/cs-education/actions/runs/51856405908) was still queued at the last check. No job steps or results were available. The C++ builds, FileCheck assertions and JIT execution therefore remain **unverified**. The source and workflow are committed, and the run must complete before these checks can be marked passed.
+
+The local environment has the LLVM 19.1 shared library and a C++ compiler but lacks LLVM development headers and command-line tools. A package-index fetch failed because of a TLS certificate error. No local C++ build was performed. Once CI runs, inspect its logs, correct any failures and verify the resulting run against the final commit.
 
 ---
 
