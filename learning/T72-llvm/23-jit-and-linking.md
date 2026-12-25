@@ -68,4 +68,18 @@ A resource tracker groups JIT resources so they can be removed together. The hos
 
 This design requires synchronization around publication and retirement. Merely checking that no calls are active at one instant is insufficient if another thread can obtain the old address immediately afterward. The host's ownership protocol must close that race.
 
+## A relocation in context
+
+An object file can contain a call whose final target address is unknown when the file is emitted. The assembler records a relocation identifying the symbol and the place to adjust. A linker assigns locations and resolves the reference according to the relocation kind and target rules.
+
+For a PC-relative call, the encoded displacement depends on the difference between the target and the instruction's reference point. The exact formula and range depend on the architecture and relocation format. If the target is outside the encodable range, a linker may need a stub or another supported mechanism.
+
+## JIT symbol lifetime
+
+A JIT performs related work during process execution. LLVM's ORC infrastructure supports materializing definitions on demand and resolving symbols through configured lookup rules. The generated function must use the host's compatible target and calling convention before a process can call it through a function pointer.
+
+A function pointer into JIT-owned code remains usable only while the underlying allocation and its dependencies remain valid. Removing a resource tracker or destroying the JIT can invalidate that pointer. Concurrent execution and removal require an explicit lifetime strategy.
+
+External symbols also need a resolution path. A declaration in IR does not automatically make a host function available to the JIT. The embedding program must configure suitable symbol lookup or define the required symbols. Failure to resolve a symbol is a linking problem even when the IR verifies successfully.
+
 [Course index](README.md)
