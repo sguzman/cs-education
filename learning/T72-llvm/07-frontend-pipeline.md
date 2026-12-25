@@ -1,0 +1,35 @@
+# 07 · From tokens to a frontend
+
+**Stage** — C · Foundation
+
+A frontend turns source text into a representation that later stages can analyze. The process typically separates lexical analysis, parsing, semantic checks and IR generation.
+
+```mermaid
+flowchart LR
+  A["Source text"] --> B["Tokens"]
+  B --> C["Syntax tree"]
+  C --> D["Type checking"]
+  D --> E["LLVM IR"]
+```
+
+## A small expression language
+
+Imagine a language containing integer literals, names and addition. The text `x + 3 * 2` becomes a sequence of tokens. Parsing produces a tree in which multiplication binds more tightly than addition.
+
+```mermaid
+flowchart TD
+  A["add"] --> B["name x"]
+  A --> C["multiply"]
+  C --> D["3"]
+  C --> E["2"]
+```
+
+A parser records the structure of the expression. A semantic pass checks that x is defined and that the operands have compatible types. An IR emitter then creates values for the multiplication and addition.
+
+The constant multiplication can be folded to 6 if the language's arithmetic rules permit it. Folding may occur in the frontend or in an optimization pass. Keeping the distinction clear helps when debugging a compiler that produces an unexpected result.
+
+## Error reporting
+
+A frontend should preserve source locations through parsing and type checking. If x is undefined, a diagnostic tied to its source location is more useful than an error about a missing LLVM value. IR verification remains valuable as a check on the compiler implementation.
+
+[Course index](README.md)
