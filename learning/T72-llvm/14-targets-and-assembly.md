@@ -30,4 +30,14 @@ The ABI determines which registers are preserved. A function using a callee-save
 
 These requirements explain instructions that appear unrelated to the source expression. They are part of the contract that allows independently compiled functions to cooperate.
 
+## Comparing target output
+
+Consider a function returning its argument plus one. Its IR can use a single addition. On x86-64, a backend may use an instruction that computes an address-like expression without changing flags. On AArch64, an add-immediate instruction can express the same computation.
+
+The choice depends on the ABI as well as the instruction set. Arguments arrive in designated locations and the result must leave in the designated return location. A short function may therefore include a move or use an instruction that combines the move with arithmetic.
+
+For a function that calls another function, live values must survive the call. The backend may save a register or use a register preserved by the callee. Inspecting only the arithmetic instruction misses that surrounding obligation.
+
+When comparing targets, record the triple and CPU features. Cross-compilation output describes the selected target. It does not establish performance on the machine doing the compilation.
+
 [Course index](README.md)
