@@ -73,4 +73,18 @@ Compare the machine representation before allocation with the assembly afterward
 
 A hot loop changes the cost model. A reload executed on every iteration can be much more expensive than a save performed once at entry. Allocation heuristics estimate execution frequency and instruction costs. The final decision should be evaluated on the target with representative workloads.
 
+## A live-range example
+
+Suppose a block computes a and b, then c = a + b, then returns c. Both a and b are live immediately before the addition. Once the addition consumes them, their ranges can end if they have no later uses. If the target permits a result to overwrite one input, the same physical register can hold c afterward.
+
+Add a call between the definitions and the addition. Both values now live across the call. A caller-saved register may be clobbered, so the allocator needs a preserved register or a spill and reload. The source expression has not changed, yet the allocation problem has.
+
+## Interference and splitting
+
+Two simultaneously live values that require the same register class generally cannot occupy the same physical register. An interference graph can represent values as nodes and overlapping live ranges as edges. Assigning physical registers resembles graph coloring, subject to target constraints and reserved registers.
+
+When registers are scarce, an allocator can split a live range and place part of it in memory. Spill choices influence runtime because loads and stores in a hot loop can be much more expensive than similar operations on a cold path. LLVM's production allocators use heuristics and additional representations beyond this simplified graph.
+
+A spill slot also needs an appropriate size and alignment. Stack traffic in assembly can come from spills, saved registers or local objects, so inspect surrounding instructions before assigning a cause.
+
 [Course index](README.md)
