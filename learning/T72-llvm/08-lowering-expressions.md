@@ -33,4 +33,25 @@ If a branch contains a nested conditional, its final block may differ from the b
 
 For mutable locals, a stack slot offers a simple initial representation. Promotion can later replace eligible loads and stores with SSA values.
 
+## Lowering a mutable binding
+
+A frontend can maintain an environment mapping a source name to its storage location. A read emits a load. An assignment emits a store. This simple strategy leaves promotion to an optimization pass.
+
+```llvm
+define i32 @accumulate(i32 %x) {
+entry:
+  %slot = alloca i32
+  store i32 %x, ptr %slot
+  %old = load i32, ptr %slot
+  %new = add i32 %old, 3
+  store i32 %new, ptr %slot
+  %result = load i32, ptr %slot
+  ret i32 %result
+}
+```
+
+For x equal to 5, the first store initializes the slot to 5. The load produces 5, the addition produces 8, and the second store updates the slot. The final load returns 8.
+
+When the slot does not escape and its uses meet promotion requirements, a pass can replace this sequence with an addition and return. For branches, promotion may introduce phi nodes. The frontend's environment must still distinguish shadowed bindings, since two source variables with the same spelling can denote different slots.
+
 [Course index](README.md)
