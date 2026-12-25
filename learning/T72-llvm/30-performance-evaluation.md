@@ -62,4 +62,16 @@ For multiple workloads, show per-workload results before combining them. A geome
 
 A measured improvement does not establish its cause. Inspect assembly and relevant counters to see whether the proposed change reduced the expected work. Treat the explanation as a hypothesis when evidence remains incomplete. A pass that removes IR instructions may leave machine code unchanged.
 
+## Separating measurements
+
+Suppose a transformation reduces a function from twenty IR instructions to fifteen. That observation alone says little about runtime. The backend can already eliminate the removed operations, or the rewrite can lengthen a critical dependency chain.
+
+Measure generated code size, compilation time and execution time separately. Use the same compiler build, target, flags and inputs for baseline and candidate. Record repeated runs and their spread. Alternate or randomize run order where feasible to reduce the effect of changing system conditions.
+
+## Interpreting a result
+
+A benchmark that completes in a few milliseconds may be dominated by process startup. A tight loop may be dominated by a dependency or cache behavior that is unusual in the real application. Choose inputs that represent the intended use and describe what the benchmark excludes.
+
+If the observed difference is smaller than the variation between runs, report the result as inconclusive. Examine generated assembly and hardware counters where available to investigate a mechanism. A counter correlation alone does not establish causation.
+
 [Course index](README.md)
