@@ -54,4 +54,18 @@ An ordinary object file records symbols and relocations for a later linker. A re
 
 When a symbol fails to resolve, inspect the emitted symbol name, visibility and link inputs. When it resolves but behaves incorrectly, compare the declared interface with the actual definition. A matching name alone cannot establish ABI compatibility.
 
+## Following a symbol through ORC
+
+Imagine a host creates a JIT instance, adds a module and requests a function named `evaluate`. The module may contain references to other functions. Symbol lookup can trigger materialization, which includes compilation and resolution of the definitions needed by the requested symbol.
+
+A successful lookup returns an address in the relevant execution environment. For an in-process JIT, the host can use a compatible callable interface. A remote executor requires the corresponding execution mechanism; an address in another process is not a local function pointer.
+
+Failure can occur while adding a module, looking up a symbol or materializing dependencies. Preserve the error information at the stage where it occurs. A missing external symbol and an invalid module require different fixes.
+
+## Resource ownership
+
+A resource tracker groups JIT resources so they can be removed together. The host must ensure that no active call or retained pointer can reach removed code. One approach is to hold a shared ownership token for each compiled version. Publishing a new version does not immediately destroy the old one. The old resources are retired after its users release their tokens.
+
+This design requires synchronization around publication and retirement. Merely checking that no calls are active at one instant is insufficient if another thread can obtain the old address immediately afterward. The host's ownership protocol must close that race.
+
 [Course index](README.md)
