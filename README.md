@@ -19,6 +19,7 @@ An independent study catalog for computing, physics, and genetics, with room for
 - [Assessment session protocol](docs/assessment-sessions.md) — scoring and private records.
 - [Assessment model](docs/assessment.md) — multiple-choice scoring and reporting.
 - [Campaign board](docs/campaign-board.md) — current work, dependencies and evidence.
+- [Online reading library](reading/online-library.md) — browse web resources by track.
 - [Book catalog](reading/books.md) — recommended books and reading status.
 - [Research practice](docs/research.md) — papers, experiments and research milestones.
 
