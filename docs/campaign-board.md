@@ -64,3 +64,13 @@ Choose campaigns during C03. These are alternatives and can be pursued independe
 ## Computational complexity
 
 [C69](../campaigns/C69-complexity.md) is planned for T60. No evidence recorded.
+
+## Shell, assembly and Lua campaigns
+
+| Campaign | State | Dependency | Evidence |
+| --- | --- | --- | --- |
+| [C70 Fish shell automation](../campaigns/C70-fish-shell.md) | Planned | T61 foundations | None recorded |
+| [C71 x86-64 ABI and performance lab](../campaigns/C71-x86-64-assembly.md) | Planned | T62 foundations | None recorded |
+| [C72 AArch64 ABI lab](../campaigns/C72-arm-aarch64-assembly.md) | Planned | T63 foundations | None recorded |
+| [C73 RISC-V assembly and ABI lab](../campaigns/C73-risc-v-assembly.md) | Planned | T64 foundations | None recorded |
+| [C74 Lua embedding and library project](../campaigns/C74-lua.md) | Planned | T65 foundations | None recorded |
