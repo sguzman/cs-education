@@ -32,4 +32,26 @@ ORC organizes compilation and symbol resolution through layers and JIT libraries
 
 Resource trackers can group resources for removal. Removal must be coordinated with callers that may still execute generated code. A successful lookup provides an address at that moment. It does not establish an unlimited lifetime for the address.
 
+## The lifetime of a JIT symbol
+
+A JIT compiles code during execution of a host program. The host creates an execution environment, submits a module and requests a symbol. The symbol's address becomes useful only after the required materialization and linking steps have completed successfully.
+
+Consider a module that defines a function `scale` and calls an external function `record`. The generated code may contain a reference to record whose final address is unknown during IR construction. The JIT's symbol resolver must find a compatible definition. If it cannot, materialization can fail even though the IR passed verification.
+
+The host should check each operation's error result. A failed lookup must not be treated as a null function pointer that can safely be called. Once a lookup succeeds, the host must use a function type and calling convention compatible with the generated function.
+
+## Ownership across calls
+
+A JIT resource tracker can group resources associated with a set of compiled definitions. Imagine a service replacing a compiled expression while another thread is executing the old version. Removing the old resources immediately can invalidate code that is still running.
+
+One design keeps the old compilation alive until all active callers have finished. The host publishes the replacement through a synchronization mechanism and retires the old resources after the relevant callers release their references. The precise mechanism depends on the host's concurrency model.
+
+This lifetime problem is separate from IR correctness. A function can have valid IR, correct machine code and a valid symbol address at lookup time while still being unsafe to call after its resources have been removed.
+
+## Linking ahead of time
+
+An ordinary object file records symbols and relocations for a later linker. A relocation identifies a location and a target-specific adjustment. The linker can resolve an external reference directly or use an indirection required by the platform's linking model.
+
+When a symbol fails to resolve, inspect the emitted symbol name, visibility and link inputs. When it resolves but behaves incorrectly, compare the declared interface with the actual definition. A matching name alone cannot establish ABI compatibility.
+
 [Course index](README.md)
