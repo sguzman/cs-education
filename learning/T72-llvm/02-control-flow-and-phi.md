@@ -120,6 +120,64 @@ LLVM places phi instructions at the beginning of a block, before non-phi instruc
 
 A compiler may replace a branch and phi with a `select` instruction when the transformation is legal. A select chooses between already available values using a condition. It does not provide general control flow for computations with side effects. Understanding that distinction helps explain why apparently similar source expressions can produce different IR shapes.
 
+## How a frontend represents a changing variable
+
+Consider a running total that starts at zero and changes on each loop iteration. A source-level variable can be assigned repeatedly. In SSA, the value entering an iteration and the value produced by that iteration have different definitions.
+
+The loop from earlier contains two phi instructions. One tracks the index and the other tracks the accumulated sum. Both select initial values on the edge from `entry`. Both select values produced by `body` on the back edge.
+
+```mermaid
+flowchart TD
+  E["entry · initial values"] --> T["test · select index and sum"]
+  T -->|continue| B["body · compute next values"]
+  B --> T
+  T -->|stop| X["exit · return sum"]
+```
+
+The back edge explains why a phi can refer to a name whose definition appears later in the textual listing. The value must be available on that incoming edge. Textual order across blocks does not by itself determine execution order.
+
+For a loop with several exits, the same principle applies. A value computed on one exit path may be unavailable on another. The compiler can introduce a join with a phi or keep separate return blocks. Both forms can represent the same source-level behavior.
+
+## A conditional with side effects
+
+A branch can protect an operation that is valid only under a condition. Imagine a function that divides by a supplied integer only when that integer is nonzero.
+
+```llvm
+define i32 @safe_divide(i32 %x, i32 %denom) {
+entry:
+  %ok = icmp ne i32 %denom, 0
+  br i1 %ok, label %divide, label %fallback
+divide:
+  %quotient = sdiv i32 %x, %denom
+  br label %join
+fallback:
+  br label %join
+join:
+  %result = phi i32 [ %quotient, %divide ], [ 0, %fallback ]
+  ret i32 %result
+}
+```
+
+This example also requires the signed division not to overflow, which occurs for the minimum signed value divided by -1. The zero check alone does not establish that condition. The example illustrates a control dependency, and the caller must satisfy the additional division precondition.
+
+Moving the division above the branch would make it execute even when the denominator is zero. LLVM signed division by zero has undefined behavior. A transformation that introduces this behavior on a previously defined path is invalid.
+
+A `select` can choose between values that are already available. It cannot make an earlier division conditional. This is why replacing a branch with a select requires more reasoning than observing that the final values look similar.
+
+## Dominance and the shape of a graph
+
+A block dominates another block when every path from the entry to the second block passes through the first. The entry dominates every reachable block. A block on only one side of a diamond generally does not dominate the join.
+
+This relationship lets a compiler determine whether an ordinary value is available at a use. Within one block, instruction order also matters. Across blocks, a definition must dominate the use. Phi operands are checked on their incoming edges.
+
+Consider a function where the entry computes a common value before branching. Both branches can use that value because every path to either branch passes through the definition. If the computation moves into only one branch, the other branch can no longer use it directly. The graph has changed the availability of the value.
+
+## From the graph back to the source
+
+Source-level structure and IR structure do not have a one-to-one relationship. An early return can remove the need for a join. A loop may be represented using several blocks for testing, updating and exiting. An optimization may combine blocks or duplicate a small computation.
+
+The stable way to read these forms is to trace control transfers and value dependencies. The source syntax can help explain intent, but the IR itself determines which instructions execute and which values reach a return.
+
 ## Further reference
 
 The [LLVM Language Reference](https://llvm.org/docs/LangRef.html#phi-instruction) specifies phi semantics. The chapter contains the concepts needed to follow the examples independently.
