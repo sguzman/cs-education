@@ -64,4 +64,29 @@ Keep type checking separate enough that the emitter receives resolved names and 
 
 A reference interpreter for the same small language can serve as a behavioral comparison. Its arithmetic and evaluation order must match the language specification. A discrepancy is meaningful only when both implementations are given a defined input.
 
+## Building an emitter around an explicit tree
+
+A small frontend can represent expressions as a tagged tree. Each node has a kind and the information needed for that kind. A literal contains a value. A name contains a binding identifier. An addition contains two child expressions.
+
+A recursive emitter returns an LLVM value for each expression. For a literal, it constructs a constant. For a name, it consults the current environment. For addition, it emits the two children and creates an add instruction in the current block. The source language determines the order in which the children are evaluated.
+
+```text
+emit(Add(left, right), environment, builder):
+    a = emit(left, environment, builder)
+    b = emit(right, environment, builder)
+    return builder.add(a, b)
+```
+
+This pseudocode assumes type checking has established compatible operand types and that the language evaluates left before right. The builder carries the current insertion point. The returned value represents the result of this expression, not a mutable source variable.
+
+## Conditional expressions
+
+A conditional changes the emitter's control-flow state. Emit the condition in the current block, then branch to separate blocks for the two arms. Emit each arm and record the block where it finishes. If an arm falls through, branch from that final block to the merge.
+
+The merge receives a phi with one value for each incoming edge. An arm that returns from the function does not contribute an edge to the merge. Nested expressions may create additional blocks, so the original arm's entry block is not necessarily its final predecessor.
+
+## Separating errors
+
+Resolve names and validate types before emitting IR where practical. A source-level error should identify the source span and explain the violated rule. A verifier failure after semantic checking points toward a compiler implementation defect. Keep a small interpreter for the language's defined semantics when comparing behavior, including integer overflow and evaluation order.
+
 [Course index](README.md)
