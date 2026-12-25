@@ -60,4 +60,25 @@ The order matters. An instruction simplification can expose a constant branch th
 
 For a custom pass, begin with conservative invalidation. Once correctness is established, measure whether recomputing analyses matters. Selective preservation is an optimization of the compiler itself and requires its own correctness argument.
 
+## Following the analysis cache
+
+A function analysis manager caches results keyed by function and analysis type. When a pass requests a dominator tree, the manager can compute it on demand or return a valid cached result. The next transformation receives the same manager and can request that analysis again.
+
+Suppose a pass splits an edge in the control-flow graph. A cached dominator tree may no longer describe the function. The pass must update the tree or allow invalidation. Returning a preservation claim is part of the transformation's correctness contract.
+
+A pass that changes only an arithmetic operand may leave dominance unchanged. It can potentially preserve the dominator tree while invalidating analyses that depend on value facts. The correct preservation set follows from each analysis's contract.
+
+## Adaptors and nesting
+
+A module pipeline can run a function pipeline through a function adaptor. A function pipeline can run loop passes through a loop adaptor. The nesting determines the IR unit and analysis manager supplied to each pass.
+
+```sh
+opt -passes='function(mem2reg,instcombine,simplifycfg)' \
+  -debug-pass-manager -disable-output pipeline.ll
+```
+
+The diagnostic output shows the pass and analysis execution order for the installed version. It is useful for understanding why an analysis runs again after a transformation. The command expects the module from chapter 10 in pipeline.ll.
+
+Cross-level analysis access has restrictions. A function pass cannot freely mutate arbitrary other functions or assume that a module analysis is available for recomputation. Adaptors and proxies coordinate these boundaries. These restrictions help maintain valid caches and support predictable execution.
+
 [Course index](README.md)
