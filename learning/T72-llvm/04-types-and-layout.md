@@ -30,4 +30,18 @@ Suppose a target uses four-byte alignment for `i32` and one-byte alignment for `
 
 A packed structure changes the layout rules and may place the second field at offset 1. Accessing it can then require a lower alignment than an ordinary four-byte-aligned load. The target layout and the actual address determine which alignment claims are valid.
 
+## Walking a target layout
+
+Take a structure with fields `i8`, `i32` and `i16`. Assume the target gives them alignments of 1, 4 and 2 bytes and the structure alignment is 4. Place the first field at offset 0. The next available offset is 1, so round it up to 4 for the second field. That field ends at offset 8. The third begins at 8 and ends at 10. The complete structure rounds up to 12 bytes so that elements in an array remain correctly aligned.
+
+| Field | Offset | Size |
+| --- | ---: | ---: |
+| i8 | 0 | 1 |
+| padding | 1 | 3 |
+| i32 | 4 | 4 |
+| i16 | 8 | 2 |
+| trailing padding | 10 | 2 |
+
+The stride between array elements is the allocation size of the structure, including trailing padding. A frontend that assumes a stride of seven bytes would address the wrong elements. LLVM's DataLayout facilities provide target-specific sizes and offsets.
+
 [Course index](README.md)
