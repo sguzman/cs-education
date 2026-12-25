@@ -113,6 +113,56 @@ An implementation can allocate local slots in the entry block, initialize them w
 
 A local whose address escapes to a call may remain in memory because the call can observe or modify it. Promotion is an optimization opportunity, not a language correctness requirement. The initial IR must already implement the source semantics when run without promotion.
 
+
+## Lowering nested control flow
+
+A frontend must track where it is currently emitting instructions. Consider a source expression with an outer conditional whose true arm contains another conditional. Each arm may create blocks of its own.
+
+The outer true arm begins in outer.true. The inner conditional branches to inner.yes or inner.no, then joins at inner.join. The outer arm reaches outer.join from inner.join. The phi at outer.join therefore names inner.join as the predecessor for the true-arm result.
+
+```llvm
+define i32 @nested(i1 %a, i1 %b, i32 %x) {
+entry:
+  br i1 %a, label %outer.true, label %outer.false
+outer.true:
+  br i1 %b, label %inner.yes, label %inner.no
+inner.yes:
+  %up = add i32 %x, 1
+  br label %inner.join
+inner.no:
+  %down = sub i32 %x, 1
+  br label %inner.join
+inner.join:
+  %inner = phi i32 [ %up, %inner.yes ], [ %down, %inner.no ]
+  br label %outer.join
+outer.false:
+  br label %outer.join
+outer.join:
+  %result = phi i32 [ %inner, %inner.join ], [ 0, %outer.false ]
+  ret i32 %result
+}
+```
+
+The incoming block for %inner is inner.join. Naming outer.true would be incorrect because that block does not branch to outer.join. A recursive emitter should record the builder's actual insertion block after emitting each arm.
+
+## Terminating expressions
+
+Some source constructs can return from the enclosing function. An emitter must distinguish an arm that produces a value and continues from one that has already terminated. Adding another branch after a return would create malformed IR.
+
+If one arm terminates, only the continuing arm contributes an edge to the join. If both terminate, there may be no reachable join at all. Represent this outcome explicitly in the emitter's return type or control state. A bare value pointer is insufficient to describe all these cases.
+
+## Scope and type information
+
+Keep a stack of lexical environments. A binding records the source type and its current representation, such as an SSA value or a slot. On entering a scope, push a frame. On leaving, pop it. Lookup proceeds from the innermost frame outward.
+
+A type-checking pass can resolve names and validate branch result types before IR emission. For a conditional expression, the language must specify how the arm types are reconciled. A compiler might require identical types or insert an allowed conversion. LLVM's phi requires compatible incoming types, but the verifier cannot choose the source language's conversion policy.
+
+## Testing the translation boundary
+
+Compare the source interpreter and compiled function on inputs that exercise each branch, including nested branches and shadowed bindings. For effectful expressions, compare the order and number of effects as well as the result. A test that only checks the final integer can miss an extra call whose return value was discarded.
+
+The runnable expression frontend in chapters 07 and 08 covers straight-line arithmetic. The nested example here shows the additional control-flow state needed to extend that design.
+
 ---
 
 **[← Previous](21-pass-manager.md) · [Index](README.md) · [Next →](23-jit-and-linking.md)**
