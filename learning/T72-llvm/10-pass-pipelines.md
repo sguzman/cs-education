@@ -49,4 +49,21 @@ The passes cooperate because each changes the representation available to the ne
 
 The pipeline also has analysis dependencies. A pass that changes the graph must update or invalidate dominance information. A later pass must not use an old dominator tree as if it described the new graph.
 
+## Examining intermediate states
+
+Take a function that stores 4 into a local slot, loads it and branches on whether it exceeds 2. The true branch returns the loaded value plus 2. The false branch returns zero.
+
+Promotion can replace the load with 4 when the slot is eligible. Constant folding can replace the comparison with true. Control-flow simplification can remove the unreachable branch. Dead-code elimination can then remove computations no longer used.
+
+```mermaid
+flowchart LR
+  A["Memory-based function"] --> B["Promoted values"]
+  B --> C["Constant condition"]
+  C --> D["Single return of 6"]
+```
+
+This diagram separates conceptual steps. LLVM passes may combine them. When diagnosing a change, capture IR at specific pass boundaries and compare the relevant function. A final diff alone cannot tell which pass introduced a particular change.
+
+Analyses have their own dependencies. A graph-changing pass may invalidate dominance information. A memory transformation can invalidate memory analyses even if the graph is unchanged. A correct pipeline communicates these invalidations before later passes reuse cached results.
+
 [Course index](README.md)
