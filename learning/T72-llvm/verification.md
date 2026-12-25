@@ -40,6 +40,19 @@ LLVM 19.1's shared library emitted the assembly and MIR snapshots in [the target
 
 The lab's pass benchmark ran on 500 generated functions. Seven paired observations followed warm-ups. The verifier-only pipeline retained 500 add-zero patterns and InstCombine followed by verification retained zero. The recorded median pass times were 0.357 ms and 4.913 ms respectively. The [raw observations](examples/target-lab/bench.json) preserve the individual times. This measures one process and does not establish runtime or whole-compilation performance.
 
+## Independent LLVM 19.1 C API smoke checks
+
+The [ORC smoke script](examples/target-lab/orc_smoke.py) compiled and executed the same twice function through LLVM's C API and returned 42 for 21. The [pass smoke script](examples/target-lab/pass_smoke.py) performed an equivalent add-zero rewrite through the C API on the plugin's fixture. It verified the module before and after, observed two rewrites and retained the addition by one.
+
+Run the scripts with Python 3 and an LLVM 19.1 shared library. Set `LLVM_LIBRARY` to the library path when necessary.
+
+```sh
+python3 learning/T72-llvm/examples/target-lab/orc_smoke.py
+python3 learning/T72-llvm/examples/target-lab/pass_smoke.py
+```
+
+These checks exercise LLVM's underlying functionality. The C++ plugin, its FileCheck assertions and the C++ ORC host still require the separate CI build below.
+
 ## GitHub Actions toolchain verification
 
 The [LLVM textbook workflow](../../.github/workflows/llvm-textbook.yml) builds the C++ pass plugin and the [ORC JIT example](examples/orc-jit/main.cpp) with LLVM 18 on Ubuntu 24.04. It runs the plugin through `opt` and FileCheck, checks the JIT output against 42, and runs the repository link checker.
