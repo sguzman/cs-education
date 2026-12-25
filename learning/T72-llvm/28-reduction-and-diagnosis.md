@@ -77,4 +77,16 @@ For example, removing a zero-denominator guard can create undefined behavior. If
 
 The final report should explain the smallest relevant semantic discrepancy. Include the target, revision, commands, inputs and expected behavior. A readable explanation of the violated precondition helps maintainers decide where to place a regression test.
 
+## Designing the interestingness test
+
+A reducer trusts the exit status of its test. If the test accepts any failure, the reducer can replace the original bug with an unrelated syntax error. Start by running the test on the original input and on a known noninteresting input.
+
+For a crash, require the specific diagnostic and a failing tool status. For wrong code, require successful compilation and execution under both configurations, then compare the relevant results. Apply time limits where a candidate could hang. A timeout should normally reject the candidate unless hanging is the property being reduced.
+
+## Interpreting a reduced result
+
+A reducer may preserve a symptom while changing its cause. Review the final candidate for source-level undefined behavior, invalid assumptions and changes to the test's environment. Retain the original reproducer and rerun both cases.
+
+Reduction is not necessarily a proof of minimality. The result depends on the available transformations and search order. A small readable case is useful even when another reduction might make it smaller.
+
 [Course index](README.md)
