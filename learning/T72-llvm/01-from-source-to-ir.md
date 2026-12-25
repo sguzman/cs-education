@@ -103,6 +103,89 @@ The optimized output may express the calculation differently. For example, the c
 
 The useful habit is to ask what each value means, where it is defined and which operations consume it. Once those relationships are clear, the text becomes a compact account of the computation.
 
+## The boundary between a value and a location
+
+A useful way to understand LLVM is to distinguish a value from the storage that may hold it. An SSA value is an input or result in the program's representation. A memory location is part of the program's state. An instruction can read a location and produce a new SSA value, or write a value to a location.
+
+Consider a function that updates an integer through a pointer.
+
+```c
+int increment(int *p) {
+    int old = *p;
+    *p = old + 1;
+    return old;
+}
+```
+
+A simplified representation is
+
+```llvm
+define i32 @increment(ptr %p) {
+entry:
+  %old = load i32, ptr %p
+  %new = add i32 %old, 1
+  store i32 %new, ptr %p
+  ret i32 %old
+}
+```
+
+The parameter `%p` identifies a pointer value. The load reads an integer from the location it points to. The addition creates a new value. The store changes memory and does not create an ordinary result value. The return still uses `%old`, which represents the value read before the store.
+
+If the memory initially contains 12, the function returns 12 and leaves 13 in memory. This distinction explains why an optimizer cannot simply replace the return with `%new`. The two values differ even though the memory location has changed.
+
+The example assumes that the pointer is valid for the access and that the source operation has defined behavior. Real programs introduce further constraints, including alignment, aliasing and concurrent access. A compiler must respect the applicable rules when it moves or removes memory operations.
+
+## Why a local variable may appear in memory
+
+A frontend can represent a mutable source variable using a stack allocation.
+
+```llvm
+define i32 @local_total(i32 %x) {
+entry:
+  %slot = alloca i32
+  store i32 %x, ptr %slot
+  %current = load i32, ptr %slot
+  %next = add i32 %current, 3
+  store i32 %next, ptr %slot
+  %final = load i32, ptr %slot
+  ret i32 %final
+}
+```
+
+The pointer `%slot` has one definition even though the memory it identifies receives two stores. Each load has its own result. SSA therefore remains intact while the memory state changes.
+
+For this simple function the storage is unnecessary. A promotion pass can replace the memory operations with SSA values when the allocation and its uses satisfy the pass's requirements. The result can be written as
+
+```llvm
+define i32 @local_total(i32 %x) {
+entry:
+  %next = add i32 %x, 3
+  ret i32 %next
+}
+```
+
+This example connects source-level mutability to the value-oriented representation. It also explains why unoptimized frontend output may look more complicated than a hand-written IR function.
+
+## Reading a larger instruction
+
+An instruction generally combines an operation, operands and type information. In
+
+```llvm
+%wide = sext i32 %small to i64
+```
+
+`sext` extends a signed integer to a wider type by copying its sign bit. If `%small` represents -1, the wider result also represents -1. The related `zext` instruction fills the new high bits with zeros. For the same 32-bit pattern, zero extension to 64 bits produces 4294967295.
+
+The difference is visible even though both instructions produce an `i64`. Types alone do not tell the reader which conversion occurred. The operation carries part of the meaning.
+
+## Reading a compilation pipeline
+
+The textual `.ll` form and binary bitcode represent LLVM IR. A frontend may emit either form. Tools can parse textual IR, serialize bitcode and inspect it again. These representations support analysis and optimization without requiring the original source syntax.
+
+A target can still matter before final code generation. Data layout and target information affect details such as pointer sizes and alignment. When comparing output from two builds, record the compiler version, target and optimization flags. Otherwise a difference in IR may reflect a changed environment rather than a changed source program.
+
+The most useful first reading of a function follows its data dependencies. Start at the return, find the definition of each value it uses, and continue backward. Then inspect memory effects and branches. This approach separates the computation's essential dependencies from incidental names chosen by the frontend.
+
 ## Further reference
 
 The [LLVM Language Reference](https://llvm.org/docs/LangRef.html) defines instruction semantics and types. The explanation above provides the foundation needed for this chapter without requiring a visit to that reference.
