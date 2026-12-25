@@ -32,4 +32,12 @@ The constant multiplication can be folded to 6 if the language's arithmetic rule
 
 A frontend should preserve source locations through parsing and type checking. If x is undefined, a diagnostic tied to its source location is more useful than an error about a missing LLVM value. IR verification remains valuable as a check on the compiler implementation.
 
+## Following a token stream
+
+For the expression `x + 3 * 2`, a lexer can produce a name token, plus, integer, star and integer. The parser uses precedence to construct an addition whose right child is a multiplication.
+
+A parser that instead groups the expression as `(x + 3) * 2` changes its meaning. With x equal to 4, the intended result is 10 and the other result is 14. This small difference shows why parsing establishes structure before IR generation begins.
+
+Type checking then resolves x and verifies the arithmetic operators. The emitter receives a tree whose meaning has already been established.
+
 [Course index](README.md)
