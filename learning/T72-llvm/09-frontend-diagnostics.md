@@ -29,4 +29,12 @@ An undefined source name should be reported with its location in the source. A v
 
 A useful validation strategy compares the behavior of a small reference interpreter with the compiled program over representative inputs. Differences can reveal mistakes in scope resolution, evaluation order and numeric conversions.
 
+## Separating two failures
+
+Suppose a language permits shadowing. An inner binding named x hides an outer binding until the inner scope ends. If the emitter fails to restore the outer binding, it may produce valid IR that uses the wrong value.
+
+A structural verifier cannot detect the language-level mistake. A reference interpreter can evaluate the same source program using a separate implementation of scope rules. Comparing results makes the discrepancy visible.
+
+When the source name is genuinely undefined, the frontend should report the name and its source span. Emitting an arbitrary placeholder value risks hiding the original error.
+
 [Course index](README.md)
