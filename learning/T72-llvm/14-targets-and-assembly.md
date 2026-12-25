@@ -40,4 +40,23 @@ For a function that calls another function, live values must survive the call. T
 
 When comparing targets, record the triple and CPU features. Cross-compilation output describes the selected target. It does not establish performance on the machine doing the compilation.
 
+## A concrete target comparison
+
+Consider the C function `int next(int x) { return x + 1; }`. For defined signed inputs, the frontend can emit an integer addition with a signed-no-overflow promise. A typical x86-64 System V implementation can use an instruction such as `lea eax, [rdi + 1]` in Intel syntax. An AArch64 implementation can use `add w0, w0, #1` followed by a return. These are illustrative sequences. Exact output depends on the toolchain and target.
+
+On System V AMD64 the first integer argument is normally passed in the RDI register family and an integer result is returned in EAX. The LEA instruction computes an address-shaped expression without loading memory. Here it can compute the arithmetic result. AArch64 uses the low 32-bit view of its first argument register for an int and returns the result in the same register family.
+
+## Inspecting the target choice
+
+With Clang available, the following commands request assembly for two target triples. The source has no system headers, so it often needs no target sysroot for this limited compilation step.
+
+```sh
+clang -O2 -S -target x86_64-linux-gnu next.c -o x86.s
+clang -O2 -S -target aarch64-linux-gnu next.c -o arm.s
+```
+
+Read the function label, argument location, computation and return. Assembly directives describe metadata and object layout. They are not all executable instructions. Cross-compilation here does not imply that the host can execute the output.
+
+A function calling another function has additional obligations. The caller must preserve values that remain live across the call. The callee must restore registers designated as callee-saved when it modifies them. Stack alignment and argument placement follow the selected ABI. These rules explain why a small source change can introduce a prologue or stack traffic.
+
 [Course index](README.md)
