@@ -87,6 +87,42 @@ The diagnostic output shows the pass and analysis execution order for the instal
 
 Cross-level analysis access has restrictions. A function pass cannot freely mutate arbitrary other functions or assume that a module analysis is available for recomputation. Adaptors and proxies coordinate these boundaries. These restrictions help maintain valid caches and support predictable execution.
 
+
+## An analysis result is a cached claim
+
+Suppose a function analysis computes a dominator tree. A transformation requests it, uses the tree to identify a legal replacement and changes an operand without changing the control-flow graph. The tree can remain valid because dominance depends on paths between blocks. A value-range analysis may need invalidation because the operand changed.
+
+Now suppose a second transformation adds an edge from entry directly to a join. A definition that previously dominated the join may no longer do so. Reusing the old tree can make an illegal replacement appear valid. The pass must update the tree or allow the analysis manager to recompute it.
+
+PreservedAnalyses is the return value that communicates the transformation's preservation claim. Returning none is conservative. Returning all after a mutation is justified only if every relevant cached analysis remains valid. A pass can preserve a particular analysis when its contract permits it.
+
+## Follow a nested pipeline
+
+Consider a module containing two functions. A module pass manager can invoke a function pass manager through an adaptor. The function manager then runs its passes on one function at a time.
+
+```sh
+opt -passes='function(mem2reg,instcombine,simplifycfg)' \
+  -debug-pass-manager -disable-output input.ll
+```
+
+For each eligible function, promotion may replace suitable local memory with SSA values. Instruction combining then simplifies operations, and control-flow simplification can remove unnecessary branches. The diagnostic trace records pass and analysis activity in the installed LLVM version.
+
+A loop pass has a narrower scope and receives analyses appropriate to the loop and its containing function. Loop transformations can change the loop structure itself. The pass must keep the loop manager's view consistent with those changes. This is why loop pass APIs carry additional update machinery.
+
+## Analysis dependencies
+
+An analysis can depend on another analysis. If a transformation invalidates a prerequisite, a dependent result may also require invalidation. LLVM's analysis infrastructure gives results a way to participate in this process.
+
+The practical rule is to identify the facts a result actually stores. A tree of control-flow relationships has different dependencies from an analysis of memory effects. A pass that only changes arithmetic can leave one valid while invalidating the other.
+
+A transformation can also maintain an analysis incrementally. For example, a dominator-tree updater can record changes to control-flow edges. Incremental maintenance can save recomputation, but it becomes another correctness obligation. Start with conservative invalidation and measure before introducing a more complicated update strategy.
+
+## Reading pass behavior
+
+Use `opt -print-passes` to inspect available names. A pipeline name may be accepted at one IR level and require an adaptor at another. When a pass appears to do nothing, inspect the input for its prerequisites and for attributes such as optnone that can affect execution.
+
+The debug trace describes execution order. To study the actual rewrite, inspect IR at the relevant boundary. A pass can run and make no change, or make a change that later passes erase. Keep these observations separate when diagnosing pipeline behavior.
+
 ---
 
 **[← Previous](20-loops-and-analysis.md) · [Index](README.md) · [Next →](22-building-frontend.md)**
