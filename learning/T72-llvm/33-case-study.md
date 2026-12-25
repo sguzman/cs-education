@@ -119,4 +119,14 @@ Preserve the input, compiler revision, target and commands. Reduce the case whil
 
 The frontend expresses the source contract. SSA makes changing values explicit. Optimization uses control-flow and value facts to justify rewrites. The backend maps the result to machine constraints. Debugging follows the evidence across these boundaries to locate the first incorrect representation.
 
+## Connecting the boundaries
+
+The source-level function has a contract before it has an implementation in LLVM. Trace its parameters, arithmetic and control flow into the initial IR. Check the integer widths and any overflow flags against the source language rules.
+
+At the optimization boundary, identify which definitions disappeared and why. A removed stack slot can follow from promotion. A simplified branch can follow from a known condition. A remaining load may be necessary because a call could modify the same memory.
+
+At the machine boundary, identify argument locations and the return register for the selected ABI. Follow the selected instructions and account for any stack traffic. A single addressing mode can implement an IR address calculation and a load together.
+
+The final assembly is specific to the target and toolchain. Preserve the exact commands and inspect the actual output rather than treating an illustrative sequence as guaranteed. Structural verification and matching sample results provide useful evidence, with semantic reasoning covering the cases those checks do not establish.
+
 [Course index](README.md)
