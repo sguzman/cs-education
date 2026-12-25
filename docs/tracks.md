@@ -69,6 +69,16 @@ These are scored specializations, not a closed list. The first eight cover broad
 | [T63 Arm AArch64 assembly](T63-arm-aarch64-assembly.md) | A64 registers, instructions and addressing and Control flow and AAPCS64 | [C72](../campaigns/C72-arm-aarch64-assembly.md) |
 | [T64 RISC-V assembly](T64-risc-v-assembly.md) | RV32I and RV64I registers and instructions and Control flow and calling conventions | [C73](../campaigns/C73-risc-v-assembly.md) |
 | [T65 Lua](T65-lua.md) | Values, control flow and functions and Tables and metatables | [C74](../campaigns/C74-lua.md) |
+| [T66 Lean formal verification](T66-lean-verification.md) | Propositions and proof terms | [C75](../campaigns/C75-lean-verification.md) |
+| [T67 GPU programming](T67-gpu-programming.md) | Parallel execution models | [C76](../campaigns/C76-gpu-programming.md) |
+| [T68 CUDA](T68-cuda.md) | CUDA execution model | [C77](../campaigns/C77-cuda.md) |
+| [T69 Computer graphics](T69-computer-graphics.md) | Geometry and transforms | [C78](../campaigns/C78-computer-graphics.md) |
+| [T70 Vulkan](T70-vulkan.md) | Instance and device setup | [C79](../campaigns/C79-vulkan.md) |
+| [T71 Linux kernel engineering](T71-linux-kernel.md) | Kernel architecture | [C80](../campaigns/C80-linux-kernel.md) |
+| [T72 LLVM](T72-llvm.md) | LLVM IR and SSA | [C81](../campaigns/C81-llvm.md) |
+| [T73 WebAssembly](T73-webassembly.md) | Core instructions and validation | [C82](../campaigns/C82-webassembly.md) |
+| [T74 Physics simulation](T74-physics-simulation.md) | Numerical integration | [C83](../campaigns/C83-physics-simulation.md) |
+| [T75 Computational geometry](T75-computational-geometry.md) | Geometric predicates | [C84](../campaigns/C84-computational-geometry.md) |
 
 ## Adding a track
 
