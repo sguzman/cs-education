@@ -56,4 +56,28 @@ Parentheses call the sum parser recursively. This lets `(x + 3) * 2` form a diff
 
 A parser should also retain the source span of each node. When a closing parenthesis is missing, the diagnostic can point to the relevant token instead of reporting a later failure in code generation.
 
+## A small parser in detail
+
+A lexer reads characters and produces tokens with kinds, values and source spans. For the text `x + 3 * 2`, the token kinds are name, plus, integer, star and integer. The parser builds a tree according to precedence.
+
+```text
+sum     := product ("+" product)*
+product := atom ("*" atom)*
+atom    := integer | name | "(" sum ")"
+```
+
+A sum parser first reads one product. It then consumes each plus and the following product. The product parser consumes multiplication before returning to the sum parser. As a result, the tree for the example has addition at its root and multiplication on the right.
+
+```mermaid
+flowchart TD
+  A["Add"] --> B["Name x"]
+  A --> C["Multiply"]
+  C --> D["Integer 3"]
+  C --> E["Integer 2"]
+```
+
+A simple emitter visits the children before their parent. It resolves x to its current binding, creates the multiplication result, then emits the addition. With x equal to 4, the right child produces 6 and the root produces 10.
+
+Parsing establishes grouping. Name resolution and type checking establish whether the grouped expression is meaningful. IR generation then implements that meaning. Keeping these responsibilities distinct makes it easier to identify which stage introduced an error.
+
 [Course index](README.md)
