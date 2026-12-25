@@ -28,4 +28,18 @@ Inspect the baseline carefully. A comparison against an unoptimized compiler ans
 
 A useful reading note separates claims supported by proof, claims supported by measurements and claims left for future work. This makes later comparisons between papers more precise.
 
+## Reading a compiler paper as an argument
+
+A paper usually connects a problem, a method and evidence. Start by rewriting its central claim in a form that names the input class and expected outcome. A claim about analysis precision differs from a claim about runtime improvement.
+
+For example, a new alias analysis might prove that more pairs of memory locations are disjoint. The paper can measure the number of successful queries, but the practical effect depends on how later passes use those results. A precise analysis can still be too expensive to run frequently.
+
+Follow a small example through the method. Identify the initial facts, each transfer rule and the final conclusion. Check whether the conclusion depends on assumptions about pointer provenance, external calls or the language's memory model.
+
+## Evaluating the evidence
+
+Compare the method with a baseline using the same workloads and configuration. A weak baseline can exaggerate the apparent benefit. Reported improvements may also depend on a particular target or benchmark family.
+
+Separate the paper's formal results from its empirical findings. A soundness proof under a specified model establishes a property of that model. Measurements describe observed behavior on the tested workloads. Both are useful, and their limitations should remain visible.
+
 [Course index](README.md)
