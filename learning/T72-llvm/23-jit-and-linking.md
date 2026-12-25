@@ -10,4 +10,12 @@ LLVM's ORC infrastructure supports composing JIT compilation and symbol resoluti
 
 Code lifetime matters. A function pointer becomes invalid when the code it points into is removed. Ownership of JIT resources and the lifetime of callers should therefore be part of the embedding design.
 
+## Resolving an external symbol
+
+Suppose generated code calls a function named `scale`. The IR can declare its signature, but the address may not be known when code generation begins. A relocation records a reference that the linker or JIT must resolve.
+
+In a JIT, a host might register a symbol implementation and then add a module that refers to it. The host looks up the compiled entry point after materialization. A failed lookup can indicate a missing symbol or an incompatible configuration.
+
+The host must keep the code alive while any caller holds its address. Removing a resource tracker while another thread executes the generated function creates a lifetime problem. Symbol resolution and resource ownership are distinct parts of the embedding design.
+
 [Course index](README.md)
