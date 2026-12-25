@@ -37,4 +37,23 @@ A structural verifier cannot detect the language-level mistake. A reference inte
 
 When the source name is genuinely undefined, the frontend should report the name and its source span. Emitting an arbitrary placeholder value risks hiding the original error.
 
+## Diagnosing a scope error
+
+Consider a language in which an inner block can shadow a name.
+
+```text
+let x = 4
+{
+    let x = 9
+    use(x)
+}
+return x
+```
+
+The inner use refers to 9, and the return refers to 4. A frontend can implement this with a stack of environments. Entering the block pushes a new frame. Lookup searches from the innermost frame outward. Exiting the block removes that frame.
+
+If the compiler overwrites the outer binding instead, the generated function may return 9. LLVM's verifier cannot detect the mistake because the IR may be perfectly well formed. The error is in the relationship between the source and IR.
+
+A diagnostic for an unknown name should identify the source location and the unresolved name. Keep these errors separate from internal compiler failures such as a missing IR value. This distinction helps readers understand whether they need to edit their program or investigate the compiler.
+
 [Course index](README.md)
