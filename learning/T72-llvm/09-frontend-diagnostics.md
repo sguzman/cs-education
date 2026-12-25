@@ -2,11 +2,19 @@
 
 **Stage** — C · Foundation
 
-A frontend can produce valid LLVM IR while miscompiling the source language. Structural validity is necessary, but the translation must also implement the language's rules.
+A compiler serves two audiences. The machine needs a valid executable representation. The person writing a program needs an explanation when the program is invalid. A frontend must preserve enough information to connect a decision in the compiler back to the source text that caused it.
 
-## Evaluation order
+## Locating an error
 
-Suppose a source language evaluates function arguments from left to right. An expression such as `combine(next(), next())` can produce different results depending on the order of the calls. The frontend must emit calls in the order required by the language.
+The [expression compiler](examples/expression.py) stores a zero-based position on each token. It reports a one-based column when it encounters an unexpected character, a missing operand or an unknown name. For `x + )`, the parser expects an expression after the plus sign and reports column 5. For `unknown * 2`, name resolution reports column 1.
+
+These errors arise at different stages. The lexer cannot classify an unexpected character. The parser can classify a closing parenthesis but cannot use it as the beginning of an operand. Name resolution understands the syntax but cannot find the declaration. Keeping these distinctions makes the diagnostic more precise.
+
+A larger frontend typically stores a file identifier and start and end offsets. It can map offsets to line and column numbers when rendering a message. Keeping offsets in the syntax tree also permits diagnostics that point to a use and its earlier declaration.
+
+## Preserve the language contract
+
+A verifier establishes properties of LLVM IR. It cannot prove that a translation implements the source language. Consider a language with left-to-right argument evaluation.
 
 ```llvm
 declare i32 @next()
@@ -21,51 +29,33 @@ entry:
 }
 ```
 
-The calls may have observable effects. Their order is therefore part of the translation's meaning. A source language with different evaluation rules may require a different lowering strategy.
+If next increments a counter, reversing the calls or exchanging their results can change the answer. Both versions can be structurally valid IR. The frontend must implement the source language's sequencing rule explicitly.
 
-## Diagnostics at the right layer
+Numeric rules are equally important. The example compiler specifies wrapping 64-bit arithmetic and emits ordinary integer operations without overflow flags. A language that traps on overflow needs a different lowering, such as an overflow intrinsic followed by a branch to a trap handler. Adding `nsw` alone does not implement a trap.
 
-An undefined source name should be reported with its location in the source. A verifier error about an instruction generated for that name usually indicates a compiler implementation defect. Preserve source spans and distinguish user errors from internal errors.
+## Comparing implementations
 
-A useful validation strategy compares the behavior of a small reference interpreter with the compiled program over representative inputs. Differences can reveal mistakes in scope resolution, evaluation order and numeric conversions.
+One way to find frontend defects is to write a small interpreter for the source tree and compare it with compiled execution. The interpreter should implement the source rules directly. For wrapping arithmetic, it can mask results to 64 bits after each operation. Comparing the two implementations across boundary values can expose mistakes in precedence, operand order and conversions.
 
-## Separating two failures
+The comparison needs a clear representation contract. For instance, the bit pattern with all 64 bits set can be displayed as either an unsigned value or a signed value. Comparing raw bit patterns avoids confusing a display convention with a computation error.
 
-Suppose a language permits shadowing. An inner binding named x hides an outer binding until the inner scope ends. If the emitter fails to restore the outer binding, it may produce valid IR that uses the wrong value.
+Agreement on sampled inputs provides evidence, not a proof for all programs. If both implementations share a faulty parser, their results can agree on the wrong tree. Independent parser tests and source-level examples help cover that blind spot.
 
-A structural verifier cannot detect the language-level mistake. A reference interpreter can evaluate the same source program using a separate implementation of scope rules. Comparing results makes the discrepancy visible.
+## Distinguishing errors from defects
 
-When the source name is genuinely undefined, the frontend should report the name and its source span. Emitting an arbitrary placeholder value risks hiding the original error.
+An unknown name is a source error. An instruction referring to a nonexistent basic block is usually a compiler defect. Report the former with a source location and a concise description. For the latter, preserve the generated IR and the tool's diagnostic so the compiler can be debugged.
 
-## Diagnosing a scope error
+A practical pipeline checks semantic validity before producing output, then verifies the completed LLVM module. If verification fails, avoid presenting the partially generated module as a successful compilation. When reporting an internal defect, include the source input, compiler version and relevant intermediate representation where available.
 
-Consider a language in which an inner block can shadow a name.
+## Inspecting the example
 
-```text
-let x = 4
-{
-    let x = 9
-    use(x)
-}
-return x
+The example exits with a nonzero status on a handled error and writes its diagnostic to standard error. Successful IR goes to standard output. This separation allows a shell to redirect the IR to a file without mixing diagnostic text into it.
+
+```sh
+python3 examples/expression.py 'x + 3 * y' > expression.ll
+llvm-as expression.ll -o expression.bc
 ```
 
-The inner use refers to 9, and the return refers to 4. A frontend can implement this with a stack of environments. Entering the block pushes a new frame. Lookup searches from the innermost frame outward. Exiting the block removes that frame.
-
-If the compiler overwrites the outer binding instead, the generated function may return 9. LLVM's verifier cannot detect the mistake because the IR may be perfectly well formed. The error is in the relationship between the source and IR.
-
-A diagnostic for an unknown name should identify the source location and the unresolved name. Keep these errors separate from internal compiler failures such as a missing IR value. This distinction helps readers understand whether they need to edit their program or investigate the compiler.
-
-## Locating a frontend defect
-
-Imagine a source language in which function arguments are evaluated from left to right. A function call uses two expressions that each update a counter. The order affects both the returned values and the final counter.
-
-A reference interpreter can define the expected behavior for a small example. The frontend emits one call for the first expression, then the second call, and finally the outer call. Reversing the first two calls may still produce well-formed IR. The verifier checks structural rules and cannot infer the source language's evaluation order.
-
-## Separating diagnostic layers
-
-A source type error should be reported using the source location and the expected and actual types. An internal IR type mismatch usually indicates a defect in the frontend after semantic checking. Preserve source spans through parsing and semantic analysis so errors remain useful.
-
-When investigating a mismatch, compare source interpretation with the emitted IR before optimization. If the initial IR already implements the wrong behavior, later passes may be entirely correct on that input. This boundary narrows the investigation to lowering, name resolution or type conversion.
+The second command requires a compatible LLVM installation. Successful assembly checks the IR's structural validity. Establishing that the compiled function implements the intended source expression requires an additional semantic argument or comparison.
 
 [Course index](README.md)
