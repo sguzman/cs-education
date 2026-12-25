@@ -24,4 +24,30 @@ The diagram assumes both accesses are valid. The exact numeric result depends on
 
 An alias query therefore concerns memory locations and sizes. Proving that two pointer values are unequal is insufficient. Calls introduce another dimension because they may access memory through arguments or other reachable state. A conservative analysis retains the load when it cannot establish the required facts.
 
+## Working through a load elimination
+
+Consider this fragment within a function.
+
+```llvm
+%before = load i32, ptr %p, align 1
+store i32 7, ptr %q, align 1
+%after = load i32, ptr %p, align 1
+```
+
+Replacing after with before requires establishing that the store cannot change the bytes read through p. If p and q identify the same location, after is 7. If they partially overlap, the result can combine old and newly stored bytes. Only a suitable disjointness or value argument permits the replacement.
+
+## Locations and sizes
+
+Alias analysis reasons about locations that include an address and an access size. Imagine p points to byte 0 of an array and q to byte 4. Two four-byte accesses do not overlap. If q points to byte 2, the accesses overlap despite having different addresses.
+
+A conservative analysis can return a possibility of aliasing when it cannot prove disjointness. The optimizer must then retain the load or use another justified strategy. Precision is useful because it enables more transformations, but soundness is essential because a false disjointness claim can produce wrong code.
+
+## Calls and memory state
+
+A call between the loads might modify the location even when no explicit store appears nearby. Function attributes and analysis results can describe memory effects. The optimizer must respect the exact scope of those descriptions.
+
+MemorySSA represents memory definitions and uses in an analysis graph. A memory definition can represent an operation that may modify memory. A memory phi merges possible memory states at a control-flow join. Walking this graph with alias information can identify the relevant clobber for a load.
+
+The graph is an aid to reasoning about memory, not a replacement for the original program's memory semantics. Volatile and atomic operations impose additional constraints that a simple ordinary-load example does not capture.
+
 [Course index](README.md)
