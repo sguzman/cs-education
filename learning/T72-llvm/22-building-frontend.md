@@ -163,6 +163,36 @@ Compare the source interpreter and compiled function on inputs that exercise eac
 
 The runnable expression frontend in chapters 07 and 08 covers straight-line arithmetic. The nested example here shows the additional control-flow state needed to extend that design.
 
+
+## Short-circuit evaluation
+
+Consider a language in which logical and evaluates its right operand only when the left operand is true. If both operands call functions, the order and number of calls are part of the language's behavior.
+
+```llvm
+declare i1 @left()
+declare i1 @right()
+
+define i1 @both() {
+entry:
+  %a = call i1 @left()
+  br i1 %a, label %evaluate, label %join
+evaluate:
+  %b = call i1 @right()
+  br label %join
+join:
+  %result = phi i1 [ false, %entry ], [ %b, %evaluate ]
+  ret i1 %result
+}
+```
+
+When left returns false, control moves directly to join. The phi supplies false without calling right. When left returns true, the evaluate block calls right and its result reaches join.
+
+A frontend that emits both calls in entry and then computes an LLVM and instruction would call right on both paths. The resulting IR could verify successfully while violating the source language's short-circuit rule.
+
+The same lowering strategy extends to an expression on the right that creates its own blocks. After recursively emitting that expression, record the final continuing block and use it as the phi predecessor. If the expression terminates control flow, it contributes no edge to the join.
+
+This example also illustrates a semantic boundary in testing. Comparing only the returned boolean can miss the extra call when right has an observable effect. A source interpreter and compiled execution can instead record the call sequence as well as the result.
+
 ---
 
 **[← Previous](21-pass-manager.md) · [Index](README.md) · [Next →](23-jit-and-linking.md)**
