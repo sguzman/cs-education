@@ -65,6 +65,16 @@ This is a sourced starter shelf, not a chapter-by-chapter reading plan. Each tit
 | B058 | Computer Organization and Design RISC-V Edition, Patterson and Hennessy, 2nd ed. | T64 | Core | Unread | [Elsevier](https://shop.elsevier.com/books/computer-organization-and-design-risc-v-edition/patterson/978-0-12-820331-6) |
 | B059 | Programming in Lua, Roberto Ierusalimschy, 4th ed. | T65 | Core | Unread | [Author's site](https://www.lua.org/pil/) |
 
+| B060 | Theorem Proving in Lean 4, Lean community | T66 | Core | Unread | [Online text](https://lean-lang.org/theorem_proving_in_lean4/) |
+| B061 | Programming Massively Parallel Processors, Hwu, Kirk and El Hajj, 4th ed. | T67, T68 | Core | Unread | [Elsevier](https://shop.elsevier.com/books/programming-massively-parallel-processors/hwu/978-0-323-91231-0) |
+| B062 | Fundamentals of Computer Graphics, 5th ed. | T69, T70 | Core | Unread | [Routledge](https://www.routledge.com/Fundamentals-of-Computer-Graphics/Marschner-Shirley/p/book/9781032122861) |
+| B063 | Physically Based Rendering, Pharr, Jakob and Humphreys, 4th ed. | T69 | Recommended | Unread | [Online text](https://pbr-book.org/4ed/) |
+| B064 | Linux Kernel Development, Robert Love, 3rd ed. | T71 | Recommended | Unread | [Pearson](https://www.pearson.com/en-us/subject-catalog/p/Love-Linux-Kernel-Development-3rd-Edition/P200000000442?view=educator) |
+| webassembly | The Art of WebAssembly, Rick Battagline | T73 | Recommended | Unread | [No Starch Press](https://nostarch.com/art-webassembly/) |
+| B066 | Real-Time Collision Detection, Christer Ericson | T74, T75 | Recommended | Unread | [Elsevier](https://shop.elsevier.com/books/real-time-collision-detection/ericson/978-1-55860-732-3) |
+| computational-geometry | Computational Geometry: Algorithms and Applications, de Berg et al., 3rd ed. | T75 | Core | Unread | [Springer](https://doi.org/10.1007/978-3-540-77974-2) |
+| B068 | Engineering a Compiler, Cooper and Torczon, 3rd ed. | T72 | Recommended | Unread | [Elsevier](https://shop.elsevier.com/books/engineering-a-compiler/cooper/978-0-12-815412-0) |
+
 ## Reading records
 
 For each reading session, record the book ID, chapter or section, date, notes and evidence of exercises in `evidence/`. Mark a book finished only after the intended reading scope is recorded. A reference consultation can remain unread. Record edition changes when relevant.
