@@ -116,6 +116,27 @@ Scalar evolution can describe certain values as recurrences, including an initia
 
 Loop transformations must also respect memory dependencies. Unrolling replicates body operations and reduces branch overhead, but increases code size. Vectorization can combine iterations when the dependence and numerical rules allow it. The fact that two iterations use different indices does not establish independence if their pointers can overlap.
 
+
+## Deriving a trip count
+
+Take a loop with an integer induction variable initialized to 2, incremented by 3 and tested against 12 before each iteration. Assume mathematical integer arithmetic, or a fixed-width representation for which the relevant operations do not overflow.
+
+The body sees 2, 5, 8 and 11. The next value is 14, which fails the test. There are four body executions. For an initial value a, positive step d and strict upper bound b, the count under these assumptions is zero when a is at least b. Otherwise it is the ceiling of (b − a) / d.
+
+The assumptions are part of the derivation. A signed comparison and an unsigned comparison can disagree on the same bits. A wrapping increment can invalidate the monotonicity argument. An early exit from the body can shorten the actual execution. Scalar evolution represents supported recurrences and derives facts only where its reasoning applies.
+
+## Dependences between iterations
+
+Consider a loop assigning `a[i] = a[i - 1] + 1` for increasing i, starting at 1. Iteration i reads the value written by iteration i − 1. With initial a[0] equal to 10, the next values become 11, 12 and 13. Computing all iterations independently from the original array could give different results.
+
+A loop that writes `out[i] = in[i] + 1` can be easier to vectorize when the relevant input and output ranges are disjoint. If out overlaps in, the relationship between iterations may change. A compiler can sometimes use a runtime overlap check and select a safe scalar path when the vectorized path's assumptions do not hold.
+
+## Unrolling and its remainder
+
+For a loop of ten elements and an unroll factor of four, two full groups cover indices 0–3 and 4–7. A remainder handles 8 and 9. The transformed loop must avoid loading indices 10 and 11. For fewer than four elements, the full-group loop may execute zero times.
+
+Unrolling can reduce branch overhead and expose independent operations. It can also increase code size and register pressure. A legality argument establishes that the same required effects occur in the correct order. A cost model then estimates whether the larger body is worthwhile.
+
 ---
 
 **[← Previous](19-alias-analysis.md) · [Index](README.md) · [Next →](21-pass-manager.md)**
