@@ -8,86 +8,122 @@
 
 **Stage** — A · Advanced study
 
-A compiler can emit an object file for later linking or generate machine code while a process is running. Both paths must resolve symbols and respect the target ABI.
+Compilation can produce a relocatable object for a future executable or generate executable code inside a running process. In either case, a function that refers to another definition needs a way to find that definition. Linking establishes those connections under the platform's symbol and relocation rules.
 
-An object file contains code, data, symbol information and relocations. A relocation identifies a location that needs adjustment when the final address of a referenced symbol becomes known.
+## From an external reference to an address
 
-LLVM's ORC infrastructure supports composing JIT compilation and symbol resolution. A host can add modules and look up compiled symbols through its configured layers. The host must use compatible target information and function interfaces.
+Suppose one module defines a function that calls a helper defined in another module. The compiler may know the helper's signature without knowing its final address. An object file can contain a symbol reference and a relocation describing how a linker should adjust the corresponding instruction or data field.
 
-Code lifetime matters. A function pointer becomes invalid when the code it points into is removed. Ownership of JIT resources and the lifetime of callers should therefore be part of the embedding design.
+A relocation includes a location and a target-specific kind. For a PC-relative call, the linker computes a displacement using the target address and the instruction's reference point. The precise arithmetic and range depend on the architecture and object format. A linker may need a stub when the direct displacement cannot represent the target.
 
-## Resolving an external symbol
+```c
+/* helper.c */
+int scale(int x) { return x * 2; }
+```
 
-Suppose generated code calls a function named `scale`. The IR can declare its signature, but the address may not be known when code generation begins. A relocation records a reference that the linker or JIT must resolve.
+```c
+/* main.c */
+extern int scale(int);
+int main(void) { return scale(21) == 42 ? 0 : 1; }
+```
 
-In a JIT, a host might register a symbol implementation and then add a module that refers to it. The host looks up the compiled entry point after materialization. A failed lookup can indicate a missing symbol or an incompatible configuration.
+```sh
+clang -c main.c -o main.o
+clang -c helper.c -o helper.o
+llvm-nm main.o
+llvm-readobj --relocations main.o
+clang main.o helper.o -o program
+./program
+```
 
-The host must keep the code alive while any caller holds its address. Removing a resource tracker while another thread executes the generated function creates a lifetime problem. Symbol resolution and resource ownership are distinct parts of the embedding design.
+In a typical relocatable object, main.o refers to scale without defining it. The helper object supplies the definition. Symbol spelling and relocation details vary by target. A successful link establishes that the required references can be resolved under the linker's rules. It does not prove that both files agree on the function's calling convention or parameter types.
 
-## A JIT call from a host
+## Link-time optimization
 
-Imagine a host that compiles a function taking one integer and returning twice its value. The host constructs a module with a matching target triple and data layout, submits it to a JIT and looks up the function's symbol after compilation.
+Separate compilation usually limits what a compiler can see about other files. Link-time optimization can retain IR until the linker has additional information about definitions, references and visibility. An optimizer may then inline a helper across a former translation-unit boundary or remove an unneeded definition when the linking rules allow it.
 
-The returned address can be called only through a compatible function interface. A mismatch in argument width or calling convention can produce incorrect values even when the generated arithmetic is correct. The host must also retain the JIT resources while the function pointer is in use.
+The linker and optimizer cooperate because symbol visibility and possible replacement affect which transformations are legal. Full LTO and ThinLTO organize the work differently. ThinLTO uses summaries and selective importing to support scalable cross-module optimization. The choice affects build cost and available optimization context.
 
-## Symbol resolution
+## A JIT with ORC
 
-Suppose the generated function calls an external function named scale. Its IR can declare the signature before any address is known. The JIT needs a symbol definition or a resolution mechanism that can find one. A missing symbol is a linking failure. A symbol resolving to an incompatible implementation is a different and potentially harder problem.
+LLVM's ORC infrastructure provides components for compiling, materializing and linking definitions within an execution session. LLJIT supplies a convenient in-process interface. The host creates a JIT, adds a module, requests a symbol and obtains an address after the required materialization succeeds.
 
-ORC organizes compilation and symbol resolution through layers and JIT libraries. Materialization can be deferred until a symbol is requested. This changes when compilation costs and errors become visible.
+The following complete example illustrates the interface used by LLVM 19. It assumes a native in-process target and a compatible LLVM development installation. Build it against the same LLVM installation used by llvm-config.
 
-Resource trackers can group resources for removal. Removal must be coordinated with callers that may still execute generated code. A successful lookup provides an address at that moment. It does not establish an unlimited lifetime for the address.
+```cpp
+#include "llvm/AsmParser/Parser.h"
+#include "llvm/ExecutionEngine/Orc/LLJIT.h"
+#include "llvm/ExecutionEngine/Orc/ThreadSafeModule.h"
+#include "llvm/IR/LLVMContext.h"
+#include "llvm/IR/Module.h"
+#include "llvm/Support/Error.h"
+#include "llvm/Support/SourceMgr.h"
+#include "llvm/Support/TargetSelect.h"
+#include "llvm/Support/raw_ostream.h"
+#include <memory>
 
-## The lifetime of a JIT symbol
+int main() {
+    if (llvm::InitializeNativeTarget() ||
+        llvm::InitializeNativeTargetAsmPrinter()) {
+        llvm::errs() << "Native target initialization failed\\n";
+        return 1;
+    }
 
-A JIT compiles code during execution of a host program. The host creates an execution environment, submits a module and requests a symbol. The symbol's address becomes useful only after the required materialization and linking steps have completed successfully.
+    llvm::ExitOnError exitOnError;
+    auto jit = exitOnError(llvm::orc::LLJITBuilder().create());
+    auto context = std::make_unique<llvm::LLVMContext>();
+    llvm::SMDiagnostic diagnostic;
+    auto module = llvm::parseAssemblyString(R"(
+        define i32 @twice(i32 %x) {
+        entry:
+          %r = add i32 %x, %x
+          ret i32 %r
+        }
+    )", diagnostic, *context);
+    if (!module) {
+        diagnostic.print("jit-demo", llvm::errs());
+        return 1;
+    }
+    module->setDataLayout(jit->getDataLayout());
+    module->setTargetTriple(jit->getTargetTriple().str());
+    exitOnError(jit->addIRModule(
+        llvm::orc::ThreadSafeModule(std::move(module), std::move(context))));
+    auto address = exitOnError(jit->lookup("twice"));
+    auto twice = address.toPtr<int (*)(int)>();
+    llvm::outs() << twice(21) << "\\n";
+}
+```
 
-Consider a module that defines a function `scale` and calls an external function `record`. The generated code may contain a reference to record whose final address is unknown during IR construction. The JIT's symbol resolver must find a compatible definition. If it cannot, materialization can fail even though the IR passed verification.
+```sh
+c++ jit-demo.cpp $(llvm-config --cxxflags) -std=c++17 \\
+  $(llvm-config --ldflags --libs core orcjit native asmparser --system-libs) \\
+  -o jit-demo
+./jit-demo
+```
 
-The host should check each operation's error result. A failed lookup must not be treated as a null function pointer that can safely be called. Once a lookup succeeds, the host must use a function type and calling convention compatible with the generated function.
+On a compatible host with a 32-bit C++ int, the expected output is 42. The example's build has not yet been verified in this repository's environment. LLVM C++ APIs and library packaging can vary by release.
 
-## Ownership across calls
+The context owns LLVM's uniqued IR objects. The module refers to objects in that context, so the thread-safe wrapper takes ownership of both. The JIT receives the module and can defer compilation until the lookup requires the definition. ExitOnError handles failures from the operations returning LLVM errors by reporting the error and terminating the example.
 
-A JIT resource tracker can group resources associated with a set of compiled definitions. Imagine a service replacing a compiled expression while another thread is executing the old version. Removing the old resources immediately can invalidate code that is still running.
+The returned address is converted to a function pointer with the host's compatible signature. That conversion is appropriate for this in-process example. A remote executor requires a different invocation mechanism. The JIT remains alive until after the call, keeping the generated code available.
 
-One design keeps the old compilation alive until all active callers have finished. The host publishes the replacement through a synchronization mechanism and retires the old resources after the relevant callers release their references. The precise mechanism depends on the host's concurrency model.
+## Resolving external symbols
 
-This lifetime problem is separate from IR correctness. A function can have valid IR, correct machine code and a valid symbol address at lookup time while still being unsafe to call after its resources have been removed.
+If the generated function calls a host helper, its IR declaration supplies a signature. The JIT also needs a definition or a configured symbol resolver. A missing definition can cause materialization to fail during lookup. The embedding application must ensure that a resolved address has the expected ABI.
 
-## Linking ahead of time
+An external symbol can be exposed through a definition in a JIT library or through a process symbol generator when the platform makes that symbol available. Dynamic symbol visibility and name mangling matter. C linkage can simplify the naming boundary for C++ helpers, but it does not remove the need to match signatures.
 
-An ordinary object file records symbols and relocations for a later linker. A relocation identifies a location and a target-specific adjustment. The linker can resolve an external reference directly or use an indirection required by the platform's linking model.
+## Resource lifetime
 
-When a symbol fails to resolve, inspect the emitted symbol name, visibility and link inputs. When it resolves but behaves incorrectly, compare the declared interface with the actual definition. A matching name alone cannot establish ABI compatibility.
+An address into generated code is valid only while the corresponding resources remain allocated and executable. ORC resource trackers can group definitions for removal. An application replacing compiled functions must coordinate removal with callers that may still be executing the old code.
 
-## Following a symbol through ORC
+For example, a service can publish a new function while retaining ownership of the old compilation until its active callers finish. A synchronization and ownership scheme must make that guarantee explicit. A successful lookup establishes that the symbol was available at lookup time.
 
-Imagine a host creates a JIT instance, adds a module and requests a function named `evaluate`. The module may contain references to other functions. Symbol lookup can trigger materialization, which includes compilation and resolution of the definitions needed by the requested symbol.
+## Connecting the two paths
 
-A successful lookup returns an address in the relevant execution environment. For an in-process JIT, the host can use a compatible callable interface. A remote executor requires the corresponding execution mechanism; an address in another process is not a local function pointer.
+An object linker and a JIT both resolve references and arrange code and data according to target rules. The JIT additionally manages compilation and executable memory inside an ongoing process. This introduces runtime concerns such as latency, concurrent calls and resource lifetime.
 
-Failure can occur while adding a module, looking up a symbol or materializing dependencies. Preserve the error information at the stage where it occurs. A missing external symbol and an invalid module require different fixes.
-
-## Resource ownership
-
-A resource tracker groups JIT resources so they can be removed together. The host must ensure that no active call or retained pointer can reach removed code. One approach is to hold a shared ownership token for each compiled version. Publishing a new version does not immediately destroy the old one. The old resources are retired after its users release their tokens.
-
-This design requires synchronization around publication and retirement. Merely checking that no calls are active at one instant is insufficient if another thread can obtain the old address immediately afterward. The host's ownership protocol must close that race.
-
-## A relocation in context
-
-An object file can contain a call whose final target address is unknown when the file is emitted. The assembler records a relocation identifying the symbol and the place to adjust. A linker assigns locations and resolves the reference according to the relocation kind and target rules.
-
-For a PC-relative call, the encoded displacement depends on the difference between the target and the instruction's reference point. The exact formula and range depend on the architecture and relocation format. If the target is outside the encodable range, a linker may need a stub or another supported mechanism.
-
-## JIT symbol lifetime
-
-A JIT performs related work during process execution. LLVM's ORC infrastructure supports materializing definitions on demand and resolving symbols through configured lookup rules. The generated function must use the host's compatible target and calling convention before a process can call it through a function pointer.
-
-A function pointer into JIT-owned code remains usable only while the underlying allocation and its dependencies remain valid. Removing a resource tracker or destroying the JIT can invalidate that pointer. Concurrent execution and removal require an explicit lifetime strategy.
-
-External symbols also need a resolution path. A declaration in IR does not automatically make a host function available to the JIT. The embedding program must configure suitable symbol lookup or define the required symbols. Failure to resolve a symbol is a linking problem even when the IR verifies successfully.
-
+The [ORC design documentation](https://llvm.org/docs/ORCv2.html) describes the underlying layers. The example above demonstrates the narrower in-process path, including the ownership and error boundaries that a larger embedding must handle.
 ---
 
 **[← Previous](22-building-frontend.md) · [Index](README.md) · [Next →](24-machine-ir.md)**
