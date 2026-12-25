@@ -1,36 +1,198 @@
-**[LLVM textbook](README.md) / 00 · Prologue — Why study LLVM? / Entry 1 of 35**
+**[LLVM textbook](README.md) / 00 · Prologue — What LLVM is and where it came from / Entry 1 of 35**
 
 **[← Previous](README.md) · [Index](README.md) · [Next →](01-from-source-to-ir.md)**
 
 ---
 
-# 00 · Prologue — Why study LLVM?
+# 00 · Prologue — What LLVM is and where it came from
 
-A program can be correct in the language in which it was written and still run slowly, behave differently after a compiler change, or fail when linked to another component. Understanding the path from source text to machine code makes these events easier to investigate. LLVM gives us a concrete setting in which to study that path.
+A compiler is a system for translating a program into another representation while preserving the behavior required by its language. That description sounds straightforward until we ask what the compiler should know, when it should know it, and which decisions it should postpone. LLVM grew out of an attempt to answer those questions across the lifetime of a program.
 
-LLVM is an infrastructure for building compilers and related program-analysis tools. Its intermediate representation, usually called LLVM IR, is a language for describing computations. Frontends translate source programs into IR. Optimization passes analyze and transform that representation. Backends generate code for particular processors. These components share a representation, so a language implementation can reuse substantial parts of the compilation process.
+Today LLVM names a family of compiler technologies. It includes a low-level intermediate representation, libraries for analyzing and transforming that representation, code generators for many architectures, and tools for building and inspecting compilation pipelines. Other projects in the wider LLVM ecosystem address source-language parsing, linking, debugging and higher-level representations.
 
-## What this course is for
+The distinction between the original research vision and the infrastructure used today is useful. The vision explains the design. The infrastructure gives us concrete mechanisms to study.
 
-This course develops the ability to read LLVM IR, explain how a frontend produces it, reason about optimization legality, interpret target output and investigate compiler failures. These abilities are useful when building a language, examining generated code, working on performance or contributing to compiler infrastructure.
+## What LLVM is
 
-The course begins with values and control flow. It then introduces memory, modules and frontend translation. Optimization chapters explain how analyses justify changes to a program. Backend chapters connect IR to instruction selection, registers and object files. The final chapters address validation, measurement and research.
+At its center is LLVM IR, a typed language for expressing computations. An IR function contains basic blocks. Each block contains instructions and ends with a control-flow instruction such as a branch or return. Instructions can compute values, access memory, call functions or transfer control.
 
-## How to read the course
+LLVM IR is low level enough to describe arithmetic, addresses and memory operations directly. It retains information that would be harder to recover from raw machine instructions, including explicit types and the relationships between definitions and uses. It also has semantic rules governing undefined behavior, poison, memory and control flow. Those rules are part of the language, and optimizers rely on them.
 
-The foundation stage introduces the vocabulary and mechanisms needed to follow a small program. Independent study builds on those mechanisms to implement and investigate compiler components. Advanced study examines semantic constraints and the limits of analyses. Research chapters introduce ways to evaluate a new idea and interpret evidence.
+Consider a small C function.
 
-The stages describe learning scope. Reading a chapter does not automatically establish a proficiency grade. The separate track rubric defines the evidence needed for that judgment.
+```c
+int larger(int a, int b) {
+    return a > b ? a : b;
+}
+```
 
-Examples use small functions so that the reader can follow each value and control-flow edge. Diagrams appear beside the ideas they explain. Tool commands are included where they illuminate the representation, and the text explains the relevant output. External references provide optional depth. The chapters should remain understandable on their own.
+A possible LLVM representation on a target where C int is 32 bits is
 
-## A running example
+```llvm
+define i32 @larger(i32 %a, i32 %b) {
+entry:
+  %greater = icmp sgt i32 %a, %b
+  %result = select i1 %greater, i32 %a, i32 %b
+  ret i32 %result
+}
+```
 
-Imagine a language that evaluates integer expressions. The source expression `x * 2 + 1` looks simple. Its IR can contain a multiplication followed by an addition. An optimizer may replace or combine operations when the semantics permit it. A backend may choose an instruction sequence that looks quite different again.
+The comparison produces one bit. The select chooses a value according to that bit. The return supplies the chosen value to the caller. This representation makes the operation explicit without specifying which hardware register holds each value.
 
-The value of studying the intermediate stages is that each change becomes explainable. We can identify which component made a decision, which facts justified it and which assumptions would make it invalid.
+LLVM can represent the same source computation with branches and a phi instruction. A backend may eventually use a conditional move or a branch, depending on the target and optimization decisions. The source, IR and machine code are different views of the same required behavior.
 
-Begin with [From source to IR](01-from-source-to-ir.md). The [course index](README.md) gives the complete reading order.
+LLVM IR has a human-readable textual form and a binary bitcode form. Both describe LLVM modules. Bitcode can be stored or transmitted for later compilation, while text is convenient for inspection and small experiments. LLVM IR itself is not the instruction set that a typical processor executes.
+
+## A toolchain and a set of libraries
+
+The word LLVM is used in several related ways. In a narrow technical discussion it often means the core libraries and IR. In a broader discussion it can mean the entire project and its associated tools.
+
+| Component | Role |
+| --- | --- |
+| LLVM core | Represents IR and provides analyses, transformations and code generation |
+| Clang | Parses and checks C-family source languages and can generate LLVM IR |
+| llc | Generates target code from LLVM IR |
+| opt | Runs selected IR analysis and transformation passes |
+| lld | Links object files for supported platforms |
+| LLDB | Provides debugging facilities |
+| MLIR | Supports extensible intermediate representations at multiple abstraction levels |
+
+These components can be used together, but their boundaries matter. Clang understands C and C++ language rules. LLVM's optimizer works with the IR it receives. A source-language diagnostic about an undeclared variable belongs primarily to the frontend. An optimization that incorrectly changes a valid IR function belongs to a different part of the investigation.
+
+A language designer can build a frontend that emits LLVM IR, then reuse optimization and code generation facilities. That still leaves substantial language-specific work. The frontend must implement its type rules, evaluation order, runtime representation and any required memory-management or exception behavior. LLVM cannot infer those decisions from a language's syntax alone.
+
+```mermaid
+flowchart TD
+  S["Source language"] --> F["Frontend"]
+  F --> I["LLVM IR"]
+  I --> O["IR optimization"]
+  O --> B["Target backend"]
+  B --> M["Machine code"]
+```
+
+This diagram describes a common path. Real systems can also optimize across module boundaries at link time or compile code during execution. Some frontends use additional intermediate representations before lowering to LLVM IR.
+
+## The problem that motivated LLVM
+
+A traditional ahead-of-time compilation workflow translates source files into object files, links them and runs the resulting program. Separate compilation makes development manageable. Changing one source file need not require recompiling every other file.
+
+That boundary also limits what a compiler can see. When compiling a call to a function defined elsewhere, the compiler may know the function's signature but lack its body. It cannot simply inline the body or analyze all of its effects. Whole-program analysis can expose more information, but repeatedly analyzing a large program can be expensive.
+
+Chris Lattner's 2002 master's thesis, *LLVM: An Infrastructure for Multi-Stage Optimization*, developed a design in which a common representation could support optimization at several stages. Lattner and Vikram Adve's 2004 CGO paper described a framework for analysis and transformation across compilation, linking and execution. The project originated at the University of Illinois.
+
+The central idea was to retain useful program information in a representation that was low level enough to support efficient compilation. Later stages could then use that information when more context became available. The research described opportunities beyond the first source-to-object compilation, including runtime and offline analysis.
+
+This was a research ambition with practical constraints. An optimizer that discovers a slightly faster program after an impractically long compilation may be unsuitable for everyday use. The thesis explicitly considers the tension between extensive interprocedural or profile-guided optimization and compilation cost.
+
+The original design should not be read as a promise that every contemporary LLVM build automatically performs lifelong optimization. Modern applications use particular combinations of ahead-of-time compilation, link-time optimization, JIT compilation and profiling. Each requires a toolchain or runtime that connects the relevant stages.
+
+## A short history
+
+| Period | Development and significance |
+| --- | --- |
+| Early 2000s | LLVM began as a University of Illinois research project investigating multi-stage optimization. |
+| 2002 | Lattner's master's thesis described the design and implementation of the infrastructure. |
+| 2003 | LLVM 1.0 was publicly released, making the implementation available beyond the original research setting. |
+| 2004 | Lattner and Adve published the CGO paper describing the compilation framework and its evaluation. |
+| 2012 | LLVM received the ACM Software System Award, recognizing its impact as a software system. |
+| Subsequent development | The project grew into a collection of compiler, linker, debugger and IR technologies used in research and production. |
+
+The name LLVM originally referred to Low Level Virtual Machine. The project now treats LLVM as its name. Despite the historical wording, LLVM is not a traditional virtual machine with a single required runtime environment. It can participate in a JIT system, and it can also produce native object code for a conventional executable.
+
+Early descriptions differ from current LLVM in important implementation details. For example, modern IR generally uses opaque pointers written as `ptr`, while older materials show pointer types with pointee types. Pass APIs and command-line tools have also evolved. Historical papers explain the motivation and original design. The language reference for the installed release governs the IR we actually write.
+
+## LLVM in programming-language and compiler research
+
+Compiler research studies how to represent programs, establish facts about their behavior and transform them safely. LLVM is important in this setting because it provides a substantial implementation on which researchers can build experiments. A researcher can implement an analysis or transformation and compare it against an existing pipeline using real programs.
+
+Many of the ideas encountered in LLVM predate the project. Static single assignment, or SSA, was developed in earlier compiler research. The 1991 work by Ron Cytron, Jeanne Ferrante, Barry Rosen, Mark Wegman and F. Kenneth Zadeck presented influential methods for constructing SSA and control-dependence structures.
+
+In SSA, each named value has one static definition. A conditional can require a phi instruction to describe which incoming value reaches a join. Because uses refer to explicit definitions, analyses can follow data dependencies without first disentangling repeated assignments to the same source variable.
+
+```llvm
+define i32 @adjust(i1 %condition, i32 %x) {
+entry:
+  br i1 %condition, label %up, label %down
+up:
+  %a = add i32 %x, 1
+  br label %join
+down:
+  %b = sub i32 %x, 1
+  br label %join
+join:
+  %r = phi i32 [ %a, %up ], [ %b, %down ]
+  ret i32 %r
+}
+```
+
+The phi selects the value associated with the predecessor that entered the join. If the condition is true, the result comes from the addition. Otherwise it comes from the subtraction. The instruction exposes a relationship that a compiler would otherwise need to reconstruct from assignments and control flow.
+
+LLVM combines SSA with a low-level instruction set, a type system, memory operations and target-independent analyses. This combination makes it possible to study questions such as whether a computation is redundant, whether a load can move across a store, or whether a loop can be vectorized.
+
+For example, a research proposal might improve alias analysis. The proposed analysis could prove that two memory accesses never overlap in a larger class of programs. That fact might allow a later pass to reuse a load or move a computation outside a loop. The research claim has several parts, including the soundness of the analysis, its cost and the effect on generated programs. Chapters 19, 20 and 30 develop these distinctions.
+
+LLVM also supports research into language implementation. A new language may use LLVM to generate native code while retaining its own frontend and runtime. The infrastructure gives the researcher a practical backend, but it does not establish the correctness of the language's translation. A frontend that implements the wrong evaluation order can produce perfectly valid LLVM IR.
+
+## Why one representation is not enough for every problem
+
+A high-level language can express concepts such as array shapes, tensor operations, ownership or pattern matching. By the time a computation is represented as low-level loads, stores and arithmetic, some of that structure may be difficult to recover.
+
+Consider a matrix multiplication. At a high level, a compiler can see matrices, dimensions and a multiplication operation. It may choose tiling or a specialized implementation using that structure. After lowering to nested loops and address arithmetic, recovering the original operation requires more analysis and may be impossible in the general case.
+
+MLIR addresses this broader representation problem by supporting multiple extensible levels of IR. A dialect can represent operations appropriate to a particular domain or stage. Transformations can progressively lower those operations toward representations suitable for machine code generation.
+
+LLVM IR remains useful near the lower end of such a pipeline. A compiler can preserve high-level structure while it is valuable, then lower toward LLVM IR when the remaining work benefits from its mature code generation infrastructure. Different compiler designs choose different boundaries.
+
+## Static compilation, linking and JIT compilation
+
+In ahead-of-time compilation, a toolchain can generate machine code before the program runs. Object files contain machine code and associated information such as symbols and relocations. A linker resolves references and combines compatible inputs into a program or library.
+
+Link-time optimization can retain IR until linking, when the toolchain has more information about definitions and uses across compilation units. This may enable inlining or removal of unused definitions across former boundaries. The exact opportunities depend on symbol visibility, linkage rules and the chosen LTO mode.
+
+A just-in-time compiler generates code while a process is running. It can use runtime information, but it must also manage compilation latency, symbol resolution and the lifetime of generated code. LLVM's ORC facilities support building such systems. A JIT embedding must still ensure that generated functions use a compatible calling convention and that code remains alive while callers use it.
+
+These modes illustrate the original motivation for multiple compilation stages. They also show why LLVM is infrastructure rather than a complete policy for every language runtime.
+
+## What makes a transformation correct
+
+Optimization is a change of representation. The compiler needs to know that the changed program respects the semantics of the original. For ordinary fixed-width integers, adding zero preserves the bit pattern. Moving a load across a store is more complicated because the store might change the bytes being read.
+
+Some source languages define integer overflow to wrap. Others impose different rules depending on the type and operation. LLVM represents additional promises through flags such as `nsw`. A frontend must only attach a promise when the source contract or a proof justifies it. Incorrect promises can make later transformations unsound.
+
+This is why the course repeatedly distinguishes structural verification from semantic reasoning. The LLVM verifier can detect a value used where its definition is unavailable. It cannot generally prove that a frontend implemented the intended source language or that a custom optimization preserves all defined behaviors.
+
+## Why study LLVM
+
+LLVM offers a concrete way to connect programming-language concepts with executable systems. SSA connects graph theory and data-flow analysis to actual compiler representations. Optimization legality connects language semantics to transformations. Instruction selection and register allocation connect abstract operations to processor constraints.
+
+The material is useful when building a language, reading compiler research, investigating performance or debugging generated code. It also provides a practical setting for studying the cost of an analysis and the evidence needed to evaluate a proposed improvement.
+
+The course does not assume that every reader intends to contribute to LLVM itself. A systems programmer may focus on generated code and ABI boundaries. A language researcher may focus on lowering and semantic preservation. A compiler engineer may follow the full sequence through passes, machine instructions and testing.
+
+## How the course develops
+
+| Stage | Main focus |
+| --- | --- |
+| Foundation | Read IR, follow control flow, understand memory and translate simple expressions |
+| Independent application | Inspect pipelines, reason about legality, implement a pass and read target output |
+| Advanced study | Analyze dominance, poison, aliasing, loops, linking and machine-level behavior |
+| Research | Evaluate research claims and design reproducible compiler experiments |
+
+The chapters use small examples so that individual decisions remain visible. Chapter 07 introduces a runnable expression frontend. Chapter 13 develops a pass plugin. Chapter 33 follows a function through several compilation boundaries.
+
+The stage labels describe the intended scope of study. Reading a chapter does not establish a proficiency grade. The separate [track pathway](../../docs/T72-llvm.md) and [proficiency criteria](../../docs/proficiency/T66-T75.md#t72-llvm) describe the expected knowledge.
+
+## Historical and technical reading
+
+The following sources provide additional context. The explanations above are intended to stand on their own.
+
+- [Chris Lattner, LLVM: An Infrastructure for Multi-Stage Optimization, 2002](https://llvm.org/pubs/2002-12-LattnerMSThesis.html) — the original thesis and its research motivation.
+- [Chris Lattner and Vikram Adve, LLVM: A Compilation Framework for Lifelong Program Analysis & Transformation, 2004](https://llvm.org/pubs/2004-01-30-CGO-LLVM.html) — the framework's design and original evaluation.
+- [LLVM project overview](https://llvm.org/?m=aboutus) — the project's scope and associated components.
+- [LLVM Language Reference](https://llvm.org/docs/LangRef.html) — the precise semantics of current IR.
+- [MLIR rationale](https://mlir.llvm.org/docs/Rationale/Rationale/) — the motivation for representing computations at multiple abstraction levels.
+
+Begin with [From source to LLVM IR](01-from-source-to-ir.md) or browse the [textbook index](README.md).
 
 ---
 
