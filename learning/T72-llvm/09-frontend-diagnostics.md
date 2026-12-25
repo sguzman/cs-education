@@ -56,4 +56,16 @@ If the compiler overwrites the outer binding instead, the generated function may
 
 A diagnostic for an unknown name should identify the source location and the unresolved name. Keep these errors separate from internal compiler failures such as a missing IR value. This distinction helps readers understand whether they need to edit their program or investigate the compiler.
 
+## Locating a frontend defect
+
+Imagine a source language in which function arguments are evaluated from left to right. A function call uses two expressions that each update a counter. The order affects both the returned values and the final counter.
+
+A reference interpreter can define the expected behavior for a small example. The frontend emits one call for the first expression, then the second call, and finally the outer call. Reversing the first two calls may still produce well-formed IR. The verifier checks structural rules and cannot infer the source language's evaluation order.
+
+## Separating diagnostic layers
+
+A source type error should be reported using the source location and the expected and actual types. An internal IR type mismatch usually indicates a defect in the frontend after semantic checking. Preserve source spans through parsing and semantic analysis so errors remain useful.
+
+When investigating a mismatch, compare source interpretation with the emitted IR before optimization. If the initial IR already implements the wrong behavior, later passes may be entirely correct on that input. This boundary narrows the investigation to lowering, name resolution or type conversion.
+
 [Course index](README.md)
