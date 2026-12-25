@@ -68,4 +68,32 @@ The distinction is instruction-specific. Consult the semantics of each instructi
 
 A `freeze` can stabilize an arbitrary value for a dynamic execution. It cannot establish that the arbitrary value equals a source-level result. Correctness arguments must explain why any permitted choice remains acceptable.
 
+## Deferred invalidity
+
+Poison can flow through computations without immediately causing undefined behavior. This matters because a compiler can sometimes move a computation onto a path where its result is never used. The exact instruction rules decide whether this is safe.
+
+```llvm
+define i32 @guarded(i1 %take, i32 %x) {
+entry:
+  %sum = add nsw i32 %x, 1
+  %result = select i1 %take, i32 %sum, i32 0
+  ret i32 %result
+}
+```
+
+For a concrete false condition, select chooses zero even if the unselected sum is poison. For a true condition and the maximum signed input, the addition produces poison and the selected result is poison. A caller that branches on a comparison derived from that result can encounter undefined behavior. A poison return can also violate a return attribute such as noundef.
+
+## Freeze and stability
+
+Freeze converts a poison or undef operand into an arbitrary but fixed value of the type for that dynamic execution of the instruction. All uses of the same frozen result observe the same value. Separate freeze instructions need not choose the same value.
+
+```llvm
+%stable = freeze i32 %possibly_poison
+%equal = icmp eq i32 %stable, %stable
+```
+
+The comparison is true for any concrete value selected by freeze. Freeze does not establish that the selected value equals an intended source value. It is useful when a transformation needs a stable choice and the original semantics permit that choice.
+
+Undef has different semantics from a fixed unknown runtime input. Historically, separate uses of undef can take different values. Do not use it as an ordinary placeholder for a value that must remain consistent. The LLVM language reference defines the precise semantics for the version being used.
+
 [Course index](README.md)
