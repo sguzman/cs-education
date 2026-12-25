@@ -10,4 +10,23 @@ Positive checks establish that expected output appears. Negative checks can esta
 
 A regression test for an optimization should preserve the conditions that made the original case important. When legality depends on an overflow flag or an aliasing relationship, include that condition explicitly.
 
+## A focused FileCheck test
+
+A small transformation can be tested by running a pass on an IR file and checking the resulting text.
+
+```llvm
+; RUN: opt -S -passes=instcombine %s | FileCheck %s
+; CHECK-LABEL: define i32 @identity(
+; CHECK: ret i32 %x
+define i32 @identity(i32 %x) {
+entry:
+  %a = add i32 %x, 0
+  ret i32 %a
+}
+```
+
+The label limits the relevant region to the named function. The return check captures the intended simplification. Such a test guards an output property. It does not prove every transformation performed by the pass is correct.
+
+A separate case can preserve a condition under which a rewrite must not occur. Tests of that kind are particularly useful for overflow flags and memory effects.
+
 [Course index](README.md)
