@@ -1,0 +1,34 @@
+# 10 · Passes and pipelines
+
+**Stage** — B · Independent application
+
+LLVM organizes many transformations as passes. A pass examines an IR unit, such as a function or module, and may modify it. Analysis passes compute information that transformations can use.
+
+## Why a pipeline matters
+
+A pass can expose opportunities for a later pass. Promoting a local stack slot to SSA values may reveal a constant expression. Folding that expression may make a branch unreachable. Removing the unreachable block may simplify a phi.
+
+```mermaid
+flowchart LR
+  A["Promote local storage"] --> B["Fold constants"]
+  B --> C["Simplify branches"]
+  C --> D["Remove dead code"]
+```
+
+This is a conceptual sequence. Real LLVM pipelines vary with optimization level, target and version. Some passes combine several of these operations.
+
+## Inspecting a pipeline
+
+The `opt` tool accepts a pass pipeline. Given a module in `input.ll`, a command can request instruction combining.
+
+```sh
+opt -S -passes=instcombine input.ll -o output.ll
+```
+
+The output is textual IR. Compare definitions and uses in the two files. A change in names alone carries little meaning. A change in control flow or memory effects deserves closer inspection.
+
+## Analysis preservation
+
+An analysis result is valid for a particular IR state. If a pass changes the control-flow graph, a cached dominator tree may no longer describe the function. A transformation must update the analysis or report that it is invalidated.
+
+[Course index](README.md)
