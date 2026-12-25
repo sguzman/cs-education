@@ -33,4 +33,25 @@ If the removed block previously reached a join, the join's phi entries must be u
 
 Constant folding thus creates opportunities for graph simplification. The final result may be a direct return even though the original function contained several blocks.
 
+## A complete constant example
+
+```llvm
+define i32 @folded() {
+entry:
+  %x = add i32 4, 5
+  %condition = icmp sgt i32 %x, 6
+  br i1 %condition, label %yes, label %no
+yes:
+  ret i32 %x
+no:
+  ret i32 0
+}
+```
+
+The addition yields 9. Substituting 9 into the comparison gives true. The branch therefore always enters yes, and no becomes unreachable. The function can return 9 directly.
+
+The reasoning proceeds through three distinct facts. The operands are constants. The comparison has a fixed result. The other block cannot be reached from entry. Each fact enables a different kind of simplification.
+
+If the addition were replaced by a call with unknown effects, the same reasoning would not justify removing the call. Even a known return value does not imply that evaluating the call has no observable effect.
+
 [Course index](README.md)
