@@ -54,4 +54,4 @@ Begin with the [prologue](00-prologue.md) for the purpose and reading sequence. 
 
 [Track pathway](../../docs/T72-llvm.md) · [Proficiency criteria](../../docs/proficiency/T66-T75.md#t72-llvm)
 
-The later chapters introduce advanced and research topics. Their depth varies, and further exposition is needed before treating the course as a complete textbook. No exercises or answer keys are included as separate assessment materials.
+The course remains under development. The [verification record](verification.md) describes the checks performed and the remaining editorial and toolchain work. No exercises or answer keys are included as separate assessment materials.
