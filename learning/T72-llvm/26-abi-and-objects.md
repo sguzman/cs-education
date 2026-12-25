@@ -28,4 +28,29 @@ Object files provide another boundary. A call to an external function may initia
 
 When diagnosing a mismatch, compare the target triples and calling conventions first. Then inspect caller and callee assembly, stack alignment and preserved registers. Finally inspect the symbol and relocation records. This separates a wrong interface from a symbol that was never resolved.
 
+## Tracing an object-file reference
+
+Suppose a function calls an external function named transform. The compiler can generate the caller before the linker knows the final address of transform. The object file contains a symbol reference and a relocation describing how to resolve it.
+
+A relocation is more specific than a missing address. Its kind describes how the target encodes the reference and what calculation the linker must perform. A PC-relative call, for example, may encode a displacement relative to an instruction position. The linker must account for the target's encoding and range constraints.
+
+On an ELF-based system, tools such as readelf and objdump can expose the symbol table and relocations. The exact output depends on the object format and target.
+
+```sh
+clang -c caller.c -o caller.o
+readelf -s caller.o
+readelf -r caller.o
+objdump -dr caller.o
+```
+
+The symbol table can show an undefined external symbol. The relocation table identifies references that require resolution. Disassembly with relocation information connects a machine instruction to the referenced symbol.
+
+## Calling conventions
+
+For ordinary integer arguments, System V AMD64 and Windows x64 use different register conventions. A function compiled for one convention cannot be called using the other merely because both run on x86-64 hardware.
+
+Aggregate arguments make the interface more involved. A platform ABI can classify a structure's fields and choose registers or an indirect representation. LLVM parameter attributes can communicate parts of this lowering. A frontend must follow the ABI used by the surrounding code.
+
+When investigating an interface failure, compare the target triple, function declaration, parameter attributes and generated caller and callee. Check stack alignment and preserved registers. A successful link establishes symbol resolution; it does not establish that the caller and callee agree on their contract.
+
 [Course index](README.md)
