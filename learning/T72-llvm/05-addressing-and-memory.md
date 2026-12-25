@@ -35,4 +35,23 @@ For a struct, field offsets can include padding. GEP uses the structure's layout
 
 If a later store changes those bytes, a second load may produce a different value. Reusing the first load is legal only when the compiler can establish the relevant memory conditions.
 
+## Following a pointer through a store
+
+The following function makes the distinction between an address and its contents visible.
+
+```llvm
+define i32 @update_second(ptr %base) {
+entry:
+  %second = getelementptr i32, ptr %base, i64 1
+  %old = load i32, ptr %second, align 4
+  %new = add i32 %old, 5
+  store i32 %new, ptr %second, align 4
+  ret i32 %old
+}
+```
+
+Assume base points to an aligned array containing 4, 10 and 20. GEP identifies the second element. The load reads 10, the addition computes 15, and the store changes the array to 4, 15 and 20. The return still produces 10 because it refers to the earlier SSA value.
+
+The alignment annotation is a promise about the address. If the address is not aligned as claimed, the access can have undefined behavior. A frontend must derive alignment from the source language and address computation rather than copying a convenient number into every load.
+
 [Course index](README.md)
