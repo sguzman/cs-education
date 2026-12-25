@@ -41,4 +41,26 @@ Instruction selection chooses target operations for these nodes. A target may su
 
 Scheduling seeks a legal order that uses available execution resources well. Moving a load earlier may hide latency, but it can also keep its result live for longer and increase register pressure. The allocator may then need to spill another value. This interaction explains why locally attractive scheduling choices can have costs later.
 
+## Following instruction selection
+
+Suppose the IR computes the address of an element, loads it and adds a second integer.
+
+```llvm
+%p = getelementptr i32, ptr %base, i64 %index
+%v = load i32, ptr %p, align 4
+%r = add i32 %v, %extra
+```
+
+For a target with four-byte i32 elements, the address calculation scales the index by four. On x86-64, a load can often encode a base and scaled index in its memory operand. An arithmetic instruction may also accept a memory operand. AArch64 has different addressing and instruction constraints. The selector chooses among legal target patterns.
+
+The IR's three instructions do not imply three machine instructions. A pattern may cover several IR operations. Conversely, one IR operation may need several machine instructions when the target lacks a direct operation of the required width.
+
+## Scheduling and pressure
+
+Imagine two independent loads feeding an addition. Issuing both loads early can allow their latency to overlap. Their results must then remain live until the addition. If many such values are live at once, register pressure increases.
+
+A scheduler must respect data dependencies and relevant memory ordering. Two loads can often be reordered, but a load and a possibly overlapping store require more reasoning. Calls, volatile operations and atomic ordering can constrain the schedule further.
+
+A target scheduling model estimates latency and resource use. It cannot know every runtime condition, such as whether a particular load misses in cache. Compare alternative schedules using the same processor, workload and measurement method. Instruction count alone is a weak proxy for execution time.
+
 [Course index](README.md)
