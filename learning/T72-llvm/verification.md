@@ -22,7 +22,7 @@ The worked examples provide a basis for guided study and independent implementat
 
 ## IR verification
 
-The complete LLVM IR function listings were parsed and verified using the LLVM 19.1 shared library. In the latest check, 59 listings passed. The first listing in chapter 03 failed dominance verification as intended and is explicitly presented as invalid IR. The separate pass fixture also passed structural verification.
+The complete LLVM IR function listings were parsed and verified using the LLVM 19.1 shared library. In the latest check, 56 complete function listings passed. The first listing in chapter 03 failed dominance verification as intended and is explicitly presented as invalid IR. The separate pass fixture also passed structural verification.
 
 This check covers isolated IR structure. It does not establish semantic equivalence, validate illustrative assembly or exercise shell commands. Instruction-only fragments were excluded.
 
@@ -33,6 +33,12 @@ The Python expression compiler was previously run with `x + 3 * y`, `x + )` and 
 ## Repository checks
 
 The repository's `python3 scripts/check.py` passed on a local snapshot of the Markdown files and file paths. It checked local Markdown links and 69 catalog IDs.
+
+## Target lab and pass measurement
+
+LLVM 19.1's shared library emitted the assembly and MIR snapshots in [the target lab](examples/target-lab/README.md). The indexed function was emitted for x86-64 and AArch64. The call example was captured after instruction selection and after virtual-register rewriting. These outputs were generated locally, then inspected against the chapter explanations.
+
+The lab's pass benchmark ran on 500 generated functions. Seven paired observations followed warm-ups. The verifier-only pipeline retained 500 add-zero patterns and InstCombine followed by verification retained zero. The recorded median pass times were 0.357 ms and 4.913 ms respectively. The [raw observations](examples/target-lab/bench.json) preserve the individual times. This measures one process and does not establish runtime or whole-compilation performance.
 
 ## Toolchain verification still outstanding
 

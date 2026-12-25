@@ -4,52 +4,35 @@
 
 ---
 
-# 30 · Evaluating optimization performance
+# 30 · Performance evaluation
 
-**Stage** — A · Advanced study
+**Stage** — R · Research literacy
 
-A compiler optimization has several possible costs and benefits. It may change execution time, code size, memory use and compilation time. A result in one dimension does not establish an improvement in the others.
+An optimization claim has a subject, a comparison and a measurement. A pass can reduce instruction count while increasing compilation time or leaving execution time unchanged. Before collecting numbers, identify the workload, target, baseline pipeline and outcome. A useful claim says which of these changed and which remained fixed.
 
-## Establish the comparison
+## Choose the quantity
 
-Suppose a pass rewrites a repeated arithmetic expression. Build two compilers from the same revision, with the candidate differing only in the enabled pass. Record the target triple, CPU features, optimization pipeline and command lines. Check correctness before comparing speed.
+Compiler throughput measures completed work per unit time. Compile latency measures elapsed time for one compilation. Generated-program runtime measures execution of the output. Memory use can mean peak resident set size or allocation volume, which answer different questions. Record each quantity separately and state where its measurement begins and ends.
 
-Inspect the emitted machine code. The baseline may already perform the same simplification in a later pass. In that case, a reduction in intermediate IR does not establish a change in executed instructions.
+For a fixed workload, speedup is baseline time divided by candidate time. If a program takes 120 ms before a change and 100 ms afterward, the speedup is 1.2× and elapsed time falls by 16.7%. A 20% increase in throughput and a 16.7% decrease in time describe the same idealized comparison. Across workloads, report individual results as well as a summary. The geometric mean of positive speedup ratios gives each workload equal weight on a logarithmic scale. It does not predict total time for a workload mix unless the weighting matches that mix.
 
-## Measuring execution
+## Design a comparison
 
-Choose inputs that represent the intended workload. A small hot loop can reveal a local dependency effect, while a full application can expose instruction-cache and allocation effects. Record the input sizes and distribution. Keep setup outside the timed region when measuring the computation itself, and ensure the result is used so the compiler cannot eliminate the work.
+Hold the compiler revision, target, optimization flags, input and machine configuration fixed except for the intended change. Record whether caches are warm, whether linking is included and whether the process runs concurrently with other work. Randomize or alternate baseline and candidate order to reduce drift. Repeat across independent process launches when startup or machine state matters.
 
-Repeat runs under comparable conditions. Record raw samples and the order of runs. Alternating baseline and candidate can reduce the influence of gradual temperature or background-load changes. On shared systems, variation can remain substantial.
+A paired experiment records a baseline and candidate observation close together. The ratio within each pair can help reveal drift, although pairing cannot remove all noise. Inspect the distribution, including outliers. Many iterations inside one process do not establish variation between machines or builds. Report the number of independent runs and avoid treating a small median difference as proof of a general improvement.
 
-For illustration, suppose five baseline runs take 100, 102, 99, 101 and 100 milliseconds. Candidate runs take 97, 99, 98, 100 and 98 milliseconds. The medians are 100 and 98 milliseconds. The ratio of baseline to candidate median is about 1.020, corresponding to a 2 percent reduction in median elapsed time. These numbers are hypothetical and do not establish statistical significance.
+## Separate mechanism from outcome
 
-The ranges overlap. A small sample gives limited evidence about variation, and systematic differences in run conditions can dominate a small effect. Collect more appropriately paired measurements before making a strong claim.
+Suppose InstCombine removes an addition by zero. An IR comparison establishes that the transformation occurred. It cannot establish that a whole application runs faster. The backend may already eliminate the addition, and another bottleneck may dominate. To measure runtime, compile both variants to the same target, verify equivalent behavior, run representative inputs and measure the resulting executables under comparable conditions.
 
-## Aggregating workloads
+A compiler-time experiment has a different boundary. The [research experiment](32-research-experiment.md) times an LLVM pass pipeline on synthetic IR. Its result describes pass execution on that input and machine. The experiment records IR changes separately and makes no claim about application runtime.
 
-A ratio is useful when benchmarks have different absolute durations. For each benchmark, divide baseline time by candidate time. Ratios above one indicate faster candidate execution. The geometric mean of positive ratios is a common summary because it treats reciprocal changes symmetrically.
+## Interpret limitations
 
-For example, ratios of 2 and 0.5 have a geometric mean of 1. The arithmetic mean is 1.25 and can misleadingly suggest a net gain. Even the geometric mean hides the individual regression, so retain per-workload results.
+A microbenchmark is useful when it isolates a mechanism. A representative suite reveals whether that mechanism matters across programs. Keep unsuccessful cases in the report. Record target CPU settings, LLVM version, input construction and raw observations so another reader can repeat the comparison. When a result changes across machines or workloads, describe that dependence as part of the finding.
 
-## Investigating a mechanism
-
-A rewrite that shortens a dependency chain can improve throughput when that chain limits execution. A rewrite that increases live values can instead cause spills. Inspect the target instructions and, where available, relevant hardware counters. Interpret counters in the context of the workload and processor.
-
-Measure compilation time and output size separately. A costly analysis may improve runtime for a long-running application while being unsuitable for an interactive compiler. Report the tradeoff and the measurement conditions.
-
-
-## Designing a measurement record
-
-A useful run record identifies the compiler revision, target triple, CPU features, optimization pipeline, input revision and measurement unit. Record each repetition separately. Keep failures and timeouts in the record so that a missing result cannot silently become a favorable average.
-
-For paired runs, compare baseline and candidate under similar conditions. If a background process slows both runs in one pair, the pair can still contain useful information. Alternating which configuration runs first reduces a systematic order effect. Pairing does not eliminate thermal or cache effects, so record the run order as well.
-
-Suppose two workloads have baseline times of 100 ms and 1,000 ms, and candidate times of 90 ms and 1,050 ms. These are illustrative values. The first workload improves by 10 percent in elapsed time. The second becomes 5 percent slower. Summing times gives 1,100 ms against 1,140 ms, a slowdown for that particular combined workload.
-
-The geometric mean of the speed ratios answers a different question. The ratios are 100/90 and 1000/1050. Their geometric mean is approximately 1.029. This equally weighted summary favors the candidate even though the total time increased. The difference comes from the weighting and the question being asked.
-
-Report the individual results alongside any aggregate. Choose a weighting scheme that reflects the intended use and explain it. A compiler used in an interactive editor may care strongly about latency on small files, while an overnight build may be dominated by a few large compilation units.
+LLVM's [benchmarking guidance](https://llvm.org/docs/Benchmarking.html) discusses sources of noise and measurement discipline.
 
 ---
 

@@ -1,0 +1,111 @@
+{
+  "functions": 500,
+  "pipelines": {
+    "baseline": "verify",
+    "candidate": "function(instcombine),verify"
+  },
+  "runs": [
+    {
+      "pair": 0,
+      "position": 0,
+      "config": "candidate",
+      "pass_ms": 10.131261,
+      "remaining_add_zero": 0
+    },
+    {
+      "pair": 0,
+      "position": 1,
+      "config": "baseline",
+      "pass_ms": 0.370291,
+      "remaining_add_zero": 500
+    },
+    {
+      "pair": 1,
+      "position": 0,
+      "config": "candidate",
+      "pass_ms": 7.073015,
+      "remaining_add_zero": 0
+    },
+    {
+      "pair": 1,
+      "position": 1,
+      "config": "baseline",
+      "pass_ms": 0.290081,
+      "remaining_add_zero": 500
+    },
+    {
+      "pair": 2,
+      "position": 0,
+      "config": "baseline",
+      "pass_ms": 0.35663,
+      "remaining_add_zero": 500
+    },
+    {
+      "pair": 2,
+      "position": 1,
+      "config": "candidate",
+      "pass_ms": 4.913425,
+      "remaining_add_zero": 0
+    },
+    {
+      "pair": 3,
+      "position": 0,
+      "config": "candidate",
+      "pass_ms": 4.221305,
+      "remaining_add_zero": 0
+    },
+    {
+      "pair": 3,
+      "position": 1,
+      "config": "baseline",
+      "pass_ms": 0.388147,
+      "remaining_add_zero": 500
+    },
+    {
+      "pair": 4,
+      "position": 0,
+      "config": "candidate",
+      "pass_ms": 6.622424,
+      "remaining_add_zero": 0
+    },
+    {
+      "pair": 4,
+      "position": 1,
+      "config": "baseline",
+      "pass_ms": 0.34286,
+      "remaining_add_zero": 500
+    },
+    {
+      "pair": 5,
+      "position": 0,
+      "config": "candidate",
+      "pass_ms": 4.393532,
+      "remaining_add_zero": 0
+    },
+    {
+      "pair": 5,
+      "position": 1,
+      "config": "baseline",
+      "pass_ms": 0.27558,
+      "remaining_add_zero": 500
+    },
+    {
+      "pair": 6,
+      "position": 0,
+      "config": "candidate",
+      "pass_ms": 3.831946,
+      "remaining_add_zero": 0
+    },
+    {
+      "pair": 6,
+      "position": 1,
+      "config": "baseline",
+      "pass_ms": 0.409268,
+      "remaining_add_zero": 500
+    }
+  ],
+  "median_pass_ms": {
+    "baseline": 0.35663,
+    "candidate": 4.913425
+  }
+}

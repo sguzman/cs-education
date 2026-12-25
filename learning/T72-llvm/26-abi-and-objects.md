@@ -4,72 +4,64 @@
 
 ---
 
-# 26 · ABI and object emission
+# 26 · Application binary interfaces and object files
 
 **Stage** — A · Advanced study
 
-An application binary interface, or ABI, specifies how separately compiled components exchange values and control. It covers argument and return placement, register preservation, stack alignment and aspects of data representation. Object formats describe how code, data, symbols and relocation records are stored for linking.
+An instruction set defines what instructions do. An application binary interface (ABI) defines agreements that let independently compiled code cooperate. These include argument passing, return values, stack alignment, preserved registers, and the representation of externally visible objects. An object file carries code and data together with symbols and relocation records that a linker can use to connect separately compiled units.
 
-## A call across two files
+## Follow an aggregate across a boundary
 
-Consider a caller and a separately compiled helper.
+Consider this C interface on two 64-bit platforms.
 
 ```c
-/* caller.c */
-extern int transform(int);
-int combine(int x) {
-    return transform(x) + x;
+#include <stdint.h>
+
+struct Pair {
+    uint64_t first;
+    uint64_t second;
+};
+
+struct Pair make_pair(uint64_t a, uint64_t b) {
+    return (struct Pair){a, b};
 }
 ```
 
-```c
-/* callee.c */
-int transform(int x) {
-    return x * 2;
-}
-```
+Under the System V AMD64 ABI, this ordinary two-eightbyte integer aggregate is classified into two INTEGER components. The arguments arrive in RDI and RSI, and the result is returned in RAX and RDX. Under the Microsoft x64 ABI, this 16-byte aggregate is returned through caller-provided storage. The caller passes its address as a hidden first argument in RCX. The visible arguments move to RDX and R8, and the callee returns the storage address in RAX.
 
-On System V AMD64, the first ordinary integer argument is passed in the RDI register family and an int result is returned in EAX. The call to transform can overwrite caller-saved registers. Since combine needs x after the call, it must preserve x in a suitable location.
+The source signature alone therefore does not tell you the machine signature. A frontend must apply the platform ABI before emitting LLVM IR. On the indirect-return path, LLVM IR commonly represents the return storage with a pointer parameter marked `sret`. The exact attributes and types depend on the frontend and target. The backend then implements the lowered calling convention.
 
-A compiler can use a callee-saved register and restore its original value before returning. It can also use a stack slot. The choice depends on the target and allocation decisions. The stack must satisfy the ABI's alignment rules at the call boundary.
+| Interface | System V AMD64 | Microsoft x64 |
+| --- | --- | --- |
+| First visible argument | RDI | RDX |
+| Second visible argument | RSI | R8 |
+| Result | RAX and RDX | Memory addressed by RCX, address returned in RAX |
 
-Windows x64 begins ordinary integer arguments in RCX and RDX, while System V AMD64 begins in RDI and RSI. Both conventions run on x86-64 hardware. Agreement on the processor alone is insufficient for interoperability.
+Classification depends on the aggregate's fields and layout. For example, a simple struct containing a double followed by a uint64_t can use SSE and INTEGER classes under System V AMD64. Its result can occupy XMM0 and RAX. Unaligned fields and C++ object semantics can change the decision. Consult the ABI for the actual target and source-language rules.
 
-## Inspecting the object
+## What the object file leaves unresolved
 
-On an ELF system with Clang and the indicated tools, compile the files independently.
+Suppose a call instruction begins at address 0x1000 and occupies five bytes. If its destination is 0x1100, the signed displacement relative to the next instruction is 0x1100 − 0x1005 = 0xFB. At compilation time the destination may be unknown. An object writer records a relocation so the linker can fill in the field once placement is known.
+
+For ELF, relocation formulas depend on the relocation type. A PC-relative relocation may use S + A − P, where S is the symbol address, A the addend and P the relocation field address. The addend can account for the difference between P and the next instruction address. A PLT-relative relocation can instead refer to the procedure linkage table entry. The linker may also reject an out-of-range displacement or use a target-specific mechanism when available.
+
+## Read the boundary
+
+With a Clang toolchain, compile the example separately for the two targets and inspect both emitted IR and assembly. Cross-target compilation may require a target sysroot for system headers. A freestanding variant can use unsigned long long on these particular targets after checking its width.
 
 ```sh
-clang -O2 -c caller.c -o caller.o
-clang -O2 -c callee.c -o callee.o
-readelf -s caller.o
-readelf -r caller.o
-objdump -dr caller.o
+clang -target x86_64-unknown-linux-gnu -O1 -S -emit-llvm pair.c -o sysv.ll
+clang -target x86_64-pc-windows-msvc -O1 -S -emit-llvm pair.c -o win64.ll
+clang -target x86_64-unknown-linux-gnu -O1 -c pair.c -o pair.o
+llvm-readobj --symbols --relocations pair.o
 ```
 
-The symbol table may list transform as undefined in caller.o. That means the object refers to a definition supplied elsewhere. The relocation record identifies a location requiring resolution and the target-specific operation used to resolve it. Disassembly with relocations connects that record to an instruction.
+A function returning only its two inputs may need no external relocation. Add a separate externally declared function and call it to observe a reference that the linker must resolve. Compare the symbol table with the relocation entries to distinguish a definition from a reference.
 
-A relocatable object can be useful before the final address is known. The linker assigns or resolves addresses according to its output format and linking rules. Shared libraries and position-independent code may introduce indirection through platform-specific structures.
+## Further reading
 
-## A displacement calculation
+The [System V AMD64 ABI](https://gitlab.com/x86-psABIs/x86-64-ABI) specifies classification and relocations. Microsoft documents the [x64 calling convention](https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention) and [software conventions](https://learn.microsoft.com/en-us/cpp/build/x64-software-conventions). LLVM's [language reference](https://llvm.org/docs/LangRef.html) defines the IR attributes.
 
-An x86 near relative call can encode a signed 32-bit displacement relative to the instruction following the call. Suppose that next instruction is at address 0x1005 and the chosen call target is at 0x1100. The displacement is 0x1100 − 0x1005 = 0xFB.
-
-A relocation carries the information needed to compute the encoded reference. In ELF, the exact expression depends on the relocation kind and its addend. A reference through a procedure linkage table can use a different target from a direct symbol reference. The linker must also respect the displacement's representable range.
-
-## Aggregate interfaces
-
-A structure can be classified into register-sized pieces or passed indirectly, depending on the ABI and layout. A function returning a large structure may receive a hidden pointer to caller-provided storage. LLVM parameter attributes such as sret can express parts of this lowered interface.
-
-Consider a caller compiled with a declaration returning an integer and a callee compiled to return a structure through a hidden pointer. A linker that resolves the symbol name may still leave the call incorrect. The two sides disagree about which registers contain which arguments.
-
-## Diagnosing a mismatch
-
-Compare target triples, data layouts, calling conventions and relevant parameter attributes. Inspect both sides of the call. Then inspect symbol and relocation records to determine whether the reference resolves to the intended definition.
-
-The target triple identifies a target environment. Data layout governs representation properties such as sizes and alignments. Calling conventions govern the call interface. These properties interact, but none alone establishes the full ABI contract.
-
-For a source-language interface, a frontend must also follow the platform's rules for aggregate classification and type conversion. The [LLVM language reference](https://llvm.org/docs/LangRef.html) describes IR attributes, while the target ABI specification determines the platform's calling rules.
 ---
 
 **[← Previous](25-register-allocation.md) · [Index](README.md) · [Next →](27-regression-testing.md)**

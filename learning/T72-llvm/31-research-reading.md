@@ -6,57 +6,37 @@
 
 # 31 · Reading LLVM research
 
-**Stage** — Research
+**Stage** — R · Research literacy
 
-A compiler paper presents an argument about a representation, an analysis or a transformation. Understanding the argument requires following both the mechanism and the evidence. A compelling result in a table can answer a narrower question than the surrounding prose suggests.
+A research paper describes a problem, a proposed mechanism and evidence for a claim. Reading compiler research means keeping these three things separate. A mechanism can be elegant while its measured benefit depends on a particular workload. A historical result can remain influential even when the implementation and hardware have changed.
 
-## Read a historical LLVM paper
+## Start with the problem
 
-Chris Lattner and Vikram Adve's 2004 paper, [LLVM: A Compilation Framework for Lifelong Program Analysis & Transformation](https://llvm.org/pubs/2004-01-30-CGO-LLVM.pdf), is a useful case. It proposes a low-level representation retaining information useful for transformations at several stages of a program's lifetime.
+The 2004 paper [LLVM: A Compilation Framework for Lifelong Program Analysis & Transformation](https://llvm.org/pubs/2004-01-30-CGO-LLVM.pdf) presents a framework for analysis and transformation across a program's lifetime. Its intermediate representation makes program structure available to transformations at different stages. The paper belongs to an era when researchers were exploring how to retain useful program information beyond conventional source compilation.
 
-Read the introduction as a statement of the problem. Separate compilation makes builds practical, but limits the information available across module boundaries. Link-time or runtime work can exploit information unavailable during initial compilation. The paper's design goal is to make useful analysis and transformation feasible at those later stages.
+Read its representation and architecture descriptions before comparing them with today's [language reference](https://llvm.org/docs/LangRef.html). The paper explains design goals and historical choices. The current reference defines current IR semantics. A feature described in one may have evolved substantially in the other.
 
-The authors discuss three kinds of evidence. They examine representation size and retained type information, measure compiler performance on interprocedural problems and describe applications of the representation. Each kind of evidence addresses a different part of the proposal.
+## Follow one mechanism through ThinLTO
 
-## Interpreting a measurement
+[ThinLTO: Scalable and Incremental LTO](https://research.google/pubs/thinlto-scalable-and-incremental-lto/) addresses the cost of whole-program optimization. A compiler can optimize a translation unit independently, but cross-module opportunities require information about definitions elsewhere. Combining all IR into one large optimization unit can impose substantial memory and time costs.
 
-Table 1 reports loads and stores for which the authors' analysis could establish reliable type information in the C programs from SPEC CPU2000. The reported average across programs is about 68 percent.
+ThinLTO records summaries of modules. A whole-program analysis phase uses the combined summaries to plan decisions such as importing definitions. Parallel backend jobs then load their own modules and selected imported definitions and perform optimization and code generation. The [LLVM ThinLTO documentation](https://llvm.org/docs/ThinLTO.html) describes the implementation workflow.
 
-| Benchmark | Typed accesses | Untyped accesses | Typed percentage |
-| --- | ---: | ---: | ---: |
-| 164.gzip | 1,654 | 61 | 96.4% |
-| 176.gcc | 25,747 | 33,179 | 43.7% |
-| 177.mesa | 2,811 | 19,668 | 12.5% |
-| 179.art | 572 | 0 | 100.0% |
+Consider modules A and B. A calls a small function defined in B. A summary can identify that call and describe properties of B's definition. The global planning step may choose to import the definition into A. The backend optimizing A can then consider inlining it. The import is a decision, and the eventual inlining still depends on optimization legality and profitability.
 
-The rows above are selected from the paper's table. For gzip, divide 1,654 by the sum of 1,654 and 61. The result is approximately 96.4 percent. The calculation concerns static accesses in the analysis. It does not say that 96.4 percent of all memory operations executed at runtime have that property.
+A cache adds another dependency. If A's output depends on an imported definition from B, a change to that definition can invalidate the cached result for A. A change to an unrelated module may leave A's result reusable, provided all relevant inputs and decisions remain unchanged. This is why incremental compilation requires careful dependency tracking.
 
-The variation matters. A high percentage for gzip does not establish the same precision for mesa. The authors discuss custom allocators, inconsistent use of structure types and limitations of their analysis as reasons information can be lost.
+## Read the evidence
 
-The result supports a claim about information available to that analysis on those programs. It does not establish that modern LLVM recovers the same percentage, or that a particular optimization speeds up by 68 percent. Those would require different experiments.
+Identify the comparison configuration, workload suite, hardware and measured quantities. A claim about link time does not establish an improvement in runtime. A peak-memory result can depend on how many backend jobs run concurrently. A cold-cache build and an incremental rebuild answer different questions.
 
-## Examine the mechanism
+When a paper reports an aggregate, inspect individual workloads and the definition of the aggregate. A geometric mean gives equal weight to ratios on a log scale. A production build may instead be dominated by a small number of large targets. The right interpretation depends on the intended deployment.
 
-The paper discusses using type information and interprocedural analysis to reason about memory. To evaluate such a technique, identify the abstract representation of objects, how pointer operations update it and how information is combined across calls.
+## Connect the result to implementation
 
-For example, suppose a function receives two pointers and writes through one. An analysis that proves the pointers refer to disjoint objects can justify retaining a previously loaded value through the other. If the analysis cannot establish disjointness, a conservative answer must leave the potential dependence in place.
+Separate the paper's algorithm from details in a current release. Import heuristics, cache keys and pipeline defaults can change. Use the current documentation and source when reproducing implementation behavior, and record the revision. If the original experiment cannot be reproduced, state which parts of the claim are supported by the paper and which have been checked independently.
 
-This example illustrates the kind of reasoning involved. It does not reproduce the paper's full algorithm. A careful reading follows the authors' actual rules, including how they handle casts, allocation and unknown calls.
-
-## Distinguish historical and current semantics
-
-The 2004 paper describes an earlier LLVM design. Contemporary IR and analyses have evolved. In particular, modern LLVM uses opaque pointers, and the presence of a load type does not by itself prove the source-language type of an object. Current alias reasoning must be justified under current LLVM semantics.
-
-Historical results remain useful for understanding the design motivation. Applying them to a contemporary compiler requires checking the relevant implementation and language reference.
-
-## Evaluate an experimental claim
-
-A claim about analysis precision needs a definition of precision and a description of the programs measured. A claim about runtime performance additionally needs a baseline compiler, target, optimization pipeline and measurement method.
-
-Look for excluded programs, failures and compilation overhead. An average can conceal a substantial regression. Determine whether the reported average weights benchmarks equally or combines all observations. Those calculations answer different questions.
-
-Finally, distinguish correctness arguments from measurements. Successful tests can reveal defects and provide evidence. They cannot by themselves establish soundness for every program. A soundness argument must explain why the analysis remains conservative under the relevant language rules.
-
+The next chapter demonstrates this distinction on a small pass experiment. It measures one concrete pipeline boundary and preserves raw observations, making its limited claim inspectable.
 
 ---
 
