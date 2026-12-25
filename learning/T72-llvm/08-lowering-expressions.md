@@ -25,4 +25,12 @@ Nested scopes require a way to shadow names. An inner declaration can hide an ou
 
 An expression that contains a conditional needs more than a single instruction. The emitter creates blocks for the branches and arranges a join. If the expression returns a value, a phi can merge the results from the actual predecessor blocks. Nested conditionals can change which blocks reach the join, so the emitter must track the final block of each branch.
 
+## A conditional expression
+
+Consider a language expression that chooses between x plus one and x minus one. A frontend creates a condition block, two computation blocks and a merge block. The merge contains a phi whose incoming values correspond to the actual blocks that branch to it.
+
+If a branch contains a nested conditional, its final block may differ from the block originally created for that branch. Recording the original block as the phi predecessor can produce invalid IR. The emitter must use the block that actually terminates with a branch to the merge.
+
+For mutable locals, a stack slot offers a simple initial representation. Promotion can later replace eligible loads and stores with SSA values.
+
 [Course index](README.md)
