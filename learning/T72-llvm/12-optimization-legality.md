@@ -67,4 +67,44 @@ A legality analysis must establish the operation's preconditions at its new loca
 
 This is why a transformation's matching pattern is only part of its implementation. The legality predicate must account for the complete semantic conditions. The profitability decision can then consider target costs separately.
 
+## A transformation with a missing precondition
+
+Consider a division guarded against a zero divisor. The following IR also guards against signed overflow.
+
+```llvm
+define i32 @safe_div(i32 %a, i32 %b) {
+entry:
+  %zero = icmp eq i32 %b, 0
+  br i1 %zero, label %fallback, label %check
+check:
+  %min = icmp eq i32 %a, -2147483648
+  %neg = icmp eq i32 %b, -1
+  %overflow = and i1 %min, %neg
+  br i1 %overflow, label %fallback, label %divide
+divide:
+  %q = sdiv i32 %a, %b
+  ret i32 %q
+fallback:
+  ret i32 0
+}
+```
+
+Moving the division to entry would execute it for inputs that previously returned zero. LLVM signed division has undefined behavior for division by zero and for the minimum signed value divided by minus one. The later branch cannot repair an operation already executed with invalid operands. A legal hoist requires proof that both exceptional cases are impossible at the destination, or a different transformation that preserves the guards.
+
+## Memory and execution paths
+
+Suppose a load occurs only when a pointer is nonnull. Moving it before the check can dereference null. Nonnull alone is also insufficient to establish that an address is dereferenceable for the required number of bytes and alignment. A pass must reason about the pointer and the particular access.
+
+A store cannot generally be moved across a potentially aliasing load. In the sequence `store 1, p` followed by `load q`, the load may read 1 when the pointers alias. Reversing the operations could read the previous value. Proving that the accessed byte ranges are disjoint can establish legality for ordinary accesses, subject to other ordering constraints.
+
+## Refinement and flags
+
+Take an unflagged addition of two i8 values. For 127 plus 1, the result is the bit pattern 80 in hexadecimal. Adding `nsw` changes this case to poison. A pass cannot introduce that flag simply because the source expression looks like signed arithmetic. It needs a source contract or a proven range that excludes signed overflow.
+
+Poison can propagate through instructions and can trigger undefined behavior in particular uses, including a branch condition. Removing a restrictive flag can make a program more defined, which is why the two directions of a rewrite need separate arguments. Chapter 18 examines poison in detail.
+
+## Legality and cost
+
+A transformation can preserve behavior and still be unprofitable. Hoisting an inexpensive operation can lengthen its result's live range, increasing register pressure. Duplicating a computation can reduce dependency latency but enlarge the instruction cache footprint. A cost model estimates these tradeoffs for a target. Its estimate has no authority to override a failed legality check.
+
 [Course index](README.md)
