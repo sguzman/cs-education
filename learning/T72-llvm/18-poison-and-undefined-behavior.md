@@ -52,4 +52,20 @@ Two uses of stable agree. Two separate freezes need not choose the same arbitrar
 
 The practical consequence is to reason about the entire path from a potentially poison-producing operation to its uses. Adding flags, replacing selects with branches or moving computations can change which values are observed. Structural verification cannot establish that such a rewrite preserves refinement.
 
+## Why refinement is directional
+
+A transformation can sometimes make a program more defined. For example, replacing a computation that may yield poison with a concrete value can be permitted in a suitable context. The reverse direction can introduce a new failure into a previously defined execution. LLVM optimization correctness is therefore often expressed as refinement.
+
+Consider an unflagged 8-bit addition followed by a signed comparison. At x equal to 127, adding one wraps to the bit pattern representing -128. The comparison can observe that value. If a transformation adds `nsw`, the addition instead produces poison at that input. A later branch using the comparison can become undefined.
+
+A proof that x is at most 126 under signed interpretation excludes this particular overflow. The proof must hold on every path reaching the instruction. A condition established on only one branch cannot justify the flag after an unrestricted merge.
+
+## Distinguishing immediate and deferred behavior
+
+A potentially invalid memory access cannot generally be moved onto a path where it never executed. A poison-producing arithmetic instruction can sometimes be computed speculatively if its result is not observed on the other path. This difference is one reason that LLVM models poison separately from immediate undefined behavior.
+
+The distinction is instruction-specific. Consult the semantics of each instruction when reasoning about speculation. For example, integer division by zero has undefined behavior, while signed overflow on an addition with `nsw` produces poison.
+
+A `freeze` can stabilize an arbitrary value for a dynamic execution. It cannot establish that the arbitrary value equals a source-level result. Correctness arguments must explain why any permitted choice remains acceptable.
+
 [Course index](README.md)
