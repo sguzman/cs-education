@@ -42,4 +42,16 @@ A timeout means the tool did not resolve the query within its resources. Unsuppo
 
 When a counterexample involves memory, inspect the modeled allocation, alignment and aliasing assumptions. When it involves poison, follow the value to the use that makes the difference observable. A counterexample is useful when its assumptions correspond to the transformation's actual context.
 
+## Direction matters
+
+Consider replacing an unflagged i8 addition with an addition marked nsw. At input 127 plus 1, the unflagged operation returns the wrapped bit pattern 80 hexadecimal. The flagged operation produces poison. The replacement can introduce invalidity where the original provided a concrete result.
+
+The reverse change removes a constraint and can be a valid refinement in the relevant context. Validation must consider the direction of the transformation and the surrounding uses. Comparing only ordinary mathematical values misses the distinction.
+
+## What a validator establishes
+
+Translation validators model supported LLVM instructions and seek a counterexample to refinement. A counterexample is useful when its assumptions and modeled semantics match the actual transformation. A timeout or unsupported instruction leaves the result inconclusive. Bounded reasoning about loops can also limit the executions covered.
+
+Combine validation with structural verification and regression tests. Each answers a different question. A verifier can reject malformed IR, a test can preserve a known example, and a semantic argument addresses the transformation's allowed behaviors.
+
 [Course index](README.md)
