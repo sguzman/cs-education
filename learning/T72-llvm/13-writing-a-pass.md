@@ -1,56 +1,61 @@
 # 13 · Writing an LLVM pass
 
-**Stage** — B · Independent application
+**Stage** — B · Independent application  
+**Prerequisites** — [Pass pipelines](10-pass-pipelines.md), [Optimization legality](12-optimization-legality.md)
 
-A pass can be implemented as a component that visits functions or other IR units. LLVM's new pass manager uses pass objects whose run methods receive the relevant IR and an analysis manager.
+A pass is a unit of work over an LLVM representation. An analysis pass computes information, while a transformation pass changes IR. A transformation can use analysis results to decide which changes are legal. The smallest useful example replaces integer addition by zero with the original operand.
 
-## A focused transformation
+LLVM already performs this simplification. Implementing it ourselves makes the mechanics visible without introducing a difficult legality argument.
 
-A small pass might recognize an integer addition with a zero operand and replace its uses with the other operand. The pass needs to identify the instruction, establish that the operation has the expected semantics, replace uses and erase the unused instruction.
+## The transformation
+
+Consider the following function.
 
 ```llvm
-%sum = add i32 %x, 0
-%next = mul i32 %sum, 4
+define i32 @example(i32 %x) {
+entry:
+  %sum = add i32 %x, 0
+  %result = mul i32 %sum, 4
+  ret i32 %result
+}
 ```
 
-After replacement, the multiplication can use `%x` directly. The transformation must avoid invalidating an iterator while removing instructions. LLVM utilities and established iteration patterns help manage that detail.
+The result of the addition is used by the multiplication. Replacing that use with the original parameter preserves the ordinary integer result. The addition then has no users and can be erased.
 
-## Reporting changes
+```llvm
+define i32 @example(i32 %x) {
+entry:
+  %result = mul i32 %x, 4
+  ret i32 %result
+}
+```
 
-A pass reports which analyses it preserves. Returning a claim that all analyses remain valid after arbitrary changes can cause later passes to use stale information. A conservative implementation invalidates analyses it cannot establish as preserved.
+The transformation changes the dependency graph. It does not change the multiplication or the function's control flow. Replacing all uses is important because a value can have several consumers.
 
-## Integration
+## Implementing the function pass
 
-A pass plugin can register a pipeline name with LLVM. The exact build and registration interfaces depend on the LLVM version. Keeping the LLVM version and build configuration explicit makes the plugin easier to reproduce.
-
-## Following a replacement
-
-Suppose an addition produces a value used by two later instructions. Replacing it with its left operand requires updating both uses. Erasing the instruction before updating those uses leaves dangling references in the IR implementation.
-
-LLVM provides operations for replacing uses and erasing instructions. A pass must also avoid invalidating its own iteration state. One common approach advances the iterator before erasing the current instruction.
-
-After transformation, verify the function and inspect the output. A successful verifier check establishes structural validity. The algebraic argument and instruction semantics establish whether the replacement is legal.
-
-## Implementing a small pass
-
-A new-pass-manager plugin can visit instructions in a function and replace an unflagged integer addition by zero with its nonconstant operand. The example below illustrates the transformation body. Plugin registration and build settings must match the installed LLVM version.
+The following C++ source defines a pass and registers it as a plugin for LLVM's new pass manager. LLVM's C++ interfaces can change between releases. Build the plugin against the same LLVM installation that supplies the `opt` executable.
 
 ```cpp
 #include "llvm/IR/Constants.h"
+#include "llvm/IR/Function.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/PassManager.h"
+#include "llvm/Passes/PassBuilder.h"
+#include "llvm/Passes/PassPlugin.h"
 
-struct RemoveAddZero : llvm::PassInfoMixin<RemoveAddZero> {
-  llvm::PreservedAnalyses run(llvm::Function &F,
-                             llvm::FunctionAnalysisManager &) {
+using namespace llvm;
+
+struct RemoveAddZero : PassInfoMixin<RemoveAddZero> {
+  PreservedAnalyses run(Function &F, FunctionAnalysisManager &) {
     bool changed = false;
-    for (auto &block : F) {
+    for (BasicBlock &block : F) {
       for (auto it = block.begin(); it != block.end();) {
-        llvm::Instruction &inst = *it++;
-        auto *add = llvm::dyn_cast<llvm::BinaryOperator>(&inst);
-        if (!add || add->getOpcode() != llvm::Instruction::Add)
+        Instruction &inst = *it++;
+        auto *add = dyn_cast<BinaryOperator>(&inst);
+        if (!add || add->getOpcode() != Instruction::Add)
           continue;
-        auto *zero = llvm::dyn_cast<llvm::ConstantInt>(add->getOperand(1));
+        auto *zero = dyn_cast<ConstantInt>(add->getOperand(1));
         if (!zero || !zero->isZero())
           continue;
         add->replaceAllUsesWith(add->getOperand(0));
@@ -58,14 +63,76 @@ struct RemoveAddZero : llvm::PassInfoMixin<RemoveAddZero> {
         changed = true;
       }
     }
-    return changed ? llvm::PreservedAnalyses::none()
-                   : llvm::PreservedAnalyses::all();
+    return changed ? PreservedAnalyses::none()
+                   : PreservedAnalyses::all();
   }
 };
+
+extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo
+llvmGetPassPluginInfo() {
+  return {LLVM_PLUGIN_API_VERSION, "RemoveAddZero", LLVM_VERSION_STRING,
+    [](PassBuilder &PB) {
+      PB.registerPipelineParsingCallback(
+        [](StringRef name, FunctionPassManager &FPM,
+           ArrayRef<PassBuilder::PipelineElement>) {
+          if (name != "remove-add-zero")
+            return false;
+          FPM.addPass(RemoveAddZero());
+          return true;
+        });
+    }};
+}
 ```
 
-The iterator advances before the instruction is erased. Replacing uses first ensures that users refer to an existing value. The pass conservatively invalidates analyses after a change. This small example handles scalar integer constants on the right side and leaves other cases untouched.
+Depending on the LLVM release, an explicit include of `llvm/Config/llvm-config.h` may be needed for `LLVM_VERSION_STRING`. Add it to the includes for a portable build.
 
-The transformation's scope matters. A production pass should consider vector constants, existing flags, interactions with debug information and the cost of traversing large functions. LLVM already performs this simplification in standard passes. The example isolates the mechanics of implementing a transformation.
+The pass walks each basic block. The iterator advances before the instruction is erased, leaving it positioned at the next instruction. The cast checks whether the instruction is a binary operator. The opcode check restricts the transformation to integer addition. The constant check restricts it further to a scalar integer zero on the right.
+
+The replacement updates the instruction's users. Only after that update does the pass erase the instruction. The flag records whether any change occurred.
+
+## Why preservation is reported
+
+The pass manager can cache analyses. A transformation returns a preservation claim describing which results remain valid. This example invalidates all analyses after a change. That choice can cause extra computation, but it avoids claiming that an analysis remains valid without examining its contract.
+
+When no instruction changes, the pass returns all analyses preserved. A production implementation could preserve additional analyses after establishing that their required properties remain unchanged.
+
+## Building and running
+
+For an LLVM installation that provides its CMake package, a small project can use LLVM's CMake helpers. Save the source as `RemoveAddZero.cpp` and use a `CMakeLists.txt` such as
+
+```cmake
+cmake_minimum_required(VERSION 3.20)
+project(RemoveAddZero LANGUAGES C CXX)
+find_package(LLVM REQUIRED CONFIG)
+list(APPEND CMAKE_MODULE_PATH "${LLVM_CMAKE_DIR}")
+include(AddLLVM)
+include_directories(SYSTEM ${LLVM_INCLUDE_DIRS})
+add_definitions(${LLVM_DEFINITIONS})
+add_llvm_pass_plugin(RemoveAddZero RemoveAddZero.cpp)
+target_compile_features(RemoveAddZero PRIVATE cxx_std_17)
+```
+
+Configure against the intended LLVM installation, supplying `LLVM_DIR` if CMake cannot find its package configuration. Build the plugin using the generated build system. The shared-library filename and location depend on the platform and generator.
+
+On Linux, with the plugin path adjusted to the actual build output, invoke
+
+```sh
+opt -load-pass-plugin ./build/RemoveAddZero.so \
+  -passes='function(remove-add-zero)' -S example.ll -o result.ll
+```
+
+The registration callback recognizes the name inside the function pipeline. The output should no longer contain the redundant addition. The exact textual names in the output may differ.
+
+## Interpreting the result
+
+The verifier checks the resulting IR's structure. Inspecting the output establishes that the intended rewrite occurred for this example. The semantic argument rests on the identity x + 0 = x under fixed-width integer arithmetic and the applicable LLVM value semantics.
+
+A more ambitious pass needs a broader legality analysis. Replacing a load, for example, requires reasoning about intervening writes. Moving an instruction across a branch can introduce execution on a path where the original instruction never ran. These concerns motivate the memory and control-flow analyses developed later in the course.
+
+## Extension boundaries
+
+This example does not handle vector zero constants, left-hand zero operands or every form of integer simplification. It deliberately keeps the transformation narrow so the reader can inspect the matching and replacement logic. A production implementation also needs careful handling of debug information, pipeline integration and compile-time cost.
+
+The [new pass manager documentation](https://llvm.org/docs/NewPassManager.html) provides optional reference detail. The implementation above should be read with the LLVM version used for the build.
 
 [Course index](README.md)
