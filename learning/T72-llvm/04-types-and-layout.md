@@ -24,4 +24,10 @@ An aggregate can contain padding between fields. Its size and alignment depend o
 
 LLVM's data layout describes properties such as pointer sizes and alignment. A frontend that computes field addresses must use the layout appropriate to its target. The same abstract computation can require different memory offsets on different targets.
 
+## Worked layout example
+
+Suppose a target uses four-byte alignment for `i32` and one-byte alignment for `i8`. For a nonpacked structure containing an `i8` followed by an `i32`, the first field begins at offset 0. The second begins at offset 4. Three padding bytes separate them. The structure occupies eight bytes under these assumptions.
+
+A packed structure changes the layout rules and may place the second field at offset 1. Accessing it can then require a lower alignment than an ordinary four-byte-aligned load. The target layout and the actual address determine which alignment claims are valid.
+
 [Course index](README.md)
