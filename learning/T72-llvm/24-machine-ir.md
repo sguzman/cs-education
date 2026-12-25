@@ -18,4 +18,14 @@ Consider an instruction whose destination must share a physical register with on
 
 Machine IR inspection helps distinguish an extra operation introduced during lowering from one introduced during allocation. Compare representations at named pass boundaries and keep the target triple fixed.
 
+## Following a value through the backend
+
+Consider an IR function that adds two integer arguments and returns the result. On a target where arguments arrive in registers, instruction selection can map the addition to a target instruction. Initially the backend may represent the result with a virtual register. The return sequence then requires the result in the ABI's designated return register.
+
+A virtual register is a compiler bookkeeping name, not a promise of an available hardware register. A target may impose additional restrictions. Some instructions require a particular register class. Others require the destination to share a register with an input. A copy can satisfy that constraint, and a later allocation pass may remove the copy if the original value is no longer needed.
+
+Machine basic blocks carry control-flow information as well. The backend must update their successors and predecessors when it changes branches. At this stage, the representation can also include implicit register uses and definitions, such as condition flags. These dependencies matter even when they are absent from the source expression.
+
+The practical reading order is to identify the target instruction, inspect its explicit and implicit operands, and then follow the virtual register definitions. Compare output at the same backend pass boundary before attributing a difference to instruction selection.
+
 [Course index](README.md)
