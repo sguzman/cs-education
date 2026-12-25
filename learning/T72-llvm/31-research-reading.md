@@ -42,4 +42,16 @@ Compare the method with a baseline using the same workloads and configuration. A
 
 Separate the paper's formal results from its empirical findings. A soundness proof under a specified model establishes a property of that model. Measurements describe observed behavior on the tested workloads. Both are useful, and their limitations should remain visible.
 
+## Reading a compiler paper closely
+
+Begin with the precise problem statement. Identify the input representation, the assumed program semantics and the property the proposed method computes. Separate the claim of correctness from the claim of improved performance.
+
+For an analysis paper, trace one example through its abstract domain and transfer functions. Check where information is merged and whether the result is conservative. For an optimization paper, identify the legality conditions and the cost model. A transformation can be sound while its profitability heuristic performs poorly on some workloads.
+
+## Evaluating evidence
+
+Read the experimental setup alongside the results. Note compiler versions, baseline configurations, benchmark selection and hardware. Look for cases where the method loses performance and whether compilation overhead is reported.
+
+A graph of average speedup can conceal regressions. Inspect per-benchmark results and the method used to aggregate them. When artifacts are available, record the revision and configuration needed to reproduce a result. Distinguish the paper's measurements from your own inferences.
+
 [Course index](README.md)
