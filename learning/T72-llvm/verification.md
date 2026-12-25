@@ -6,29 +6,37 @@
 
 # LLVM course verification
 
-## IR examples
+## Editorial depth review
 
-The complete LLVM IR function listings in the textbook were parsed and verified using the LLVM 19.1 shared library's IR parser and module verifier. In the latest check, 55 listings passed. The first listing in chapter 03 failed dominance verification as intended and is explicitly presented as invalid IR.
+The review used the five [T72 competency criteria](../../docs/proficiency/T66-T75.md#t72-llvm). The chapter references below identify where the relevant mechanisms are taught. The review does not assign a learner a grade.
 
-This check covers structural validity of isolated listings. It does not establish semantic equivalence, validate illustrative assembly, or exercise shell commands. Instruction-only fragments were excluded.
+| Competency | Foundation and guided reading | Independent and advanced treatment |
+| --- | --- | --- |
+| LLVM IR and SSA | Chapters 01–02 trace values, branches and phi inputs | Chapters 04–05, 17–19 explain layout, dominance, poison and memory constraints. Chapter 29 models a directional counterexample. |
+| Frontend construction | Chapters 07–09 trace tokens, parsing, name resolution and emission | Chapter 22 explains nested control flow and short-circuit effects. The expression compiler is included in the examples directory and its implementation is explained in the text. |
+| Optimization passes | Chapters 10–12 explain pipelines, propagation and legality | Chapter 13 develops a pass. Chapters 19–21 and 29 connect memory facts, analysis invalidation and refinement to transformation decisions. |
+| Code generation and targets | Chapters 04 and 14–15 explain layout, ABI choices, selection and scheduling | Chapters 24–26 develop machine IR, liveness, allocation, object references and ABI boundaries. |
+| Testing and debugging | Chapter 03 distinguishes malformed IR from wrong behavior | Chapters 16, 27–29 cover reduction, focused regression checks and semantic validation. Chapters 30–33 connect measurement, research evidence and an integrated trace. |
+
+The worked examples provide a basis for guided study and independent implementation. A learner's ability to work independently on unfamiliar cases still requires separate evidence under the rubric. No assessment has been administered.
+
+## IR verification
+
+The complete LLVM IR function listings were parsed and verified using the LLVM 19.1 shared library. In the latest check, 59 listings passed. The first listing in chapter 03 failed dominance verification as intended and is explicitly presented as invalid IR. The separate pass fixture also passed structural verification.
+
+This check covers isolated IR structure. It does not establish semantic equivalence, validate illustrative assembly or exercise shell commands. Instruction-only fragments were excluded.
 
 ## Expression frontend
 
-The Python expression compiler was run with `x + 3 * y`, `x + )` and `unknown * 2`. The first generated the expected two arithmetic instructions. The latter two reported a syntax error and an unknown-name error respectively.
+The Python expression compiler was previously run with `x + 3 * y`, `x + )` and `unknown * 2`. The first generated the expected two arithmetic instructions. The latter two reported a syntax error and an unknown-name error respectively. The chapter 29 enumeration of concrete i8 inputs was also run and identified the expected overflowing input.
 
 ## Repository checks
 
 The repository's `python3 scripts/check.py` passed on a local snapshot of the Markdown files and file paths. It checked local Markdown links and 69 catalog IDs.
 
-## Editorial review
+## Toolchain verification still outstanding
 
-The prologue now explains LLVM's scope, historical motivation, relationship to earlier compiler research and role in modern compilation. The backend, JIT, ABI and research chapters have been expanded with concrete examples. The integrated case study includes an execution trace and loop invariant.
-
-Further review remains useful for the depth of individual chapters against the five track competencies. The proficiency rubric describes demonstrated knowledge and is not a completion certificate for the text.
-
-## Remaining toolchain verification
-
-The environment used for this pass did not provide the full LLVM command-line toolchain or development headers. The C++ pass plugin, the ORC host example and the command sequences have not been built or run end to end. Their results remain unverified.
+The environment used for this review did not provide the full LLVM command-line toolchain or development headers. The C++ pass plugin, ORC host example, FileCheck invocation and toolchain command sequences remain unbuilt or unexecuted end to end. The regression fixture's IR structure was checked, but its pass-output assertions remain unverified.
 
 ---
 
