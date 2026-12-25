@@ -64,6 +64,11 @@ These are scored specializations, not a closed list. The first eight cover broad
 | [T58 Experimental physics](T58-experimental-physics.md) | Experimental physics | [C67](../campaigns/advanced-physics.md#c67) |
 | [T59 Mathematical physics](T59-mathematical-physics.md) | Mathematical physics | [C68](../campaigns/advanced-physics.md#c68) |
 | [T60 Computational complexity theory](T60-computational-complexity.md) | Resource-bounded computation and lower bounds | [C69](../campaigns/C69-complexity.md) |
+| [T61 Fish shell](T61-fish-shell.md) | Interactive shell and command execution and Variables, scope and expansion | [C70](../campaigns/C70-fish-shell.md) |
+| [T62 x86-64 assembly](T62-x86-64-assembly.md) | Registers, instructions and addressing and Control flow and calling conventions | [C71](../campaigns/C71-x86-64-assembly.md) |
+| [T63 Arm AArch64 assembly](T63-arm-aarch64-assembly.md) | A64 registers, instructions and addressing and Control flow and AAPCS64 | [C72](../campaigns/C72-arm-aarch64-assembly.md) |
+| [T64 RISC-V assembly](T64-risc-v-assembly.md) | RV32I and RV64I registers and instructions and Control flow and calling conventions | [C73](../campaigns/C73-risc-v-assembly.md) |
+| [T65 Lua](T65-lua.md) | Values, control flow and functions and Tables and metatables | [C74](../campaigns/C74-lua.md) |
 
 ## Adding a track
 
