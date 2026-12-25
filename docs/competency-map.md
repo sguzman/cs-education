@@ -69,6 +69,16 @@ This map defines the domains whose scores are kept separate. The initial broad a
 | T63 Arm AArch64 assembly | A64 registers, instructions and addressing; Control flow and AAPCS64; Memory and toolchains; Floating point and Advanced SIMD; Optimization and architecture |
 | T64 RISC-V assembly | RV32I and RV64I registers and instructions; Control flow and calling conventions; Assembly, linking and debugging; Extensions and memory ordering; Architecture and performance |
 | T65 Lua | Values, control flow and functions; Tables and metatables; Modules, errors and testing; Coroutines and runtime; C API and embedding |
+| T66 Lean formal verification | Propositions and proof terms; Inductive types and recursion; Dependent types; Mathlib and proof engineering; Software specifications |
+| T67 GPU programming | Parallel execution models; GPU memory hierarchy; Parallel algorithms; Synchronization and correctness; Profiling and portability |
+| T68 CUDA | CUDA execution model; Device memory; Streams and synchronization; CUDA tooling and libraries; Kernel optimization |
+| T69 Computer graphics | Geometry and transforms; Rasterization; Light and materials; Ray tracing and sampling; Rendering evaluation |
+| T70 Vulkan | Instance and device setup; Memory and resources; Pipelines and shaders; Synchronization; Presentation and debugging |
+| T71 Linux kernel engineering | Kernel architecture; Processes and scheduling; Memory management; Filesystems and device interfaces; Build and debugging |
+| T72 LLVM | LLVM IR and SSA; Frontend construction; Optimization passes; Code generation and targets; Testing and debugging |
+| T73 WebAssembly | Core instructions and validation; Linear memory and types; Compilation and tooling; Embedding and components; Runtime performance and security |
+| T74 Physics simulation | Numerical integration; Rigid body dynamics; Collision detection; Constraints and contacts; Deformable and fluid models |
+| T75 Computational geometry | Geometric predicates; Convex hulls; Spatial data structures; Triangulations and subdivisions; Voronoi diagrams and applications |
 
 ## Coverage rules
 
@@ -76,4 +86,4 @@ Keep a score for each competency. Never fill missing scores with a track average
 
 ## Map status
 
-Sixty-five scored tracks are defined, including Haskell, Rust and Nix. HCI research and human factors (T07) is separated from practical UX/UI design (T14). Ethics and technology (T13) has its own case-based competencies and score. The AI subtracks are distinct so one broad AI score cannot hide differences between machine learning, LLMs, reasoning/planning and reinforcement learning. Competency lists are initial proposals and can be refined. No individual competency has been assessed yet.
+Seventy-five scored tracks are defined, including Haskell, Rust and Nix. HCI research and human factors (T07) is separated from practical UX/UI design (T14). Ethics and technology (T13) has its own case-based competencies and score. The AI subtracks are distinct so one broad AI score cannot hide differences between machine learning, LLMs, reasoning/planning and reinforcement learning. Competency lists are initial proposals and can be refined. No individual competency has been assessed yet.
