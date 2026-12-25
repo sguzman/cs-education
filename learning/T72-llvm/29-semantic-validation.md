@@ -18,4 +18,14 @@ A solver-based validator can encode a pair of functions and search for a counter
 
 Loops, external calls and memory can limit the scope of such a check. Record unsupported features and timeouts explicitly. An inconclusive result is not evidence of correctness.
 
+## A refinement example
+
+Consider replacing an unflagged integer addition of zero with its input. For ordinary bit patterns, adding zero produces the same bit pattern at the same width. The transformed function can return the input directly.
+
+A more dangerous rewrite adds a signed-no-overflow flag to an arbitrary addition. For an 8-bit input of 127, adding one without the flag yields the bit pattern 128. With the flag, signed overflow produces poison. The new operation can therefore introduce a behavior that the original did not permit.
+
+A validator can search for such a counterexample using bit-vector constraints. It must model the relevant LLVM semantics, including poison and the conditions under which it matters. A mathematical integer model alone misses fixed-width overflow.
+
+For a loop transformation, a bounded validator may explore only a limited number of iterations. Finding a counterexample can refute the rewrite within the modeled conditions. Finding none establishes only the stated bounded result unless an additional argument covers arbitrary iterations. Report the bound, supported instructions and any timeouts with the result.
+
 [Course index](README.md)
