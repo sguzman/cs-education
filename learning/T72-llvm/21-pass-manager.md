@@ -10,4 +10,16 @@ A pass that changes no IR can preserve analyses. A pass that modifies the contro
 
 When debugging a pipeline, record the ordered pass names and LLVM version. The same transformation can behave differently when an earlier pass changes the shape of the input.
 
+## Reading a nested pipeline
+
+A pipeline can contain a module-level pass and a function-level pass. An adaptor applies the function pipeline to functions in the module.
+
+```sh
+opt -S -passes='function(instcombine,simplifycfg)' input.ll -o output.ll
+```
+
+Here the function pipeline first combines instructions and then simplifies control flow. The command assumes a compatible LLVM installation. Inspect the resulting function to see which computations and blocks remain.
+
+Analysis managers cache results so passes can reuse expensive work. A pass returning `PreservedAnalyses::none()` tells the manager not to assume cached analyses remain valid. This conservative choice is useful during development. More precise preservation requires establishing that the analysis remains correct after the change.
+
 [Course index](README.md)
