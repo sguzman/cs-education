@@ -31,4 +31,41 @@ LLVM provides operations for replacing uses and erasing instructions. A pass mus
 
 After transformation, verify the function and inspect the output. A successful verifier check establishes structural validity. The algebraic argument and instruction semantics establish whether the replacement is legal.
 
+## Implementing a small pass
+
+A new-pass-manager plugin can visit instructions in a function and replace an unflagged integer addition by zero with its nonconstant operand. The example below illustrates the transformation body. Plugin registration and build settings must match the installed LLVM version.
+
+```cpp
+#include "llvm/IR/Constants.h"
+#include "llvm/IR/Instructions.h"
+#include "llvm/IR/PassManager.h"
+
+struct RemoveAddZero : llvm::PassInfoMixin<RemoveAddZero> {
+  llvm::PreservedAnalyses run(llvm::Function &F,
+                             llvm::FunctionAnalysisManager &) {
+    bool changed = false;
+    for (auto &block : F) {
+      for (auto it = block.begin(); it != block.end();) {
+        llvm::Instruction &inst = *it++;
+        auto *add = llvm::dyn_cast<llvm::BinaryOperator>(&inst);
+        if (!add || add->getOpcode() != llvm::Instruction::Add)
+          continue;
+        auto *zero = llvm::dyn_cast<llvm::ConstantInt>(add->getOperand(1));
+        if (!zero || !zero->isZero())
+          continue;
+        add->replaceAllUsesWith(add->getOperand(0));
+        add->eraseFromParent();
+        changed = true;
+      }
+    }
+    return changed ? llvm::PreservedAnalyses::none()
+                   : llvm::PreservedAnalyses::all();
+  }
+};
+```
+
+The iterator advances before the instruction is erased. Replacing uses first ensures that users refer to an existing value. The pass conservatively invalidates analyses after a change. This small example handles scalar integer constants on the right side and leaves other cases untouched.
+
+The transformation's scope matters. A production pass should consider vector constants, existing flags, interactions with debug information and the cost of traversing large functions. LLVM already performs this simplification in standard passes. The example isolates the mechanics of implementing a transformation.
+
 [Course index](README.md)
