@@ -83,4 +83,29 @@ Keep the smallest input that demonstrates the relevant behavior. Include the tar
 
 Textual checks protect particular output properties. They can catch a regression in the expected transformation, but they do not establish semantic correctness for all inputs. Combine them with a legality argument and, where appropriate, additional validation.
 
+## A focused FileCheck test
+
+A transformation test can embed checks in an LLVM IR file. For the add-zero pass in chapter 13, a test can require the returned value to be the original argument.
+
+```llvm
+; RUN: opt -load-pass-plugin %plugin -passes='function(remove-add-zero)' -S %s | FileCheck %s
+; CHECK-LABEL: define i32 @identity(
+; CHECK-SAME: i32 %x)
+; CHECK-NEXT: entry:
+; CHECK-NEXT: ret i32 %x
+define i32 @identity(i32 %x) {
+entry:
+  %v = add i32 %x, 0
+  ret i32 %v
+}
+```
+
+The RUN line illustrates a lit test using a project-defined %plugin substitution. That substitution must be configured in the test suite. For a standalone invocation, replace it with the built plugin path. FileCheck matches patterns in order. CHECK-NEXT requires the next matching line to be immediately adjacent, which makes this example sensitive to formatting.
+
+## Testing the boundary
+
+A positive test shows that the intended rewrite occurs. A negative case with addition by a nonzero value checks that the matcher leaves an unrelated instruction alone. A second function can exercise multiple uses of the replaced result.
+
+Keep checks focused on the property under test. Matching every line of an entire module makes harmless formatting and metadata changes unnecessarily disruptive. Structural checks complement semantic reasoning and do not prove the transformation correct.
+
 [Course index](README.md)
