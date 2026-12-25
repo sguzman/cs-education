@@ -8,6 +8,14 @@ Default language — English. Default register — 2020s general academic Englis
 
 Write selected tracks incrementally. Link lessons to the corresponding competency and stage, and keep answer keys separate. Use original explanations and link to sources. Record lesson completion separately from demonstrated proficiency.
 
+## Lesson writing standards
+
+Write enjoyable, self-contained lessons in the selected language and register. A reader should be able to learn the stated material from the lesson itself without opening external references.
+
+Introduce concepts before using them. Explain why they matter, develop them through concrete examples, and connect each step to prior knowledge. Include worked examples and explanations of common mistakes where useful. Use diagrams, tables and illustrations in the Markdown document when they improve understanding. Store any required image assets alongside the lesson and embed them with relative paths and descriptive alt text.
+
+External readings are optional extensions and source attribution. Never substitute a link, a reading assignment or a list of terms for the explanation. Check that each lesson meets its stated proficiency target and that examples and diagrams are accurate.
+
 ## Tracks
 
 | Track | Content outline |
