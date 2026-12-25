@@ -35,4 +35,24 @@ Live ranges can overlap only in part of a function. Splitting a range lets the a
 
 The cost is not simply the number of spilled values. A reload inside a loop that runs a million times can dominate a reload on a rare error path. Allocation heuristics estimate such frequencies. Inspecting the final assembly reveals where stack traffic remains, while measurements establish whether that traffic matters on the target.
 
+## Working through register pressure
+
+Consider three values a, b and c that must remain available until a later operation. At a point where all three are live, a machine with only two suitable registers cannot keep all of them in registers at once.
+
+One allocation stores c in a stack slot. It keeps a and b in registers, then reloads c when a register becomes available. If the final instruction requires three register operands simultaneously, the target may need a different instruction sequence. Some targets permit a memory operand, and others require a separate load.
+
+The allocator's decision depends on where uses occur. Suppose c is used once after a long region, while a and b are used repeatedly in a loop. Spilling c outside the loop can be cheaper than repeatedly loading a or b within it.
+
+## Live ranges and interference
+
+A live range covers the program points where a value may still be needed. Two ranges interfere when they require distinct values at the same time and cannot share a register. Register classes and instruction constraints further restrict possible assignments.
+
+A simplified interference graph has one node per range and an edge between interfering ranges. Assigning registers resembles graph coloring. Real allocators also split ranges, coalesce copies and account for target-specific constraints.
+
+A call can clobber caller-saved registers. A value live across the call must be preserved through a suitable register, a spill or another legal strategy. The calling convention determines which registers are preserved.
+
+## Interpreting a spill
+
+A stack access in assembly may be a spill, a source-level local or part of call setup. Compare the machine representation before and after allocation to identify its origin. A single static spill in a hot loop can execute many times. Measure the relevant workload before concluding that removing it improves performance.
+
 [Course index](README.md)
