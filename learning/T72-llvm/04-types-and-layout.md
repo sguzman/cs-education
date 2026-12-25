@@ -82,6 +82,24 @@ This fragment assumes an existing module and a sized structure type. The allocat
 
 A module can be inspected without executing it, but code that hard-codes offsets is already making a representation choice. Retargeting such a module requires revisiting those choices. Prefer typed address calculations where possible and use the target's layout API where concrete sizes are necessary. Chapter 05 connects these rules to the instructions that calculate and access addresses.
 
+
+## Reading a data-layout string
+
+A module's data-layout string encodes target representation choices. Consider this deliberately small illustrative layout.
+
+```llvm
+target datalayout = "e-p:64:64-i32:32-i64:64"
+%Record = type { i8, i32, i64 }
+```
+
+The initial e denotes little endian. The p entry describes a 64-bit pointer with 64-bit ABI alignment in the default address space. The integer entries give ABI alignment in bits. Real target layouts contain more entries and should be obtained from the target machine.
+
+With one-byte alignment for i8 and the indicated integer alignments, the fields begin at offsets 0, 4 and 8. The structure occupies 16 bytes when its alignment is eight bytes. A second element in an array begins 16 bytes after the first. These offsets follow the stated layout assumptions.
+
+Endianness affects how a multi-byte integer is represented in memory. For example, the i32 bit pattern 0x01020304 has bytes 04 03 02 01 in increasing address order on a little-endian target. Its arithmetic value remains 0x01020304 when loaded with the corresponding type. Interpreting individual bytes requires the target's byte order.
+
+A frontend must keep the source language's layout rules consistent with the selected ABI. LLVM's layout API computes the IR type's layout. It cannot determine which source-language fields should have been included in that type.
+
 ---
 
 **[← Previous](03-checking-and-transforming-ir.md) · [Index](README.md) · [Next →](05-addressing-and-memory.md)**
