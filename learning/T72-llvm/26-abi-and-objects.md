@@ -74,4 +74,24 @@ Structures require additional classification. Depending on the ABI and structure
 
 The target triple, data layout and calling convention are related but distinct. The triple identifies a target environment. Data layout specifies representation properties. The calling convention describes the interface for a call. Inspect all three when integrating generated code with a host.
 
+## Following a symbol through an object
+
+Compile a caller and a callee separately. The caller's object can contain an undefined symbol and a relocation for the call site. The callee's object supplies a definition. A linker uses the symbol and relocation information to connect them.
+
+```sh
+clang -c caller.c -o caller.o
+clang -c callee.c -o callee.o
+llvm-nm caller.o
+llvm-readobj --symbols --relocations caller.o
+clang caller.o callee.o -o program
+```
+
+These commands assume the source files and a compatible toolchain. On platforms with different object formats, symbol spelling and relocation details can differ. An undefined symbol in a relocatable object is normal when another object or library will supply it.
+
+## ABI compatibility
+
+A linker resolving a name does not prove that caller and callee agree on argument layout. For example, declaring an external function with an incompatible return type can cause one side to expect a register result while the other writes through a hidden result pointer. The program can link and still fail.
+
+Aggregate classification is platform-specific. Consult the target ABI for structure layout, argument classification, return conventions and stack alignment. A source-level signature alone does not settle the machine interface.
+
 [Course index](README.md)
