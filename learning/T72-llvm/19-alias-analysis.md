@@ -50,4 +50,22 @@ MemorySSA represents memory definitions and uses in an analysis graph. A memory 
 
 The graph is an aid to reasoning about memory, not a replacement for the original program's memory semantics. Volatile and atomic operations impose additional constraints that a simple ordinary-load example does not capture.
 
+## Deriving the byte-level result
+
+Assume little-endian storage and an aligned or explicitly byte-aligned access to a valid buffer. A four-byte load at offset zero reads bytes 0 through 3. A four-byte store at offset two changes bytes 2 through 5. The next load at offset zero reads two original bytes and two modified bytes.
+
+For instance, if the initial bytes are 01 02 03 04 05 06 and the store writes the 32-bit value 0xAABBCCDD, the stored bytes are DD CC BB AA. The buffer becomes 01 02 DD CC BB AA. The four-byte load at offset zero now yields 0xCCDD0201.
+
+This concrete result shows why comparing pointer values is insufficient. The starting addresses differ, but the accessed intervals overlap. An alias query must account for the size of each access.
+
+## Interpreting conservative results
+
+An analysis can establish that locations do not alias, must refer to the same location, or may overlap under the information available. A partial overlap can also be relevant. The precise result depends on the query and LLVM's analysis interfaces.
+
+A transformation that needs disjointness should proceed only when it has established the required fact. A may-alias result represents uncertainty. It does not establish that the locations actually overlap in every execution.
+
+Consider a call between two loads. Even if the call has no direct SSA dependency on the loaded value, it may modify the memory. Memory effect information can help rule out a clobber. If that information is unavailable, the optimizer must account for the possibility.
+
+MemorySSA provides a graph for navigating potential memory dependencies. Alias analysis can refine the search for a relevant clobber. Neither mechanism removes the need to respect volatile and atomic semantics.
+
 [Course index](README.md)
