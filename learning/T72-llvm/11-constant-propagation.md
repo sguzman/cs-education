@@ -25,4 +25,12 @@ An unused result does not establish that the instruction is removable. A call ma
 
 The distinction is easiest to see by comparing an unused addition with an unused call. The addition has no ordinary side effects. The call may modify state even when its return value is ignored.
 
+## Folding across a branch
+
+Suppose a comparison tests whether the constant 4 is greater than 2. Its result is true. Replacing the conditional branch with an unconditional branch makes the other successor unreachable from that point.
+
+If the removed block previously reached a join, the join's phi entries must be updated. A value with one remaining incoming edge may then be replaced with that incoming value where legal.
+
+Constant folding thus creates opportunities for graph simplification. The final result may be a direct return even though the original function contained several blocks.
+
 [Course index](README.md)
