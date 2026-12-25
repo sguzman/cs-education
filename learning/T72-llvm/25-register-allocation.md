@@ -55,4 +55,22 @@ A call can clobber caller-saved registers. A value live across the call must be 
 
 A stack access in assembly may be a spill, a source-level local or part of call setup. Compare the machine representation before and after allocation to identify its origin. A single static spill in a hot loop can execute many times. Measure the relevant workload before concluding that removing it improves performance.
 
+## A worked allocation timeline
+
+Suppose a function computes a, b and c, then uses a and b to form d, and finally combines d with c. Immediately after c is computed, all three initial values are live. With two suitable registers, the allocator must choose a spill, a recomputation or another legal representation.
+
+Consider keeping a and b in registers and spilling c. The sequence stores c to a stack slot, computes d from a and b, then reloads c. After computing d, a and b may be dead. Their registers can be reused. This example shows why liveness is a property of program points rather than a count of source variables.
+
+## Coalescing and constraints
+
+A copy between two virtual registers may disappear when their live ranges do not interfere and their register classes are compatible. Assigning both to the same physical register makes the copy unnecessary. If their ranges overlap with different values, the assignment would destroy information.
+
+Calls complicate the assignment. A value needed after a call cannot simply remain in a register the callee may overwrite. The allocator can use a preserved register, save and restore the value, or recompute it if legal. Saving a callee-saved register can itself require function prologue and epilogue work.
+
+## Reading the final result
+
+Compare the machine representation before allocation with the assembly afterward. A stack access introduced between these points may be a spill. A stack access already present may correspond to a source-level local or an ABI requirement.
+
+A hot loop changes the cost model. A reload executed on every iteration can be much more expensive than a save performed once at entry. Allocation heuristics estimate execution frequency and instruction costs. The final decision should be evaluated on the target with representative workloads.
+
 [Course index](README.md)
