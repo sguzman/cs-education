@@ -28,4 +28,18 @@ A validator can search for such a counterexample using bit-vector constraints. I
 
 For a loop transformation, a bounded validator may explore only a limited number of iterations. Finding a counterexample can refute the rewrite within the modeled conditions. Finding none establishes only the stated bounded result unless an additional argument covers arbitrary iterations. Report the bound, supported instructions and any timeouts with the result.
 
+## A bounded validation result
+
+Consider a loop that repeatedly adds one to an 8-bit value. A proposed transformation replaces several iterations with a multiplication or addition by the iteration count. For ordinary wrapping arithmetic, a proof can use modular arithmetic. If the original operations carry overflow flags, the proof must also track when poison may arise.
+
+A bounded validator can unroll the loop for a chosen number of iterations and encode the resulting paths as constraints. It then searches for an input on which the transformed program violates the source's permitted behavior. A satisfying assignment is a candidate counterexample that can be inspected.
+
+An unsatisfiable result establishes the encoded property for the modeled domain. If the encoding covers only four iterations, it does not by itself establish correctness for a million iterations. An independent invariant or induction argument can extend the result.
+
+## Interpreting tool outcomes
+
+A timeout means the tool did not resolve the query within its resources. Unsupported instructions can also prevent a conclusion. Keep these outcomes separate from a successful check.
+
+When a counterexample involves memory, inspect the modeled allocation, alignment and aliasing assumptions. When it involves poison, follow the value to the use that makes the difference observable. A counterexample is useful when its assumptions correspond to the transformation's actual context.
+
 [Course index](README.md)
