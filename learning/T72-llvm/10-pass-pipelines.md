@@ -66,4 +66,48 @@ This diagram separates conceptual steps. LLVM passes may combine them. When diag
 
 Analyses have their own dependencies. A graph-changing pass may invalidate dominance information. A memory transformation can invalidate memory analyses even if the graph is unchanged. A correct pipeline communicates these invalidations before later passes reuse cached results.
 
+## A pipeline you can trace
+
+Consider the following complete module. Save it as `pipeline.ll`. It contains a stack slot whose value is known immediately after a store.
+
+```llvm
+define i32 @pipeline() {
+entry:
+  %slot = alloca i32
+  store i32 4, ptr %slot
+  %v = load i32, ptr %slot
+  %cond = icmp sgt i32 %v, 2
+  br i1 %cond, label %yes, label %no
+yes:
+  %r = add i32 %v, 2
+  ret i32 %r
+no:
+  ret i32 0
+}
+```
+
+Use a matching LLVM installation to inspect three successive stages.
+
+```sh
+opt -S -passes='mem2reg' pipeline.ll -o promoted.ll
+opt -S -passes='instcombine' promoted.ll -o folded.ll
+opt -S -passes='simplifycfg' folded.ll -o simplified.ll
+```
+
+Promotion can replace the load with 4 because the slot has a single reaching store and its address does not escape. Instruction combining can evaluate the comparison and addition. Control-flow simplification can remove the branch whose condition is now constant. The resulting function can return 6 directly. Exact intermediate text depends on the LLVM release, and a pass may perform more simplification than this conceptual account suggests.
+
+The order matters. Running a simplifier before promotion might leave the load in place because the simplifier is not necessarily performing the required memory analysis. A later pass may revisit the expression after promotion has exposed the constant.
+
+## Pipeline structure
+
+The new pass manager distinguishes module, call graph, function and loop units. An adaptor lets a pass at one level invoke a manager at another. For example, `function(instcombine,simplifycfg)` requests these function passes through a module-level pipeline. A module pass may examine multiple functions and global definitions. A function pass should respect the restrictions of its scope when interacting with other functions.
+
+Use `opt -print-passes` to inspect names supported by the installed version. With `-debug-pass-manager`, opt reports pass execution and analysis activity. This output is useful when a transformation runs more often than expected.
+
+## Analysis lifetime
+
+A dominator tree describes which blocks lie on every path to another block. If a pass adds an edge bypassing a formerly dominating block, the old tree may become incorrect. A subsequent transformation using that stale tree could move a value to a place where its definition does not dominate its use.
+
+Preservation is a contract between a transformation and the analysis manager. A pass can preserve everything when it changes nothing. After a change it can invalidate analyses conservatively, or preserve specific results that remain valid or have been updated. Preserving the control-flow graph does not automatically preserve memory analyses after replacing a load or store.
+
 [Course index](README.md)
