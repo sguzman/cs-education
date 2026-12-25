@@ -42,4 +42,22 @@ Analysis lifetime matters during development. A stale result can make a later pa
 
 The cost of recomputation is a performance concern. Correctness comes first. Once the transformation is stable, measure analysis cost before introducing more complex preservation logic.
 
+## How analysis invalidation works
+
+Imagine a function with blocks entry, left, right and join. A dominator analysis computes that entry dominates join. Neither left nor right dominates join because each can be bypassed. A transformation then proves that the right edge is unreachable and removes it. The remaining path to join now passes through left.
+
+The old dominator tree is conservative for some questions but no longer describes the current graph. Another transformation that assumes the tree is exact can make an incorrect decision. The first pass must either update the tree or invalidate it.
+
+The new pass manager associates analysis results with IR units. A pass requests an analysis through the appropriate analysis manager. The manager can reuse a cached result or compute a new one. After a transformation, the preservation result informs the manager which cached analyses can remain.
+
+Preservation concerns the analysis's contract. Changing an arithmetic instruction may leave the control-flow graph unchanged, but a value-based analysis can still become invalid. Conversely, a pass that updates a dominator tree correctly may preserve that analysis despite changing edges.
+
+## Connecting pass scopes
+
+A module contains functions, and a function contains basic blocks. A module pass may need information across functions. A function pass operates on one function. Adaptors bridge these scopes. The pipeline expression `function(instcombine,simplifycfg)` runs the function pipeline over functions in a module.
+
+The order matters. An instruction simplification can expose a constant branch that control-flow simplification removes. Reversing the order may leave work for a later pass. The final result can be equivalent while the intermediate states differ.
+
+For a custom pass, begin with conservative invalidation. Once correctness is established, measure whether recomputing analyses matters. Selective preservation is an optimization of the compiler itself and requires its own correctness argument.
+
 [Course index](README.md)
