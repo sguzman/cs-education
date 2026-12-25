@@ -1,4 +1,4 @@
-# C81 · LLVM~llvm
+# C81 · LLVM
 
 State: planned, optional
 
