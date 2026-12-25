@@ -1,4 +1,4 @@
-# LLVM~llvm
+# LLVM
 
 Status: proposed, independently scored
 
@@ -15,7 +15,7 @@ Status: proposed, independently scored
 1. Study the introductory resources and trace a small example in each competency.
 2. Practice independent implementation, analysis or proof on new examples.
 3. Examine assumptions and limitations using the reference material.
-4. Complete [C81 · LLVM~llvm](../campaigns/C81-llvm.md) when ready.
+4. Complete [C81 · LLVM](../campaigns/C81-llvm.md) when ready.
 
 ## Resources
 
@@ -27,4 +27,4 @@ Book references B068. See the [book catalog](../reading/books.md).
 
 ## Proficiency
 
-[Grade criteria](proficiency/T66-T75.md#t72-llvmllvm)
+[Grade criteria](proficiency/T66-T75.md#t72-llvm)
