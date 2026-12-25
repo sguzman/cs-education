@@ -161,7 +161,7 @@ opt -load-pass-plugin ./build/RemoveAddZero.so \
 
 The last command assumes a Linux shared-library filename and a single-configuration build. Adjust the path for the actual platform. Use the same LLVM installation for llvm-config, the build and opt. A plugin compiled against an incompatible LLVM build may fail to load.
 
-The verifier checks IR structure. Inspect result.ll for the multiplication using the original argument. The plugin has not been built in the course author's environment, so the build instructions remain unverified for a particular LLVM release. LLVM's C++ API and packaging can vary.
+The verifier checks IR structure. Inspect result.ll for the multiplication using the original argument. The [CI run](https://github.com/sguzman/cs-education/actions/runs/51856405908) built the plugin and exercised the pipeline with LLVM 18.1.3 on Ubuntu 24.04. LLVM's C++ API and packaging can vary.
 
 ## Analysis invalidation
 
@@ -174,7 +174,7 @@ The [example fixture](examples/remove-add-zero/test.ll) checks a matching additi
 
 The two-use case is important because the pass replaces an SSA definition. Updating only one consumer would leave another use of the old instruction. Erasing the instruction afterward would violate the IR's use relationships. The nonzero case constrains the matcher's scope.
 
-The fixture checks textual output and the pipeline includes the verifier. Neither establishes semantic correctness for every input. The arithmetic identity and the instruction's poison behavior remain part of the justification. This example's C++ plugin and FileCheck invocation still require a compatible LLVM development installation for an end-to-end build.
+The fixture checks textual output and the pipeline includes the verifier. Neither establishes semantic correctness for every input. The arithmetic identity and the instruction's poison behavior remain part of the justification. The [CI workflow](../../.github/workflows/llvm-textbook.yml) built the plugin and passed the FileCheck fixture with LLVM 18.1.3 on Ubuntu 24.04.
 
 ---
 

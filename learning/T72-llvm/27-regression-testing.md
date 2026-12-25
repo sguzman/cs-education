@@ -102,11 +102,11 @@ opt -load-pass-plugin "$PLUGIN" \
   FileCheck test.ll
 ```
 
-Run this from the example project directory after setting PLUGIN to the built library's path. The command has not been executed with the plugin in this environment.
+Run this from the example project directory after setting PLUGIN to the built library's path. The [CI run](https://github.com/sguzman/cs-education/actions/runs/51856405908) ran the equivalent invocation against the built plugin with LLVM 18.1.3.
 
 CHECK-LABEL separates the function regions. CHECK-NOT applies between the surrounding positive matches, so its scope is deliberately limited. The two-use case checks that both operands now refer to the original parameter. The final case protects against an overbroad matcher that would incorrectly remove addition by one.
 
-A passing textual test would establish these output properties for these fixtures. It would not prove correctness for every integer width, flag combination or input. The pass's semantic argument and the verifier address additional obligations.
+The CI test passed for these fixtures, establishing the checked output properties. It would not prove correctness for every integer width, flag combination or input. The pass's semantic argument and the verifier address additional obligations.
 
 ---
 

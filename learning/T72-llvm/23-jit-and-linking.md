@@ -48,7 +48,7 @@ The linker and optimizer cooperate because symbol visibility and possible replac
 
 LLVM's ORC infrastructure provides components for compiling, materializing and linking definitions within an execution session. LLJIT supplies a convenient in-process interface. The host creates a JIT, adds a module, requests a symbol and obtains an address after the required materialization succeeds.
 
-The following complete example illustrates the interface used by LLVM 19. It assumes a native in-process target and a compatible LLVM development installation. Build it against the same LLVM installation used by llvm-config.
+The following complete example illustrates the LLVM ORC interface. It assumes a native in-process target and a compatible LLVM development installation. Build it against the same LLVM installation used by llvm-config.
 
 ```cpp
 #include "llvm/AsmParser/Parser.h"
@@ -101,7 +101,7 @@ c++ jit-demo.cpp $(llvm-config --cxxflags) -std=c++17 \
 ./jit-demo
 ```
 
-On a compatible host with a 32-bit C++ int, the expected output is 42. The example's build has not yet been verified in this repository's environment. LLVM C++ APIs and library packaging can vary by release.
+On a compatible host with a 32-bit C++ int, the expected output is 42. The [standalone project](examples/orc-jit/CMakeLists.txt) and [source](examples/orc-jit/main.cpp) were built and run in the [LLVM 18.1.3 CI run](https://github.com/sguzman/cs-education/actions/runs/51856405908), which returned 42. LLVM C++ APIs and library packaging can vary by release.
 
 The context owns LLVM's uniqued IR objects. The module refers to objects in that context, so the thread-safe wrapper takes ownership of both. The JIT receives the module and can defer compilation until the lookup requires the definition. ExitOnError handles failures from the operations returning LLVM errors by reporting the error and terminating the example.
 

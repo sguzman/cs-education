@@ -51,15 +51,20 @@ python3 learning/T72-llvm/examples/target-lab/orc_smoke.py
 python3 learning/T72-llvm/examples/target-lab/pass_smoke.py
 ```
 
-These checks exercise LLVM's underlying functionality. The C++ plugin, its FileCheck assertions and the C++ ORC host still require the separate CI build below.
+These checks exercise LLVM's underlying functionality independently of the C++ examples verified below.
 
 ## GitHub Actions toolchain verification
 
-The [LLVM textbook workflow](../../.github/workflows/llvm-textbook.yml) builds the C++ pass plugin and the [ORC JIT example](examples/orc-jit/main.cpp) with LLVM 18 on Ubuntu 24.04. It runs the plugin through `opt` and FileCheck, checks the JIT output against 42, and runs the repository link checker.
+The [successful CI run](https://github.com/sguzman/cs-education/actions/runs/51856405908) built and tested the examples at commit `92443ac66aca5bdfbfda4a5d11f6482b241dd251` on Ubuntu 24.04 with LLVM and Clang 18.1.3.
 
-The [first CI run](https://github.com/sguzman/cs-education/actions/runs/51856405908) was still queued at the last check. No job steps or results were available. The C++ builds, FileCheck assertions and JIT execution therefore remain **unverified**. The source and workflow are committed, and the run must complete before these checks can be marked passed.
+| Check | Result |
+| --- | --- |
+| C++ pass plugin | Built and linked successfully |
+| `opt` and FileCheck | Regression fixture passed, including the two-use and add-one cases |
+| C++ ORC JIT host | Built and linked, returned 42 |
+| Repository checks | Local Markdown links and 69 catalog IDs passed |
 
-The local environment has the LLVM 19.1 shared library and a C++ compiler but lacks LLVM development headers and command-line tools. A package-index fetch failed because of a TLS certificate error. No local C++ build was performed. Once CI runs, inspect its logs, correct any failures and verify the resulting run against the final commit.
+The [workflow](../../.github/workflows/llvm-textbook.yml) runs on relevant pushes and can be dispatched manually. The successful run verifies the tested Linux configuration. Other LLVM releases and platforms may require adjustments. The subsequent smoke scripts and prose edits do not change the C++ sources tested in that run.
 
 ---
 
