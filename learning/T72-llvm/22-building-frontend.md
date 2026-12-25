@@ -89,4 +89,22 @@ The merge receives a phi with one value for each incoming edge. An arm that retu
 
 Resolve names and validate types before emitting IR where practical. A source-level error should identify the source span and explain the violated rule. A verifier failure after semantic checking points toward a compiler implementation defect. Keep a small interpreter for the language's defined semantics when comparing behavior, including integer overflow and evaluation order.
 
+## Extending the expression compiler
+
+Chapter 07's executable frontend handles straight-line arithmetic. Adding a conditional requires a representation for the condition and both arms, a type rule for the condition, and a control-flow-aware emitter. A parser alone cannot implement conditional evaluation.
+
+Consider a source expression that calls one of two functions depending on a condition. The emitter should branch before emitting the calls into their respective blocks. If it emits both calls and selects between their results, both calls occur. That changes behavior whenever the unselected call has an observable effect.
+
+## Builder state
+
+An IR builder has an insertion point. When recursively emitting a nested conditional, the insertion point can move from the original branch block to an inner join. The outer conditional must use the block that actually reaches its join as the phi predecessor.
+
+A useful emitter contract returns the generated value and records whether control flow still continues. A branch ending in a return has no outgoing edge to the join. It therefore contributes no incoming phi value. If neither branch continues, the enclosing expression cannot produce a value in a reachable join.
+
+## Mutable locals and promotion
+
+An implementation can allocate local slots in the entry block, initialize them with stores and emit loads for reads. This approach delegates much of SSA construction to promotion. It still needs a scope environment that maps each declaration to the correct slot.
+
+A local whose address escapes to a call may remain in memory because the call can observe or modify it. Promotion is an optimization opportunity, not a language correctness requirement. The initial IR must already implement the source semantics when run without promotion.
+
 [Course index](README.md)
