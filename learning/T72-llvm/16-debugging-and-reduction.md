@@ -26,4 +26,14 @@ A reduced example should retain defined behavior on the input that demonstrates 
 
 When the discrepancy survives those checks, the reduced case can become a focused regression test. The test should capture the original failure rather than merely checking that the compiler exits successfully.
 
+## Localizing a wrong-code report
+
+Suppose a program returns different results at two optimization levels. First establish the source's defined behavior for the input. Record the compiler revision, target and complete command line. A difference caused by undefined source behavior does not establish a compiler bug.
+
+Next capture IR and identify where the relevant behavior changes. A pass can be correct on its own input even when an earlier pass produced incorrect IR. Comparing adjacent pipeline states is therefore more informative than comparing only the initial and final files.
+
+A reducer can remove unrelated functions and instructions while preserving a specific failure predicate. For a wrong-code case, that predicate should compare observable behavior on defined inputs. It should reject parse failures and unrelated crashes.
+
+The final report should include the reduced input, expected and actual behavior, commands, versions and target. A small case makes the violated precondition easier to identify.
+
 [Course index](README.md)
