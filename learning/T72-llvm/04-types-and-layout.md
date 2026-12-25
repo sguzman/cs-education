@@ -2,66 +2,78 @@
 
 **Stage** — C · Foundation
 
-LLVM types describe the representation of values. An integer type specifies a width, while a floating-point type specifies a floating-point format. A pointer type represents an address in an address space. Modern LLVM IR generally uses opaque pointers written as `ptr`, so the type of a load or store supplies the accessed type.
+A compiler must decide how a source value is represented before it can decide how to manipulate it. LLVM provides types for describing values and operations, while a target data layout describes how those values occupy memory. This distinction explains why an arithmetic instruction can be portable even when the address of a structure field is target dependent.
 
-## Width and interpretation
+## Bits and interpretation
 
-The bit pattern `11111111` can represent 255 as an unsigned 8-bit integer or -1 as a signed two's-complement integer. LLVM's `i8` type does not choose between those interpretations. Operations do. For example, `icmp ult` and `icmp slt` compare the same bits using different interpretations.
+An LLVM integer type `iN` contains N bits. The type does not specify whether those bits represent a signed or unsigned number. For example, `i8 255` and `i8 -1` denote the same eight bits. An unsigned comparison interprets them as 255, whereas a signed comparison interprets them as −1.
 
 ```llvm
+define i1 @negative(i8 %x) {
+entry:
+  %result = icmp slt i8 %x, 0
+  ret i1 %result
+}
+
 define i16 @signed_widen(i8 %x) {
 entry:
-  %wide = sext i8 %x to i16
-  ret i16 %wide
+  %result = sext i8 %x to i16
+  ret i16 %result
+}
+
+define i16 @unsigned_widen(i8 %x) {
+entry:
+  %result = zext i8 %x to i16
+  ret i16 %result
 }
 ```
 
-For the bit pattern 255, sign extension produces the 16-bit pattern for -1. Zero extension instead produces 255. A compiler selects the conversion according to the source language's rules.
+For the input byte FF in hexadecimal, sign extension produces FFFF and zero extension produces 00FF. Truncation removes high bits. A frontend must choose conversions according to its source language, including its rules for integer promotion. Ordinary integer addition wraps modulo 2^N. Flags such as `nsw` and `nuw` introduce additional conditions whose violation produces poison. Chapter 18 develops the consequences.
 
-## Memory layout
+Floating-point types carry a format, such as `float` or `double`. Floating-point operations have their own rules for rounding, NaNs and signed zero. Replacing a floating-point expression with an algebraically equivalent real-number expression can change its result. Fast-math flags grant particular permissions and should reflect the language's numerical contract.
 
-An aggregate can contain padding between fields. Its size and alignment depend on the target data layout. A struct containing an 8-bit field followed by a 32-bit field may require padding before the second field. The exact offsets should come from the target layout, not a guess based on source order.
+## Values and storage
 
-LLVM's data layout describes properties such as pointer sizes and alignment. A frontend that computes field addresses must use the layout appropriate to its target. The same abstract computation can require different memory offsets on different targets.
+Arrays contain a fixed number of elements of one type. Structures contain an ordered sequence of fields. A pointer in modern LLVM IR is generally written `ptr`, optionally with an address space. A load states the type of the value read from memory. The pointer alone does not tell the reader whether the bytes hold an integer, a float or part of a larger object.
 
-## Worked layout example
+```llvm
+%Record = type { i8, i32, i16 }
+@sample = global %Record { i8 1, i32 42, i16 7 }
+```
 
-Suppose a target uses four-byte alignment for `i32` and one-byte alignment for `i8`. For a nonpacked structure containing an `i8` followed by an `i32`, the first field begins at offset 0. The second begins at offset 4. Three padding bytes separate them. The structure occupies eight bytes under these assumptions.
+The initializer describes field values. It does not specify that the fields occupy exactly seven consecutive bytes. Alignment requirements may leave gaps. The target data layout determines these requirements and the allocation size used when placing consecutive objects in an array.
 
-A packed structure changes the layout rules and may place the second field at offset 1. Accessing it can then require a lower alignment than an ordinary four-byte-aligned load. The target layout and the actual address determine which alignment claims are valid.
+## Deriving a layout
 
-## Walking a target layout
+Assume the target aligns i8 to one byte, i16 to two and i32 to four, with structure alignment of four bytes. Start at offset zero. Place each field at the first offset satisfying its alignment. After the last field, round the total size up to the structure alignment.
 
-Take a structure with fields `i8`, `i32` and `i16`. Assume the target gives them alignments of 1, 4 and 2 bytes and the structure alignment is 4. Place the first field at offset 0. The next available offset is 1, so round it up to 4 for the second field. That field ends at offset 8. The third begins at 8 and ends at 10. The complete structure rounds up to 12 bytes so that elements in an array remain correctly aligned.
+| Region | Byte offsets | Explanation |
+| --- | --- | --- |
+| First field | 0 | One byte |
+| Padding | 1–3 | Align the next field to four |
+| Second field | 4–7 | Four bytes |
+| Third field | 8–9 | Already aligned to two |
+| Tail padding | 10–11 | Round size to twelve |
 
-| Field | Offset | Size |
-| --- | ---: | ---: |
-| i8 | 0 | 1 |
-| padding | 1 | 3 |
-| i32 | 4 | 4 |
-| i16 | 8 | 2 |
-| trailing padding | 10 | 2 |
+An array of these records has a stride of twelve bytes under these assumptions. The second record's i32 is at offset 12 + 4 = 16. Using the sum of field sizes would yield the wrong address. Tail padding matters even when the final field of an individual record has already been accessed.
 
-The stride between array elements is the allocation size of the structure, including trailing padding. A frontend that assumes a stride of seven bytes would address the wrong elements. LLVM's DataLayout facilities provide target-specific sizes and offsets.
+A packed structure, written `<{ i8, i32, i16 }>`, suppresses the ordinary padding between these fields. Its i32 begins at offset one. This can make a load less efficiently implemented on some targets and requires care with alignment claims. The alignment attached to a load is a promise about the actual address.
 
-## Alignment, stride and address calculations
+## Consulting LLVM
 
-Consider an array of structures with fields `i8`, `i32` and `i16`. On a target where their alignments are 1, 4 and 2 bytes and the structure alignment is 4, the field offsets are 0, 4 and 8. The structure's allocation size is 12 bytes after trailing padding.
+In LLVM's C++ API, a module's `DataLayout` can answer questions about allocation sizes and field offsets. A frontend should obtain the layout from its target machine and attach it to the module before making target-dependent decisions.
 
-| Byte offsets | Contents |
-| --- | --- |
-| 0 | i8 field |
-| 1–3 | Padding |
-| 4–7 | i32 field |
-| 8–9 | i16 field |
-| 10–11 | Trailing padding |
+```cpp
+const llvm::DataLayout &DL = M.getDataLayout();
+const llvm::StructLayout *SL = DL.getStructLayout(RecordTy);
+uint64_t offset = SL->getElementOffset(1);
+llvm::TypeSize stride = DL.getTypeAllocSize(RecordTy);
+```
 
-The second structure begins 12 bytes after the first. Its i32 field begins at offset 16 from the array base. A frontend using the sum of field widths as the stride would calculate an incorrect address.
+This fragment assumes an existing module and a sized structure type. The allocation size is represented by TypeSize, which can also represent scalable sizes. Code that needs a plain integer must establish that the size is fixed. Pointer widths can vary by address space, so even a seemingly harmless assumption that every pointer is eight bytes can be wrong.
 
-LLVM's DataLayout describes target-specific representation properties. Use its allocation-size and struct-layout facilities when implementing a frontend. A packed structure has different layout rules, and its fields may need lower alignment on loads and stores.
+## Why the layout belongs to the target
 
-## Integer interpretation
-
-The same i8 bits can represent 255 under unsigned interpretation or -1 under signed interpretation. Sign extension to i16 copies the high bit, producing the representation of -1. Zero extension fills the new bits with zero, producing 255. The conversion instruction records the interpretation that the type alone does not supply.
+A module can be inspected without executing it, but code that hard-codes offsets is already making a representation choice. Retargeting such a module requires revisiting those choices. Prefer typed address calculations where possible and use the target's layout API where concrete sizes are necessary. Chapter 05 connects these rules to the instructions that calculate and access addresses.
 
 [Course index](README.md)
