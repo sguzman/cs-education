@@ -40,4 +40,20 @@ A parser that instead groups the expression as `(x + 3) * 2` changes its meaning
 
 Type checking then resolves x and verifies the arithmetic operators. The emitter receives a tree whose meaning has already been established.
 
+## Parsing precedence
+
+A recursive-descent parser can give multiplication tighter precedence by placing it in a lower-level parsing routine. A sum consists of products separated by plus signs. A product consists of atoms separated by multiplication signs.
+
+```text
+sum     := product ("+" product)*
+product := atom ("*" atom)*
+atom    := integer | name | "(" sum ")"
+```
+
+For `x + 3 * 2`, the sum parser first obtains the atom x through the product parser. It then sees the plus and requests another product. That product consumes both 3 and 2. The resulting tree has addition at the root and multiplication on the right.
+
+Parentheses call the sum parser recursively. This lets `(x + 3) * 2` form a different tree without changing the arithmetic instructions available in LLVM. The frontend determines source grouping before emitting IR.
+
+A parser should also retain the source span of each node. When a closing parenthesis is missing, the diagnostic can point to the relevant token instead of reporting a later failure in code generation.
+
 [Course index](README.md)
