@@ -1,6 +1,6 @@
 # Proficiency milestones
 
-Use this guide before choosing any assessment. It covers all 65 tracks and the five competencies in each track. The descriptions are learning targets, not automatic grades.
+Use this guide before choosing any assessment. It covers all 75 tracks and the five competencies in each track. The descriptions are learning targets, not automatic grades.
 
 ## Grade bands
 
@@ -19,7 +19,7 @@ Use the [grading model](grading-model.md) for the 0–100 score. Concept and app
 
 A stable competency score needs at least 20 reviewed questions across multiple sessions, including varied difficulty and application. Delayed and transfer evidence must be fresh. Keep each competency separate. The track score is the equal-weight mean only when all five competencies have reportable scores. Record component scores, evidence, dates and question versions.
 
-Each track lists five competencies. Each competency has its own A, B, C, D and F working-knowledge criteria, with specific tasks for that subject. Across 65 tracks this gives 325 competency progressions and 1,625 grade descriptions. Use them to select evidence and study targets at the intended depth. A single example or short screen cannot establish a grade. Assess the entire track scope using the scoring rules above. An A describes the assessed material and does not establish a degree or research readiness.
+Each track lists five competencies. Each competency has its own A, B, C, D and F working-knowledge criteria, with specific tasks for that subject. Across 75 tracks this gives 375 competency progressions and 1,875 grade descriptions. Use them to select evidence and study targets at the intended depth. A single example or short screen cannot establish a grade. Assess the entire track scope using the scoring rules above. An A describes the assessed material and does not establish a degree or research readiness.
 
 ## Study milestones
 
@@ -42,6 +42,7 @@ These milestone thresholds are study targets. A high track mean cannot compensat
 - [T51–T60](proficiency/T51-T60.md)
 
 - [T61–T65](proficiency/T61-T65.md)
+- [T66–T75](proficiency/T66-T75.md)
 
 ## Assessment interface
 
