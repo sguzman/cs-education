@@ -74,3 +74,18 @@ Choose campaigns during C03. These are alternatives and can be pursued independe
 | [C72 AArch64 ABI lab](../campaigns/C72-arm-aarch64-assembly.md) | Planned | T63 foundations | None recorded |
 | [C73 RISC-V assembly and ABI lab](../campaigns/C73-risc-v-assembly.md) | Planned | T64 foundations | None recorded |
 | [C74 Lua embedding and library project](../campaigns/C74-lua.md) | Planned | T65 foundations | None recorded |
+
+## Verification, graphics and systems campaigns
+
+| Campaign | State | Dependency | Evidence |
+| --- | --- | --- | --- |
+| [C75 Lean formal verification](../campaigns/C75-lean-verification.md) | Planned | T66 foundations | None recorded |
+| [C76 GPU programming](../campaigns/C76-gpu-programming.md) | Planned | T67 foundations | None recorded |
+| [C77 CUDA](../campaigns/C77-cuda.md) | Planned | T68 foundations | None recorded |
+| [C78 Computer graphics](../campaigns/C78-computer-graphics.md) | Planned | T69 foundations | None recorded |
+| [C79 Vulkan](../campaigns/C79-vulkan.md) | Planned | T70 foundations | None recorded |
+| [C80 Linux kernel engineering](../campaigns/C80-linux-kernel.md) | Planned | T71 foundations | None recorded |
+| [C81 LLVM](../campaigns/C81-llvm.md) | Planned | T72 foundations | None recorded |
+| [C82 WebAssembly](../campaigns/C82-webassembly.md) | Planned | T73 foundations | None recorded |
+| [C83 Physics simulation](../campaigns/C83-physics-simulation.md) | Planned | T74 foundations | None recorded |
+| [C84 Computational geometry](../campaigns/C84-computational-geometry.md) | Planned | T75 foundations | None recorded |
