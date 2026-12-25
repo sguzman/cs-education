@@ -54,4 +54,32 @@ For x equal to 5, the first store initializes the slot to 5. The load produces 5
 
 When the slot does not escape and its uses meet promotion requirements, a pass can replace this sequence with an addition and return. For branches, promotion may introduce phi nodes. The frontend's environment must still distinguish shadowed bindings, since two source variables with the same spelling can denote different slots.
 
+## Lowering a conditional expression
+
+Suppose a source language defines `if flag then a + 1 else a - 1` as an expression. Only the selected arm is evaluated. The frontend can create two blocks and a join.
+
+```llvm
+define i32 @adjust(i1 %flag, i32 %a) {
+entry:
+  br i1 %flag, label %up, label %down
+up:
+  %plus = add i32 %a, 1
+  br label %join
+down:
+  %minus = sub i32 %a, 1
+  br label %join
+join:
+  %value = phi i32 [ %plus, %up ], [ %minus, %down ]
+  ret i32 %value
+}
+```
+
+The emitter creates the branch, emits each arm and remembers its final block. The phi associates each result with the block that reaches the join. For a nested conditional, the final block can be a newly created inner join. Using the original arm's entry block as the predecessor would be incorrect.
+
+## Binding mutable names
+
+A straightforward frontend can allocate a stack slot for a mutable local, store its initial value and emit loads and stores on subsequent accesses. Eligible allocations can later be promoted to SSA. This approach simplifies initial lowering while preserving a clear source-level binding model.
+
+The environment must also represent lexical scope. An inner declaration of a name shadows the outer binding. When leaving that scope, the emitter restores the outer environment. A valid IR function can still be wrong if it reads the wrong binding.
+
 [Course index](README.md)
