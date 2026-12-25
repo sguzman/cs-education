@@ -32,4 +32,36 @@ merge:
 
 This function uses wrapping subtraction. For the minimum signed value, the result cannot represent the mathematical absolute value in the same signed width. A source language that traps or uses larger integers needs different lowering. The frontend's semantic rules determine the correct implementation.
 
+## An expression language from source to IR
+
+Consider a small language with integer literals, variables, addition and conditional expressions. Its semantics specify 32-bit wrapping arithmetic and evaluation of only the selected conditional arm. These choices determine the IR an emitter may produce.
+
+The expression `if x < 0 then 0 - x else x` can lower to a branch and phi.
+
+```llvm
+define i32 @magnitude(i32 %x) {
+entry:
+  %negative = icmp slt i32 %x, 0
+  br i1 %negative, label %neg, label %keep
+neg:
+  %n = sub i32 0, %x
+  br label %merge
+keep:
+  br label %merge
+merge:
+  %result = phi i32 [ %n, %neg ], [ %x, %keep ]
+  ret i32 %result
+}
+```
+
+For x equal to -4, the negative arm computes 4. For x equal to 4, the keep arm supplies 4. The minimum signed value remains the same bit pattern after wrapping subtraction. A language that promises an unbounded mathematical absolute value would need a different representation.
+
+## Emitter state
+
+An emitter typically tracks a current function, a current insertion block and an environment of source bindings. Recursive generation can change the insertion block. In particular, a nested conditional may create its own merge block. The outer conditional must record the actual block from which the inner expression exits.
+
+Keep type checking separate enough that the emitter receives resolved names and compatible types. If a source expression is invalid, report the source location before constructing malformed IR. Verify each generated function during development to catch structural defects close to their origin.
+
+A reference interpreter for the same small language can serve as a behavioral comparison. Its arithmetic and evaluation order must match the language specification. A discrepancy is meaningful only when both implementations are given a defined input.
+
 [Course index](README.md)
