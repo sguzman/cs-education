@@ -18,4 +18,14 @@ The evaluation may report eliminated loads and runtime. These measure different 
 
 Follow one example from the paper through the analysis. Record which facts are established at each point and why the transformation is legal. Then examine whether the evaluation covers programs resembling the ones you intend to study.
 
+## Reading the evidence behind a claim
+
+Imagine a paper reporting that a new analysis eliminates more redundant loads. Begin by identifying the property the analysis computes and the assumptions under which it is sound. Then follow a small example through the analysis. The useful detail is how each fact becomes available and why it permits a load to be removed.
+
+The evaluation may compare the number of removed loads with runtime. These outcomes can diverge. Removing a load from a rarely executed branch changes the static count while contributing little to execution time. Conversely, removing one load in a frequently executed loop may have a large effect.
+
+Inspect the baseline carefully. A comparison against an unoptimized compiler answers a different question from a comparison against an established optimization pipeline. Record the compiler revision, target and workloads before interpreting the reported improvement.
+
+A useful reading note separates claims supported by proof, claims supported by measurements and claims left for future work. This makes later comparisons between papers more precise.
+
 [Course index](README.md)
