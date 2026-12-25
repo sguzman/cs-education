@@ -2,7 +2,11 @@
 
 **Stage** — C · Foundation
 
-An LLVM module groups functions, global variables and declarations. A declaration describes an entity defined elsewhere. A definition supplies its implementation or initializer.
+A single function rarely forms an entire program. Functions call one another, refer to global objects and cross boundaries between separately compiled files. LLVM modules organize these relationships and carry information needed to generate compatible code.
+
+## Definitions and declarations
+
+A module contains functions and global variables. A definition supplies a body or initializer. A declaration describes something whose definition is supplied elsewhere.
 
 ```llvm
 declare i32 @external_count(ptr)
@@ -15,66 +19,68 @@ entry:
 }
 ```
 
-The declaration tells LLVM the function's parameter and return types. The call transfers control according to the function's calling convention. Linking must eventually resolve the external symbol when the program requires it.
+The declaration establishes the type used at the call site. The eventual linked program must resolve the symbol to a compatible implementation when it is needed. LLVM can verify the local structure of the module without proving that an external library actually implements the declared interface.
+
+A global variable differs from a local SSA value because it denotes storage. Its initializer supplies initial contents. A global marked `constant` carries a promise that its contents will not be modified under the relevant semantics. An ordinary `global` can be writable.
 
 ## Linkage and visibility
 
-A global symbol can be available outside its module or restricted to the module. Linkage affects how definitions are combined and whether other code may refer to them. An optimizer can make stronger assumptions about a function whose implementation cannot be replaced by another definition.
+Linkage controls how definitions participate in linking. An `internal` function is local to its module. An externally linked definition can be referenced from other modules. Some linkage kinds permit multiple definitions or allow a definition to be discarded under specific conditions. These distinctions influence whether the optimizer can assume it knows the implementation of a call.
 
-Function attributes communicate properties such as memory effects or whether a call can return. They are semantic promises. An incorrect attribute can make a transformation appear legal when it changes the program's behavior.
+Visibility is a related object-format concept that affects how symbols are exposed across dynamic linking boundaries. Its meaning depends on the target and platform. A function's presence in the IR does not automatically imply that it will be exported by a shared library.
 
-## Interfaces and targets
+Suppose one module defines an internal helper and a public entry point. The helper's body may be inlined or removed if no remaining use requires it. If a symbol can be replaced through the platform's linking rules, assumptions about its implementation need additional justification.
 
-The IR function signature captures types, but the target ABI also defines how arguments and results are passed. Calling conventions and parameter attributes can affect that interface. When integrating generated code with a host program, match the target triple, data layout and calling convention to the host.
+## Function signatures and calling conventions
 
-## A module boundary
-
-Imagine one module defines `@count_plus_one` and another defines `@external_count`. The first module can declare the latter's signature before its body is available. The linker connects references to definitions when producing the final program.
-
-A signature mismatch is particularly dangerous at a native boundary. A caller expecting an integer and a callee returning a value through a different ABI mechanism may disagree about where the result resides. Matching the source-level type names alone does not establish a compatible machine interface.
-
-## Resolving a declaration
-
-Suppose one module contains a declaration of `@scale` and another contains its definition. The first module can call scale without knowing its implementation. The linker later resolves the symbol, subject to linkage and visibility rules.
+The IR signature describes parameter and result types. The calling convention specifies how caller and callee cooperate at the machine boundary. On a real target, this includes register and stack use, preserved registers and rules for returning values.
 
 ```llvm
-declare i32 @scale(i32)
-
-define i32 @twice_scaled(i32 %x) {
+define i32 @combine(i32 %a, i32 %b) {
 entry:
-  %first = call i32 @scale(i32 %x)
-  %second = call i32 @scale(i32 %first)
-  ret i32 %second
+  %sum = add i32 %a, %b
+  ret i32 %sum
 }
 ```
 
-The second call consumes the first call's result. If scale has observable effects, a compiler cannot generally merge the calls or change their order. Attributes can communicate additional facts, but those facts must hold for the actual implementation.
+The addition is simple, but its machine implementation depends on the target. A platform ABI may pass the arguments in particular registers and return the result in a designated register. A different ABI may choose different registers. The target triple alone is not a replacement for checking the calling convention and relevant parameter attributes.
 
-A declaration's type and calling convention describe the call interface. Native interoperability also depends on the target ABI and parameter attributes. A successful link resolves a symbol name. It does not by itself prove that both sides agree on the interface.
+An aggregate result can require special handling. Frontends may lower a source-level structure return into a pointer parameter with an `sret` attribute, following platform ABI rules. Interoperability therefore requires compatible lowering on both sides of a call, including attributes where applicable.
 
-## Following a module boundary
+## Attributes as promises
 
-Imagine two source files compiled separately. The caller uses a function named scale. Its IR can declare the interface before the callee's body is available.
+Attributes communicate properties that optimizers may rely on. A function with a restrictive memory-effects attribute permits reasoning about which memory it can read or write. An attribute that promises a function returns constrains assumptions about control flow. Such promises must be justified by the implementation and the precise LLVM semantics.
 
-```llvm
-declare i32 @scale(i32)
+For example, incorrectly marking a function as having no memory effects can allow an optimizer to remove a call whose result is unused even though the function writes to a file. Verifier success does not establish that the promise is true. The frontend or transformation that adds the attribute is responsible for its validity.
 
-define i32 @compute(i32 %x) {
-entry:
-  %scaled = call i32 @scale(i32 %x)
-  %result = add i32 %scaled, 1
-  ret i32 %result
-}
+## From modules to a program
+
+An LLVM module can be serialized as bitcode or emitted as a target object. Object files contain sections, symbols and relocation records. A linker combines compatible objects, resolves references and applies or preserves relocations as appropriate for the output.
+
+A small C example makes the boundary concrete.
+
+```c
+/* helper.c */
+int twice(int x) { return x * 2; }
 ```
 
-The declaration specifies a function taking an i32 and returning an i32. The definition in another module supplies the body. The linker or JIT resolves the reference according to the platform's symbol rules.
+```c
+/* main.c */
+extern int twice(int);
+int main(void) { return twice(3) == 6 ? 0 : 1; }
+```
 
-A declaration can carry attributes describing memory effects or other properties. Such attributes are promises that enable reasoning. If a function is incorrectly described as having no relevant memory effects, an optimizer may move or remove a call in ways that change observable behavior.
+With a compatible Clang toolchain, compile the files separately and then link them.
 
-## Linkage and visibility
+```sh
+clang -c helper.c -o helper.o
+clang -c main.c -o main.o
+clang main.o helper.o -o demo
+./demo
+```
 
-A module-local definition can often be optimized with stronger knowledge of its uses. An externally visible definition may be referenced by code outside the current module. Linkage, visibility and platform rules influence whether a definition can be replaced or discarded.
+The declaration lets main.c compile before the body of twice is available. The linker supplies the connection. A missing helper object typically produces an unresolved-symbol error. A mismatched declaration can be more dangerous because symbol resolution alone does not establish ABI compatibility.
 
-Linking and optimization interact. Whole-program or link-time optimization can make additional definitions available, but the compiler still must respect the applicable symbol and ABI contracts. A symbol that resolves successfully can have an incompatible calling convention, producing incorrect execution despite successful linking.
+Link-time optimization can preserve IR until a later stage, giving the optimizer visibility across translation units. This changes when some optimization decisions occur. The external interface must still obey the program's linking and ABI contracts.
 
 [Course index](README.md)
