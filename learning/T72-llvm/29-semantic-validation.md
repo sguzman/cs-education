@@ -60,6 +60,55 @@ Translation validators model supported LLVM instructions and seek a counterexamp
 
 Combine validation with structural verification and regression tests. Each answers a different question. A verifier can reject malformed IR, a test can preserve a known example, and a semantic argument addresses the transformation's allowed behaviors.
 
+
+## A directional counterexample
+
+Consider two functions that differ only in an overflow promise.
+
+```llvm
+define i8 @src(i8 %x) {
+entry:
+  %r = add i8 %x, 1
+  ret i8 %r
+}
+
+define i8 @tgt(i8 %x) {
+entry:
+  %r = add nsw i8 %x, 1
+  ret i8 %r
+}
+```
+
+For x equal to 126, both return the bit pattern 127. For x equal to 127, the source wraps to hexadecimal 80. The target produces poison because signed overflow violates nsw. The target has introduced invalidity for an input where the source returned a concrete value. The rewrite is therefore not a valid general refinement.
+
+If the transformation runs in the opposite direction, removing nsw makes the overflowing case more defined. The direction of comparison is essential. Testing only nonoverflowing inputs would miss the distinction.
+
+## A guarded operation
+
+Suppose a source function branches around division when the divisor is zero. Moving the division before the branch can introduce immediate undefined behavior on the zero-divisor path. A later select cannot undo that execution. For signed division, the minimum signed value divided by minus one is another invalid case.
+
+Contrast this with an unselected poison-producing addition. A select with a concrete condition does not propagate poison from its unselected value operand. A transformation still needs to account for the condition and the other uses of the value.
+
+## Translation validation
+
+A translation validator compares a particular source and target representation under a model of their semantics. Alive2 is one research tool for LLVM IR refinement checks. Its supported operations, bounds and LLVM compatibility matter to the result.
+
+For an installation with a compatible alive-tv, save the preceding source and target functions in a file and run
+
+```sh
+alive-tv example.ll
+```
+
+The names src and tgt identify the pair in this form of the tool's input. The example is intentionally invalid as a general transformation. A useful result identifies a counterexample or explains why the check could not be completed. The command has not been run as part of this course revision.
+
+A counterexample must be interpreted under the tool's model and assumptions. A timeout is inconclusive. A bounded loop check can establish a result only within its modeled bounds. Unsupported instructions or mismatched tool versions can prevent a meaningful conclusion.
+
+## Combining evidence
+
+Run the LLVM verifier to check structure. Use focused regression tests to preserve the intended rewrite and its boundary cases. Use semantic reasoning or translation validation to investigate preservation of behavior. Each form of evidence addresses a different failure mode.
+
+For a transformation that adds flags, identify the analysis establishing the required range. Then examine whether that fact holds on every path where the instruction executes. A fact known only after a branch cannot justify an instruction moved before that branch. This connection between control flow and semantic promises is central to validating real optimization passes.
+
 ---
 
 **[← Previous](28-reduction-and-diagnosis.md) · [Index](README.md) · [Next →](30-performance-evaluation.md)**
