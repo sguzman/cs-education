@@ -68,4 +68,18 @@ Consider a call between two loads. Even if the call has no direct SSA dependency
 
 MemorySSA provides a graph for navigating potential memory dependencies. Alias analysis can refine the search for a relevant clobber. Neither mechanism removes the need to respect volatile and atomic semantics.
 
+## Access sizes are part of the question
+
+Two different starting addresses can still refer to overlapping bytes. A four-byte load at p overlaps a four-byte store at p + 2. A query about the pointer values alone cannot establish that these memory accesses are independent. LLVM alias queries use locations that include size information when available.
+
+The usual answers distinguish no alias, may alias, partial alias and must alias. Must alias describes locations that begin at the same address under the query's conditions. May alias is a conservative answer and does not establish that overlap occurs at runtime.
+
+## Walking a memory dependence
+
+Consider a load from p, a store through q and a second load from p. If analysis proves the store cannot affect the first location, the second load may be replaceable by the first value. If the answer is may alias, the optimizer needs more information or must retain the load.
+
+MemorySSA represents memory effects using a graph of memory definitions, uses and phis. A store can introduce a MemoryDef. A load can be represented as a MemoryUse. At a control-flow merge, a MemoryPhi combines reaching memory states. This representation organizes potential dependencies. Alias analysis can help a walker skip a definition that cannot clobber the queried location.
+
+A call requires a summary of its effects. A function can read or write memory reachable through arguments, access other memory, or have effects described by its attributes. Incorrectly declaring a function's memory behavior can invalidate subsequent optimizations. The relevant question is whether the call can affect the specific location and ordering being analyzed.
+
 [Course index](README.md)
