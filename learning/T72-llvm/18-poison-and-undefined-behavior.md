@@ -10,4 +10,17 @@ Poison may propagate through computations. Certain uses, such as a branch condit
 
 Correct transformations must account for these cases in addition to ordinary arithmetic. A proof based only on mathematical integers can miss the finite-width and poison semantics of IR.
 
+## A flag changes the contract
+
+For `i8`, the signed range is -128 through 127. Adding one to 127 with an ordinary add yields the bit pattern for -128. Adding one with `nsw` produces poison.
+
+```llvm
+%a = add i8 127, 1
+%b = add nsw i8 127, 1
+```
+
+The first result is a concrete bit pattern. The second is poison. Poison is not an immediate trap at the instruction. It can propagate, and certain uses can cause undefined behavior. For example, branching on poison is undefined.
+
+A transformation that inserts `nsw` into an arbitrary addition may introduce poison on a previously defined input. A range proof that excludes signed overflow can justify the flag. The distinction also explains why replacing LLVM arithmetic with mathematical integer arithmetic in a proof requires explicit range assumptions.
+
 [Course index](README.md)
