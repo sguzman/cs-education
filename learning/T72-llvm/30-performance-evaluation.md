@@ -18,4 +18,14 @@ To study runtime, compile both versions with the same target and settings. Run t
 
 If the result differs, inspect machine code and relevant counters where available. Report compilation cost and code size as separate outcomes. A useful conclusion states which workloads improved, which regressed and what evidence supports the explanation.
 
+## Separating a measurement from an explanation
+
+Suppose two builds produce the same output but one appears faster in a single run. The observation is a starting point. Startup, background activity, temperature and frequency changes can all affect elapsed time.
+
+A controlled comparison uses identical inputs and records repeated measurements for both builds. Interleaving runs can reduce the effect of gradual changes in machine state. Report the distribution and the number of runs alongside a central estimate. Preserve the raw data so another reader can inspect outliers.
+
+Next compare generated machine code. If both versions produce identical instructions, a claimed runtime improvement needs another explanation. If the code differs, inspect memory accesses, branches and register spills. Hardware counters can help where available, although counters and sampling methods have their own limitations.
+
+Compile time is a separate outcome. A more expensive optimization may be worthwhile for a long-running program and undesirable for an interactive JIT. The evaluation should state which cost matters for the intended deployment and how the measured workload represents it.
+
 [Course index](README.md)
