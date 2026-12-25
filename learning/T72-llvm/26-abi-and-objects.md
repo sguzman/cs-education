@@ -1,0 +1,13 @@
+# 26 · ABI and object emission
+
+**Stage** — A · Advanced study
+
+Code generation must produce a function that other compiled code can call. The target ABI defines details such as argument placement, stack alignment and preserved registers.
+
+An IR signature alone does not settle every machine-level detail. Aggregates may be passed in registers or memory depending on their layout and the ABI. A frontend must lower interfaces in a way consistent with the surrounding toolchain.
+
+Object emission records machine instructions and associated metadata in a target object format. External references may remain unresolved until linking. Relocations carry the information needed to patch or otherwise resolve those references.
+
+When an interface fails, compare the caller and callee's target, calling convention and parameter attributes. A function can compute the right value internally and still fail because its caller supplies arguments in an incompatible form.
+
+[Course index](README.md)
