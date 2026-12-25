@@ -28,3 +28,7 @@ Use nix.dev tutorials and the Nix reference manual. Build a derivation and devel
 ## Resources
 
 The [resource directory](language-resources.md) links nix.dev, the Nix reference manual, NixOS manual and Home Manager manual. Record versions with exercises.
+
+## Reading
+
+Use B069 in the [book catalog](../reading/books.md) as a community guide, alongside the official Nix manuals.
