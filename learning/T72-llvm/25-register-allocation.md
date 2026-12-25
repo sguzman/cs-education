@@ -10,4 +10,19 @@ Spilling adds memory traffic. Splitting live ranges can reduce pressure by allow
 
 The best allocation depends on the target and execution frequency. A spill inside a frequently executed loop can matter more than one on a rarely taken path.
 
+## A small interference example
+
+Suppose a function computes a, then b, then c, and finally uses all three. At the final operation, all three values are live. If only two suitable registers are available, the allocator needs another strategy, such as spilling one value.
+
+```mermaid
+flowchart LR
+  A["a live"] --- B["b live"]
+  B --- C["c live"]
+  A --- C
+```
+
+The edges represent overlapping live ranges in this simplified example. Actual allocators also consider register classes, instruction constraints and spill costs.
+
+A spill may store a value to a stack slot and reload it near a use. The cost depends on execution frequency. Spilling inside a hot loop can be expensive even when the function contains only one static spill instruction.
+
 [Course index](README.md)
