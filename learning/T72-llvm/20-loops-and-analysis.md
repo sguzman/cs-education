@@ -76,4 +76,38 @@ Replacing the loop with a closed formula requires care. Multiplication followed 
 
 Loop transformations use these facts to reason about iteration counts and dependencies. A correct transformation must account for zero iterations, exits and arithmetic constraints as well as the common positive case.
 
+## Identifying a natural loop
+
+Suppose entry branches to header, header branches to body or exit, and body branches back to header. Header dominates body. The edge from body to header is a back edge, and the natural loop includes the header and blocks that can reach the back-edge source without passing through the header again.
+
+A loop may have several back edges or exits. A control-flow graph can also be irreducible, with a cyclic region entered at multiple points. Such a region does not necessarily have a single dominating header and cannot simply be treated as one natural loop.
+
+## Induction and trip counts
+
+```llvm
+define i32 @sum(ptr %a, i64 %n) {
+entry:
+  br label %header
+header:
+  %i = phi i64 [ 0, %entry ], [ %next, %body ]
+  %acc = phi i32 [ 0, %entry ], [ %sum, %body ]
+  %more = icmp ult i64 %i, %n
+  br i1 %more, label %body, label %exit
+body:
+  %p = getelementptr i32, ptr %a, i64 %i
+  %v = load i32, ptr %p, align 4
+  %sum = add i32 %acc, %v
+  %next = add i64 %i, 1
+  br label %header
+exit:
+  ret i32 %acc
+}
+```
+
+Assume n is a valid array length and the pointer supports each access. The induction variable starts at zero and increases by one on each body execution. With n equal to three, the body visits indices 0, 1 and 2, then the header exits at 3. With n equal to zero, the body never executes and the result is zero.
+
+Scalar evolution can describe certain values as recurrences, including an initial value and a step. Its ability to derive a trip count depends on the exit condition and facts about overflow. A syntactically simple increment is insufficient when wraparound could change termination.
+
+Loop transformations must also respect memory dependencies. Unrolling replicates body operations and reduces branch overhead, but increases code size. Vectorization can combine iterations when the dependence and numerical rules allow it. The fact that two iterations use different indices does not establish independence if their pointers can overlap.
+
 [Course index](README.md)
