@@ -39,4 +39,14 @@ Each stage operates on the output of earlier stages. Inspecting only the final r
 
 A pass that leaves control flow unchanged may preserve some analyses, but that fact alone does not preserve every analysis. Memory changes can invalidate memory-related results.
 
+## Reading a pipeline step by step
+
+Consider a function that stores 4 in a local slot, loads it and branches on whether the loaded value is positive. One branch adds 2 and the other returns 0.
+
+Promotion can replace the load with the known value 4. Constant folding can then replace the comparison with true. Control-flow simplification can remove the unreachable branch. Dead-code elimination can remove instructions whose results are no longer used.
+
+The passes cooperate because each changes the representation available to the next. In a real pipeline, a pass may perform several of these steps. To identify the source of a surprising change, inspect intermediate output at a known pass boundary.
+
+The pipeline also has analysis dependencies. A pass that changes the graph must update or invalidate dominance information. A later pass must not use an old dominator tree as if it described the new graph.
+
 [Course index](README.md)
