@@ -135,6 +135,54 @@ At the machine boundary, identify argument locations and the return register for
 
 The final assembly is specific to the target and toolchain. Preserve the exact commands and inspect the actual output rather than treating an illustrative sequence as guaranteed. Structural verification and matching sample results provide useful evidence, with semantic reasoning covering the cases those checks do not establish.
 
+## A complete execution trace
+
+Take the array [3, −2, 5] with n equal to 3. The test block receives the index and total from the predecessor that entered it. At entry both values are zero. Each body execution loads the element indexed by the current index.
+
+| Header visit | Index | Total on entry | Loaded value | Total on the latch |
+| --- | ---: | ---: | ---: | ---: |
+| First | 0 | 0 | 3 | 3 |
+| Second | 1 | 3 | −2 | 3 |
+| Third | 2 | 3 | 5 | 8 |
+| Fourth | 3 | 8 | No load | No latch |
+
+On the second visit the positive comparison is false. Control goes directly from body to latch, so the latch phi chooses the old total. On the first and third visits, the include block computes the new total and the latch phi chooses that value. The next index is computed on every visit to the latch.
+
+At the fourth header visit, the comparison is false. The exit block returns the header's total, 8. No access to element 3 occurs. For n equal to zero, the first header visit goes directly to exit and the pointer is never dereferenced.
+
+## Establishing the loop invariant
+
+At the header, the index identifies the number of elements already processed. The total is the sum of positive elements among those processed. Initially the processed prefix is empty and both values are zero.
+
+Assume the invariant holds at a header visit with index less than n. The body reads the next element. If it is positive, the include block adds it. Otherwise the total is unchanged. The latch increments the index in either case. The values entering the next header therefore describe the prefix extended by one element.
+
+When the test fails for a nonnegative n, the processed prefix contains n elements. The return value is the required sum. For nonpositive n, the initial test fails and the result is zero. The argument assumes valid accesses for the processed elements and that the source's signed sum does not overflow.
+
+## A possible control-flow simplification
+
+The branch on positivity can sometimes be represented with a select. The loop body below illustrates the local value change within the surrounding loop.
+
+```llvm
+define i32 @positive_contribution(i32 %total, i32 %value) {
+entry:
+  %positive = icmp sgt i32 %value, 0
+  %added = add i32 %total, %value
+  %updated = select i1 %positive, i32 %added, i32 %total
+  ret i32 %updated
+}
+```
+
+The addition here is unflagged and wraps at 32 bits. On an input where value is negative, the select chooses total. Computing the unselected addition does not introduce an invalid memory access or a call. The corresponding loop can keep the load on its executing path and use this selection for the updated total.
+
+This is a local illustration, not a promise that a particular LLVM pipeline will emit a select. A backend might still choose a branch. If the conditional arm contained an observable call, executing both arms before a select could change behavior.
+
+## Separating correctness and performance
+
+The invariant explains the source algorithm. The IR trace explains how its values move through the graph. To compare a transformed function, use the same valid inputs and inspect the changed operations and their preconditions. A verifier can establish that phi operands match predecessors and definitions dominate their uses.
+
+For a performance comparison, record the target and inspect the actual machine code. The branch and select versions may differ in dependency length, prediction behavior and instruction count. The distribution of positive values matters to branch prediction. Measurements on one distribution cannot establish the result for every workload.
+
+
 ---
 
 **[← Previous](32-research-experiment.md) · [Index](README.md) · [Next →](verification.md)**
