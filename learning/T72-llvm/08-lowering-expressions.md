@@ -2,84 +2,80 @@
 
 **Stage** — C · Foundation
 
-Lowering translates a source construct into simpler operations. For an expression tree, a natural implementation recursively lowers each child and then emits the operation that combines their values.
+Lowering converts a representation convenient for understanding source programs into one convenient for analysis and execution. In the [expression compiler](examples/expression.py), the parser produces a tree and the emitter produces LLVM instructions. The emitter's central operation returns the name or literal representing the value of each subtree.
+
+## Recursive emission
+
+Consider `x + 3 * y`. The tree's root is addition. To emit it, first obtain the left operand, then emit the right subtree. A name such as x already has an IR representation, `%x`. The multiplication needs a new instruction. Its result becomes the right operand of the addition.
 
 ```llvm
-define i32 @square_plus(i32 %x, i32 %y) {
+define i64 @expression(i64 %x, i64 %y) {
 entry:
-  %square = mul i32 %x, %x
-  %result = add i32 %square, %y
+  %v0 = mul i64 3, %y
+  %v1 = add i64 %x, %v0
+  ret i64 %v1
+}
+```
+
+The implementation maintains a counter to generate distinct local names. Emitting an instruction appends it to the current block and returns its name. A literal needs no instruction. A variable reference needs no instruction when the variable already denotes an SSA value.
+
+For `(x + y) * (x - y)`, the emitter generates two independent results before multiplying them. Their order follows the traversal. For this language, the arithmetic operations have no side effects and wrap on overflow. A language with trapping arithmetic or effectful calls would require additional reasoning about evaluation order.
+
+## The environment
+
+A compiler maintains an environment mapping source names to bindings. A binding can contain a type, a declaration location and a representation. For an immutable local, the representation may be an SSA value. For a mutable local, an initial implementation can use a stack allocation.
+
+Suppose a source program declares x, changes x, and then reads it. The frontend can emit a store for the initial value, a load to obtain the old value, an addition, a store for the new value and a final load. The local's source-level name remains stable while its contents change.
+
+```llvm
+define i32 @increment(i32 %initial) {
+entry:
+  %slot = alloca i32, align 4
+  store i32 %initial, ptr %slot, align 4
+  %old = load i32, ptr %slot, align 4
+  %next = add i32 %old, 1
+  store i32 %next, ptr %slot, align 4
+  %result = load i32, ptr %slot, align 4
   ret i32 %result
 }
 ```
 
-The frontend first obtains the value for x. It emits a multiplication and then adds y. The result of each emitted instruction can be returned to the caller of the code-generation routine as an IR value.
+For a promotable local, the memory-to-register pass can replace this sequence with the addition and return. Entry-block allocations used only in suitable loads and stores are a common frontend strategy. Escaping addresses and other uses can prevent direct promotion.
 
-## Environments
+## Scope and shadowing
 
-A symbol environment associates source names with their meanings. In a simple immutable language, a name may map directly to an SSA value. In a language with mutable locals, the frontend can initially map the name to a stack slot and emit loads and stores.
+A nested scope introduces a new binding that can hide an outer one. An implementation can keep a stack of maps. Name lookup starts at the innermost map and proceeds outward. On leaving the scope, the compiler removes its map.
 
-Nested scopes require a way to shadow names. An inner declaration can hide an outer declaration without changing the outer binding. A stack of environments is one implementation. Entering a scope pushes a frame and leaving it restores the previous frame.
+For example, an outer x might refer to `%a` while an inner x refers to `%b`. After the inner scope ends, a reference to x must again resolve to `%a`. Mutating the outer map when introducing the inner binding would lose that information. The emitted IR could still verify while computing the wrong result.
 
-## Control flow and expression results
+## Conditional values
 
-An expression that contains a conditional needs more than a single instruction. The emitter creates blocks for the branches and arranges a join. If the expression returns a value, a phi can merge the results from the actual predecessor blocks. Nested conditionals can change which blocks reach the join, so the emitter must track the final block of each branch.
-
-## A conditional expression
-
-Consider a language expression that chooses between x plus one and x minus one. A frontend creates a condition block, two computation blocks and a merge block. The merge contains a phi whose incoming values correspond to the actual blocks that branch to it.
-
-If a branch contains a nested conditional, its final block may differ from the block originally created for that branch. Recording the original block as the phi predecessor can produce invalid IR. The emitter must use the block that actually terminates with a branch to the merge.
-
-For mutable locals, a stack slot offers a simple initial representation. Promotion can later replace eligible loads and stores with SSA values.
-
-## Lowering a mutable binding
-
-A frontend can maintain an environment mapping a source name to its storage location. A read emits a load. An assignment emits a store. This simple strategy leaves promotion to an optimization pass.
+A conditional expression can require control flow. Imagine a language expression that returns x + 1 when a condition is true and x − 1 otherwise.
 
 ```llvm
-define i32 @accumulate(i32 %x) {
+define i32 @adjust(i1 %condition, i32 %x) {
 entry:
-  %slot = alloca i32
-  store i32 %x, ptr %slot
-  %old = load i32, ptr %slot
-  %new = add i32 %old, 3
-  store i32 %new, ptr %slot
-  %result = load i32, ptr %slot
-  ret i32 %result
-}
-```
-
-For x equal to 5, the first store initializes the slot to 5. The load produces 5, the addition produces 8, and the second store updates the slot. The final load returns 8.
-
-When the slot does not escape and its uses meet promotion requirements, a pass can replace this sequence with an addition and return. For branches, promotion may introduce phi nodes. The frontend's environment must still distinguish shadowed bindings, since two source variables with the same spelling can denote different slots.
-
-## Lowering a conditional expression
-
-Suppose a source language defines `if flag then a + 1 else a - 1` as an expression. Only the selected arm is evaluated. The frontend can create two blocks and a join.
-
-```llvm
-define i32 @adjust(i1 %flag, i32 %a) {
-entry:
-  br i1 %flag, label %up, label %down
-up:
-  %plus = add i32 %a, 1
+  br i1 %condition, label %yes, label %no
+yes:
+  %up = add i32 %x, 1
   br label %join
-down:
-  %minus = sub i32 %a, 1
+no:
+  %down = sub i32 %x, 1
   br label %join
 join:
-  %value = phi i32 [ %plus, %up ], [ %minus, %down ]
-  ret i32 %value
+  %result = phi i32 [ %up, %yes ], [ %down, %no ]
+  ret i32 %result
 }
 ```
 
-The emitter creates the branch, emits each arm and remembers its final block. The phi associates each result with the block that reaches the join. For a nested conditional, the final block can be a newly created inner join. Using the original arm's entry block as the predecessor would be incorrect.
+The phi chooses the value associated with the edge that entered the join block. If a branch itself contains a conditional, its final predecessor may be a newly created block. The emitter must record the actual block that branches to the join. It must also avoid adding a branch after a terminator when a branch already returned.
 
-## Binding mutable names
+A select can represent some conditional values without branching, but the instructions producing its operands may execute before the select. If one side performs an observable action, evaluating both sides can violate source semantics.
 
-A straightforward frontend can allocate a stack slot for a mutable local, store its initial value and emit loads and stores on subsequent accesses. Eligible allocations can later be promoted to SSA. This approach simplifies initial lowering while preserving a clear source-level binding model.
+## Verification and limits
 
-The environment must also represent lexical scope. An inner declaration of a name shadows the outer binding. When leaving that scope, the emitter restores the outer environment. A valid IR function can still be wrong if it reads the wrong binding.
+The LLVM verifier checks structural properties such as type consistency and phi predecessors. It cannot determine whether a source name resolved to the intended binding. A useful implementation keeps source-level semantic checks separate from IR construction and preserves source locations for diagnostics.
+
+The runnable example writes textual IR to standard output. Real frontends often use LLVM's APIs and an IR builder to manage types, insertion points and instruction construction. The same invariants still apply. Every block needs a terminator, and each SSA use must be dominated by its definition.
 
 [Course index](README.md)
