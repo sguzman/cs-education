@@ -29,4 +29,58 @@ The label limits the relevant region to the named function. The return check cap
 
 A separate case can preserve a condition under which a rewrite must not occur. Tests of that kind are particularly useful for overflow flags and memory effects.
 
+## Reading a regression test from start to finish
+
+A regression test captures a behavior that should remain stable after a change. In LLVM, many tests are small IR files containing directives interpreted by the test runner. The directives describe a command and the properties to check in its output.
+
+```llvm
+; RUN: opt -S -passes=instcombine %s | FileCheck %s
+; CHECK-LABEL: define i32 @add_zero(
+; CHECK: ret i32 %x
+define i32 @add_zero(i32 %x) {
+entry:
+  %sum = add i32 %x, 0
+  ret i32 %sum
+}
+```
+
+The test runner substitutes the input filename for `%s` in the RUN directive. The optimizer writes textual IR to standard output. FileCheck reads that output and searches for the patterns in the test file.
+
+The label identifies the function of interest. The following check looks for the return of the original argument. This test captures the simplification without relying on the name of the removed instruction.
+
+A positive check alone can be too weak. If the output still contains an unused addition, the return check may pass. A carefully scoped negative check can establish that the unwanted addition is absent before the return.
+
+```llvm
+; CHECK-LABEL: define i32 @add_zero(
+; CHECK-NOT: add i32
+; CHECK: ret i32 %x
+```
+
+The negative check applies between the surrounding positive matches. Its scope matters. A check that is intended to cover an entire function should account for the function's boundaries and any intervening matches.
+
+## Protecting a legality condition
+
+A transformation test should also capture cases where a rewrite is unavailable. For example, an addition by one cannot be replaced with its input. A test with a nonzero constant can ensure that a custom add-zero pass leaves the computation intact.
+
+```llvm
+; CHECK-LABEL: define i32 @add_one(
+; CHECK: [[SUM:%.*]] = add i32 %x, 1
+; CHECK: ret i32 [[SUM]]
+define i32 @add_one(i32 %x) {
+entry:
+  %sum = add i32 %x, 1
+  ret i32 %sum
+}
+```
+
+Here the variable capture associates a matched SSA name with the return. The check tolerates renaming while requiring the same value to flow into the return. This example is intended for a pass that only removes additions by zero, so its expected output is narrower than the output of an arbitrary optimization pipeline.
+
+## Choosing the right layer
+
+An IR regression test is appropriate for an IR transformation. A target-specific code-generation issue may require running `llc` with an explicit target triple and checking machine output. A frontend diagnostic may require a source file and a compiler diagnostic verification facility.
+
+Keep the smallest input that demonstrates the relevant behavior. Include the target data layout, attributes or flags only when they affect the property being tested. Omitting a necessary condition can make a test meaningless. Retaining unrelated details can make it brittle.
+
+Textual checks protect particular output properties. They can catch a regression in the expected transformation, but they do not establish semantic correctness for all inputs. Combine them with a legality argument and, where appropriate, additional validation.
+
 [Course index](README.md)
