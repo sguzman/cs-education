@@ -22,4 +22,24 @@ Here the function pipeline first combines instructions and then simplifies contr
 
 Analysis managers cache results so passes can reuse expensive work. A pass returning `PreservedAnalyses::none()` tells the manager not to assume cached analyses remain valid. This conservative choice is useful during development. More precise preservation requires establishing that the analysis remains correct after the change.
 
+## Pipeline scope and analysis lifetime
+
+The pass manager distinguishes IR units because a transformation's scope determines what it can inspect and modify. A function pass works on one function. A module pass can reason about global variables and relationships between functions. Adaptors connect these scopes.
+
+```sh
+opt -S -passes='function(instcombine,simplifycfg)' input.ll -o output.ll
+```
+
+The function pipeline combines instructions and then simplifies control flow. A constant comparison exposed by the first pass may allow the second to remove a branch. The output is the result of the whole pipeline, so inspecting it alone may hide which pass made a particular change.
+
+## Preserving analyses
+
+A dominator tree describes the current control-flow graph. If a pass redirects an edge, the old tree may become incorrect. The pass can update the tree using appropriate utilities or invalidate it so that the analysis manager recomputes it.
+
+A conservative pass can return `PreservedAnalyses::none()` after a change. A pass that makes no changes can return `PreservedAnalyses::all()`. More selective preservation can reduce recomputation, but it requires an argument for each preserved analysis.
+
+Analysis lifetime matters during development. A stale result can make a later pass appear to be the source of a bug. The earlier pass may have changed the graph without invalidating the cached result. Compare pipelines with and without the earlier transformation and inspect the preservation claims.
+
+The cost of recomputation is a performance concern. Correctness comes first. Once the transformation is stable, measure analysis cost before introducing more complex preservation logic.
+
 [Course index](README.md)
