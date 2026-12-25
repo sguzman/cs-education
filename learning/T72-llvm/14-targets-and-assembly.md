@@ -59,4 +59,39 @@ Read the function label, argument location, computation and return. Assembly dir
 
 A function calling another function has additional obligations. The caller must preserve values that remain live across the call. The callee must restore registers designated as callee-saved when it modifies them. Stack alignment and argument placement follow the selected ABI. These rules explain why a small source change can introduce a prologue or stack traffic.
 
+## Reading an ABI boundary
+
+Consider the C function below on a System V AMD64 target.
+
+```c
+int sum3(int a, int b, int c) {
+    return a + b + c;
+}
+```
+
+The first three integer arguments are passed in the low 32-bit portions of RDI, RSI and RDX. The integer result is returned in EAX. One possible instruction sequence in Intel syntax is
+
+```asm
+sum3:
+    lea eax, [rdi + rsi]
+    add eax, edx
+    ret
+```
+
+The first instruction calculates the low 32 bits of the address-shaped expression. LEA does not read memory. The addition then includes the third argument. The return instruction transfers control to the caller. This is illustrative assembly, and a compiler may choose another sequence.
+
+On AArch64, the corresponding integer arguments normally arrive in w0, w1 and w2. The result is returned in w0. Two add instructions can combine the arguments. The register names and instructions differ, while the source-level interface remains the same.
+
+## Calls and saved state
+
+A function that calls another function cannot assume caller-saved registers retain their values across the call. If a value is still needed afterward, the compiler can move it into a callee-saved register or spill it to a stack slot. A function that modifies a callee-saved register must restore the caller's original value before returning.
+
+For example, in `int f(int x) { return g(x) + x; }`, x remains live across the call to g. The return value of g usually arrives in the same register family that initially held x. The compiler must preserve x somewhere before the call. This explains a possible register save in a function whose source contains no local arrays.
+
+## Target triples and features
+
+A target triple identifies architecture and platform conventions. Processor features further constrain available instructions. Two x86-64 compilations can use different vector instructions if their target feature sets differ. Enabling an instruction set can produce code that fails on processors lacking that feature.
+
+When comparing generated assembly, record the target, optimization level and CPU features. Assembly produced for a specific CPU is not necessarily suitable for every machine in the same architecture family.
+
 [Course index](README.md)
