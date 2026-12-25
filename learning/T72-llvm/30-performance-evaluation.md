@@ -28,4 +28,20 @@ Next compare generated machine code. If both versions produce identical instruct
 
 Compile time is a separate outcome. A more expensive optimization may be worthwhile for a long-running program and undesirable for an interactive JIT. The evaluation should state which cost matters for the intended deployment and how the measured workload represents it.
 
+## A worked measurement design
+
+Suppose a new pass reduces the runtime of a numerical kernel. One timing of 10 ms before and 9 ms after is insufficient to establish a stable improvement. The difference may reflect scheduling, cache state or changing processor frequency.
+
+Use identical inputs and build settings for both versions. Record the compiler revision, target, CPU features and commands. Run enough repetitions to characterize variation, keeping individual observations. Interleave or randomize the order when practical so gradual machine-state changes do not systematically favor one version.
+
+For each workload, report a central estimate and a measure of spread. Retain the number of observations. If the distributions overlap substantially, describe the uncertainty instead of presenting a precise speedup as settled.
+
+## Separating causes
+
+Inspect generated assembly. A smaller IR function may compile to identical machine code because the backend already performs the simplification. If machine code differs, examine instruction dependencies, memory accesses and spills. These observations support hypotheses about performance, which measurements can test.
+
+Measure compilation time separately. An extra analysis may improve runtime while increasing compilation cost. Whether that tradeoff is worthwhile depends on how often the program is compiled and how long it runs.
+
+A useful result describes the workload distribution. A pass that helps large loops and hurts small functions can have a misleading aggregate average. Report the cases separately and explain the limits of generalization.
+
 [Course index](README.md)
