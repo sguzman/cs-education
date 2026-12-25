@@ -48,6 +48,10 @@ Begin with the [prologue](00-prologue.md) for the purpose and reading sequence. 
 - [31 · Reading LLVM research](31-research-reading.md)
 - [32 · Designing a compiler experiment](32-research-experiment.md)
 
+## Integrated case study
+
+- [33 · Following a function through LLVM](33-case-study.md)
+
 [Track pathway](../../docs/T72-llvm.md) · [Proficiency criteria](../../docs/proficiency/T66-T75.md#t72-llvm)
 
 The later chapters introduce advanced and research topics. Their depth varies, and further exposition is needed before treating the course as a complete textbook. No exercises or answer keys are included as separate assessment materials.
