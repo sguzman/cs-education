@@ -8,98 +8,68 @@
 
 **Stage** — A · Advanced study
 
-Code generation must produce a function that other compiled code can call. The target ABI defines details such as argument placement, stack alignment and preserved registers.
+An application binary interface, or ABI, specifies how separately compiled components exchange values and control. It covers argument and return placement, register preservation, stack alignment and aspects of data representation. Object formats describe how code, data, symbols and relocation records are stored for linking.
 
-An IR signature alone does not settle every machine-level detail. Aggregates may be passed in registers or memory depending on their layout and the ABI. A frontend must lower interfaces in a way consistent with the surrounding toolchain.
+## A call across two files
 
-Object emission records machine instructions and associated metadata in a target object format. External references may remain unresolved until linking. Relocations carry the information needed to patch or otherwise resolve those references.
+Consider a caller and a separately compiled helper.
 
-When an interface fails, compare the caller and callee's target, calling convention and parameter attributes. A function can compute the right value internally and still fail because its caller supplies arguments in an incompatible form.
+```c
+/* caller.c */
+extern int transform(int);
+int combine(int x) {
+    return transform(x) + x;
+}
+```
 
-## Matching a caller and callee
+```c
+/* callee.c */
+int transform(int x) {
+    return x * 2;
+}
+```
 
-A caller and callee must agree on the target ABI. For example, System V AMD64 and Windows x64 assign integer arguments differently. The same source signature can therefore require different machine-level interfaces.
+On System V AMD64, the first ordinary integer argument is passed in the RDI register family and an int result is returned in EAX. The call to transform can overwrite caller-saved registers. Since combine needs x after the call, it must preserve x in a suitable location.
 
-An object file may contain a call whose destination is not yet resolved. The relocation tells the linker which symbol the call references and how to encode the reference. Position-independent code introduces additional addressing choices.
+A compiler can use a callee-saved register and restore its original value before returning. It can also use a stack slot. The choice depends on the target and allocation decisions. The stack must satisfy the ABI's alignment rules at the call boundary.
 
-For an interoperability failure, inspect the target triple, calling convention, parameter attributes and generated assembly on both sides. Aggregate arguments deserve special attention because the ABI may classify their fields or pass them indirectly.
+Windows x64 begins ordinary integer arguments in RCX and RDX, while System V AMD64 begins in RDI and RSI. Both conventions run on x86-64 hardware. Agreement on the processor alone is insufficient for interoperability.
 
-## A concrete ABI comparison
+## Inspecting the object
 
-For ordinary integer arguments, System V AMD64 commonly passes the first arguments in registers such as RDI and RSI. Windows x64 uses a different convention, beginning with RCX and RDX. Both target x86-64 processors, but a caller compiled for one convention cannot assume the other convention's register assignments.
-
-Consider a generated function that adds two 64-bit integers. The IR can describe two i64 parameters and an i64 result. The backend must additionally know which ABI applies. A mismatch can cause the function to read unrelated register contents even though the arithmetic instruction itself is correct.
-
-Object files provide another boundary. A call to an external function may initially contain a placeholder and a relocation. The linker resolves the referenced symbol and adjusts the encoded reference according to the relocation kind. Position-independent code may use indirection through tables or other target mechanisms.
-
-When diagnosing a mismatch, compare the target triples and calling conventions first. Then inspect caller and callee assembly, stack alignment and preserved registers. Finally inspect the symbol and relocation records. This separates a wrong interface from a symbol that was never resolved.
-
-## Tracing an object-file reference
-
-Suppose a function calls an external function named transform. The compiler can generate the caller before the linker knows the final address of transform. The object file contains a symbol reference and a relocation describing how to resolve it.
-
-A relocation is more specific than a missing address. Its kind describes how the target encodes the reference and what calculation the linker must perform. A PC-relative call, for example, may encode a displacement relative to an instruction position. The linker must account for the target's encoding and range constraints.
-
-On an ELF-based system, tools such as readelf and objdump can expose the symbol table and relocations. The exact output depends on the object format and target.
+On an ELF system with Clang and the indicated tools, compile the files independently.
 
 ```sh
-clang -c caller.c -o caller.o
+clang -O2 -c caller.c -o caller.o
+clang -O2 -c callee.c -o callee.o
 readelf -s caller.o
 readelf -r caller.o
 objdump -dr caller.o
 ```
 
-The symbol table can show an undefined external symbol. The relocation table identifies references that require resolution. Disassembly with relocation information connects a machine instruction to the referenced symbol.
+The symbol table may list transform as undefined in caller.o. That means the object refers to a definition supplied elsewhere. The relocation record identifies a location requiring resolution and the target-specific operation used to resolve it. Disassembly with relocations connects that record to an instruction.
 
-## Calling conventions
+A relocatable object can be useful before the final address is known. The linker assigns or resolves addresses according to its output format and linking rules. Shared libraries and position-independent code may introduce indirection through platform-specific structures.
 
-For ordinary integer arguments, System V AMD64 and Windows x64 use different register conventions. A function compiled for one convention cannot be called using the other merely because both run on x86-64 hardware.
+## A displacement calculation
 
-Aggregate arguments make the interface more involved. A platform ABI can classify a structure's fields and choose registers or an indirect representation. LLVM parameter attributes can communicate parts of this lowering. A frontend must follow the ABI used by the surrounding code.
+An x86 near relative call can encode a signed 32-bit displacement relative to the instruction following the call. Suppose that next instruction is at address 0x1005 and the chosen call target is at 0x1100. The displacement is 0x1100 − 0x1005 = 0xFB.
 
-When investigating an interface failure, compare the target triple, function declaration, parameter attributes and generated caller and callee. Check stack alignment and preserved registers. A successful link establishes symbol resolution; it does not establish that the caller and callee agree on their contract.
+A relocation carries the information needed to compute the encoded reference. In ELF, the exact expression depends on the relocation kind and its addend. A reference through a procedure linkage table can use a different target from a direct symbol reference. The linker must also respect the displacement's representable range.
 
-## Reading an ELF relocation
+## Aggregate interfaces
 
-A caller can be compiled before the definition of an external function is available. The object file records a symbol reference and a relocation. The relocation kind tells the linker how to compute and encode the final reference. A relative call may require a displacement from the instruction to the target.
+A structure can be classified into register-sized pieces or passed indirectly, depending on the ABI and layout. A function returning a large structure may receive a hidden pointer to caller-provided storage. LLVM parameter attributes such as sret can express parts of this lowered interface.
 
-```sh
-clang -c caller.c -o caller.o
-readelf -s caller.o
-readelf -r caller.o
-objdump -dr caller.o
-```
+Consider a caller compiled with a declaration returning an integer and a callee compiled to return a structure through a hidden pointer. A linker that resolves the symbol name may still leave the call incorrect. The two sides disagree about which registers contain which arguments.
 
-The symbol table can mark the called function as undefined in this object. That is normal for an external reference. The relocation table identifies where resolution is needed. Disassembly with relocations helps connect the reference to a particular instruction.
+## Diagnosing a mismatch
 
-## Matching interfaces
+Compare target triples, data layouts, calling conventions and relevant parameter attributes. Inspect both sides of the call. Then inspect symbol and relocation records to determine whether the reference resolves to the intended definition.
 
-Suppose a generated function takes two 64-bit integers and returns their sum. On System V AMD64, ordinary integer arguments begin in RDI and RSI. Windows x64 begins in RCX and RDX. The arithmetic can be correct while the function reads the wrong registers because the caller and callee use different conventions.
+The target triple identifies a target environment. Data layout governs representation properties such as sizes and alignments. Calling conventions govern the call interface. These properties interact, but none alone establishes the full ABI contract.
 
-Structures require additional classification. Depending on the ABI and structure layout, fields may be passed in registers or through an indirect pointer. The frontend must lower the signature consistently with the platform's rules.
-
-The target triple, data layout and calling convention are related but distinct. The triple identifies a target environment. Data layout specifies representation properties. The calling convention describes the interface for a call. Inspect all three when integrating generated code with a host.
-
-## Following a symbol through an object
-
-Compile a caller and a callee separately. The caller's object can contain an undefined symbol and a relocation for the call site. The callee's object supplies a definition. A linker uses the symbol and relocation information to connect them.
-
-```sh
-clang -c caller.c -o caller.o
-clang -c callee.c -o callee.o
-llvm-nm caller.o
-llvm-readobj --symbols --relocations caller.o
-clang caller.o callee.o -o program
-```
-
-These commands assume the source files and a compatible toolchain. On platforms with different object formats, symbol spelling and relocation details can differ. An undefined symbol in a relocatable object is normal when another object or library will supply it.
-
-## ABI compatibility
-
-A linker resolving a name does not prove that caller and callee agree on argument layout. For example, declaring an external function with an incompatible return type can cause one side to expect a register result while the other writes through a hidden result pointer. The program can link and still fail.
-
-Aggregate classification is platform-specific. Consult the target ABI for structure layout, argument classification, return conventions and stack alignment. A source-level signature alone does not settle the machine interface.
-
+For a source-language interface, a frontend must also follow the platform's rules for aggregate classification and type conversion. The [LLVM language reference](https://llvm.org/docs/LangRef.html) describes IR attributes, while the target ABI specification determines the platform's calling rules.
 ---
 
 **[← Previous](25-register-allocation.md) · [Index](README.md) · [Next →](27-regression-testing.md)**
