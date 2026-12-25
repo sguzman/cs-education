@@ -13,7 +13,7 @@ An independent study catalog for computing, physics, and genetics, with room for
 - [Course pathways](docs/course-pathways.md) — sequence by track with official syllabi.
 - [Proficiency milestones](docs/proficiency-milestones.md) — knowledge and performance targets for every track and grade.
 - [Grading model](docs/grading-model.md) — separate 100-point competency scores.
-- [Tracks](docs/tracks.md) — sixty-five scored tracks, expandable with new specializations.
+- [Tracks](docs/tracks.md) — seventy-five scored tracks, expandable with new specializations.
 - [Competency map](docs/competency-map.md) — the separate skills to assess.
 - [Assessment screens](assessments/README.md) — optional rounds of up to 10 questions.
 - [Assessment session protocol](docs/assessment-sessions.md) — scoring and private records.
@@ -21,6 +21,8 @@ An independent study catalog for computing, physics, and genetics, with room for
 - [Campaign board](docs/campaign-board.md) — current work, dependencies and evidence.
 - [Book catalog](reading/books.md) — recommended books and reading status.
 - [Research practice](docs/research.md) — papers, experiments and research milestones.
+
+- [Graphics and systems engineering tracks](docs/engineering-pathways.md) — Lean, GPU programming, CUDA, graphics, Vulkan, Linux, LLVM, Wasm, simulation and geometry.
 
 ## First action
 
