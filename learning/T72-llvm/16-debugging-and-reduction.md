@@ -56,4 +56,46 @@ A useful report includes a reduced source or IR file, the expected and observed 
 
 The verifier remains valuable throughout. It can identify malformed IR close to the point where it was introduced. A successful verifier run leaves semantic investigation open.
 
+## Establishing a trustworthy comparison
+
+Suppose two optimization levels produce different results for a C program. First establish that the source execution has defined behavior. Signed overflow, uninitialized reads and invalid pointer accesses can invalidate the comparison. A sanitizer can reveal some violations, but a clean run does not establish the absence of all undefined behavior.
+
+Record the exact command, compiler version, target and input. Preserve the original program before reducing it. If the failure depends on a particular CPU feature or linker option, include that information in the reproduction.
+
+## Capturing compiler stages
+
+Clang can emit LLVM IR without running the usual optimization pipeline.
+
+```sh
+clang --version
+clang -O0 -S -emit-llvm input.c -o initial.ll
+clang -O2 -S -emit-llvm input.c -o optimized.ll
+```
+
+The O0 output can contain optnone attributes that prevent many optimization passes from running. For experiments with opt, Clang's version-specific options can disable O0's optnone insertion. Alternatively, capture IR from the original failing pipeline. The O0 and O2 outputs can differ in frontend decisions too, so a textual diff alone cannot identify a faulty pass.
+
+For a reproducible opt failure, inspect the installed tool's pass-printing options. Printing IR before and after a suspected pass can locate the first relevant change. Keep a copy of the full pipeline because changing the pipeline may change the failure.
+
+## Reduction with a precise predicate
+
+A reducer repeatedly proposes smaller inputs and runs an interestingness test. The test exits successfully only when the property of interest still holds. For a specific compiler crash, a script can check both failure status and a distinctive diagnostic.
+
+```sh
+#!/bin/sh
+log=$(mktemp)
+trap 'rm -f "$log"' EXIT
+opt -passes='default<O2>' -disable-output "$1" >"$log" 2>&1
+status=$?
+[ "$status" -ne 0 ] || exit 1
+grep -Fq 'specific assertion text' "$log"
+```
+
+Replace the pipeline and diagnostic with those from the actual failure. Make the script executable, then run `llvm-reduce --test=./interesting.sh input.ll`. An unrelated parse error should fail the predicate. The example is a template and does not demonstrate an existing crash.
+
+For a wrong-code bug, a crash predicate is insufficient. The test must compile and run the candidate under controlled conditions, compare the relevant behavior and reject invalid candidates. Reduction can introduce undefined behavior, so inspect the final result against the language rules.
+
+## Reporting the finding
+
+A useful report contains the reduced input, expected and actual behavior, target, tool versions and exact commands. Explain why the expected behavior follows from the source or IR semantics. If a particular pass appears responsible, include adjacent IR snapshots. A short reproduction with a clear semantic argument gives maintainers evidence they can act on.
+
 [Course index](README.md)
