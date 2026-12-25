@@ -1,6 +1,6 @@
 # T72 LLVM · Content progression
 
-Status: curriculum outline, lessons not written.
+Status: foundation installment published. [Read the first three lessons](T72-llvm/README.md). Remaining lessons are planned.
 
 [Track pathway](../docs/T72-llvm.md) · [Proficiency criteria](../docs/proficiency-milestones.md) · [Online readings](../reading/online-library.md#t72-llvm)
 
