@@ -109,6 +109,47 @@ Run the LLVM verifier to check structure. Use focused regression tests to preser
 
 For a transformation that adds flags, identify the analysis establishing the required range. Then examine whether that fact holds on every path where the instruction executes. A fact known only after a branch cannot justify an instruction moved before that branch. This connection between control flow and semantic promises is central to validating real optimization passes.
 
+
+## Enumerating a small semantic model
+
+The following Python program models one specific rewrite over all 256 concrete i8 bit patterns. It compares wrapping addition with addition carrying a signed no-overflow promise.
+
+```python
+def signed8(bits):
+    return bits if bits < 128 else bits - 256
+
+def wrap_add_one(bits):
+    return (bits + 1) & 255
+
+def nsw_add_one(bits):
+    value = signed8(bits) + 1
+    if not -128 <= value <= 127:
+        return None  # model poison for this example
+    return value & 255
+
+for bits in range(256):
+    source = wrap_add_one(bits)
+    target = nsw_add_one(bits)
+    if target is None:
+        print(f"x={signed8(bits)}: source=0x{source:02x}, target=poison")
+```
+
+The program reports
+
+```text
+x=127: source=0x80, target=poison
+```
+
+The input is a counterexample to adding nsw without a range proof. The source returns a concrete wrapped value, while the target produces poison. The program represents poison with None solely to distinguish it from an ordinary bit pattern.
+
+This model does not implement LLVM's full semantics. It excludes undef, memory, control flow and the ways poison can be observed. Enumeration is exhaustive only over the stated concrete input domain. A general transformation needs reasoning about the additional cases and the context in which the result is used.
+
+## Relating a counterexample to a pass
+
+Suppose an analysis establishes x is between 0 and 100 on one branch. Adding one there cannot overflow signed i8. That fact may justify nsw at that location. Moving the operation to a block before the branch requires a new argument because x could then be 127.
+
+A useful validation record includes the original IR, transformed IR, target assumptions, relevant attributes and the exact tool version. A counterexample should be traced to the first changed assumption. If a validator times out or cannot model an instruction, the result remains inconclusive.
+
 ---
 
 **[← Previous](28-reduction-and-diagnosis.md) · [Index](README.md) · [Next →](30-performance-evaluation.md)**
