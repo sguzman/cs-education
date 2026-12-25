@@ -44,4 +44,37 @@ A useful reduction record includes the original command, tool revision, target, 
 
 The smallest file is not always the most explanatory file. A slightly larger example may retain a branch or attribute that makes the violated assumption clear. Preserve a readable account of why the transformation is wrong, then place the minimal regression case at the appropriate layer of the test suite.
 
+## A concrete reduction workflow
+
+Suppose `opt` crashes on a particular valid IR file under a known pass pipeline. Preserve the original input before reducing it. Record the LLVM revision, target and exact command. The following shell script illustrates a predicate for a crash with a distinctive diagnostic. Replace the pipeline and signature with the actual observed failure before using it.
+
+```sh
+#!/bin/sh
+candidate=$1
+opt -passes=verify -disable-output "$candidate" >/dev/null 2>&1 || exit 1
+log=$(mktemp) || exit 1
+trap 'rm -f "$log"' EXIT
+opt -passes='function(instcombine)' -disable-output "$candidate" >"$log" 2>&1
+status=$?
+[ "$status" -ne 0 ] || exit 1
+grep -Fq 'REPLACE_WITH_OBSERVED_SIGNATURE' "$log"
+```
+
+The script rejects invalid input first. It then records the failing command's output and checks for a specific signature. The placeholder deliberately prevents an unrelated failure from being accepted. A real crash predicate may also check the signal or stack frame. Use a timeout appropriate to the original failure and reject timeouts when reducing a crash.
+
+```sh
+chmod +x interesting.sh
+llvm-reduce --test=./interesting.sh original.ll -o reduced.ll
+```
+
+A zero script exit status means interesting. The reducer can remove functions, blocks and instructions while retaining candidates accepted by the predicate. Afterward, rerun the original command on the reduced file and inspect the diagnostic.
+
+## Wrong-code reduction
+
+A wrong-code report needs a behavioral predicate. One approach compares a reference result with the transformed result for a fixed, defined input. The predicate must reject parse errors, execution failures and timeouts. It must also preserve the assumptions that make the comparison meaningful.
+
+For example, removing a zero-denominator guard can create undefined behavior. If the reduced program now differs between builds, the difference may be permitted by the language. A reducer cannot infer the intended source contract from arbitrary output differences.
+
+The final report should explain the smallest relevant semantic discrepancy. Include the target, revision, commands, inputs and expected behavior. A readable explanation of the violated precondition helps maintainers decide where to place a regression test.
+
 [Course index](README.md)
