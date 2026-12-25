@@ -33,4 +33,23 @@ Imagine one module defines `@count_plus_one` and another defines `@external_coun
 
 A signature mismatch is particularly dangerous at a native boundary. A caller expecting an integer and a callee returning a value through a different ABI mechanism may disagree about where the result resides. Matching the source-level type names alone does not establish a compatible machine interface.
 
+## Resolving a declaration
+
+Suppose one module contains a declaration of `@scale` and another contains its definition. The first module can call scale without knowing its implementation. The linker later resolves the symbol, subject to linkage and visibility rules.
+
+```llvm
+declare i32 @scale(i32)
+
+define i32 @twice_scaled(i32 %x) {
+entry:
+  %first = call i32 @scale(i32 %x)
+  %second = call i32 @scale(i32 %first)
+  ret i32 %second
+}
+```
+
+The second call consumes the first call's result. If scale has observable effects, a compiler cannot generally merge the calls or change their order. Attributes can communicate additional facts, but those facts must hold for the actual implementation.
+
+A declaration's type and calling convention describe the call interface. Native interoperability also depends on the target ABI and parameter attributes. A successful link resolves a symbol name. It does not by itself prove that both sides agree on the interface.
+
 [Course index](README.md)
