@@ -78,4 +78,61 @@ The LLVM verifier checks structural properties such as type consistency and phi 
 
 The runnable example writes textual IR to standard output. Real frontends often use LLVM's APIs and an IR builder to manage types, insertion points and instruction construction. The same invariants still apply. Every block needs a terminator, and each SSA use must be dominated by its definition.
 
+## Implementation · Emitting the tree
+
+The following listing continues the parser implementation from chapter 07. It emits a function with two parameters and one return value. Its arithmetic is modulo 2^64 because the generated integer operations have no overflow flags.
+
+```python
+def compile_expression(source):
+    parser = Parser(tokenize(source))
+    tree = parser.expression()
+    parser.expect("end")
+    lines = ["define i64 @expression(i64 %x, i64 %y) {", "entry:"]
+    counter = 0
+
+    def emit(node):
+        nonlocal counter
+        kind = node[0]
+        if kind == "int":
+            return str(node[1])
+        if kind == "name":
+            if node[1] not in ("x", "y"):
+                raise ValueError(f"unknown name {node[1]} at column {node[2] + 1}")
+            return "%" + node[1]
+        if kind == "neg":
+            a, b, op = "0", emit(node[1]), "sub"
+        else:
+            a = emit(node[1])
+            b = emit(node[2])
+            op = {"+": "add", "-": "sub", "*": "mul"}[kind]
+        name = f"%v{counter}"
+        counter += 1
+        lines.append(f"  {name} = {op} i64 {a}, {b}")
+        return name
+
+    result = emit(tree)
+    lines.extend([f"  ret i64 {result}", "}"])
+    return "\n".join(lines) + "\n"
+```
+
+The lines list begins with a function definition and an entry block label. Each recursive emit call returns an operand spelling. Integer nodes return a decimal literal. Name nodes resolve to the parameter names already declared in the function header. Unknown names are rejected before the function is printed.
+
+For an operator node, the emitter first obtains its operands. Recursive calls may append instructions before the current instruction is emitted. The counter gives each result a distinct local name. Returning that name lets the parent use the result as an operand.
+
+For (x + y) * (x - y), the left subtree emits an addition, the right subtree emits a subtraction and the root emits a multiplication. The resulting function is
+
+```llvm
+define i64 @expression(i64 %x, i64 %y) {
+entry:
+  %v0 = add i64 %x, %y
+  %v1 = sub i64 %x, %y
+  %v2 = mul i64 %v0, %v1
+  ret i64 %v2
+}
+```
+
+The order of definitions makes every temporary available before its use in this single block. With branches, textual ordering alone would be insufficient. The definition must dominate its use, and a phi's incoming values are associated with predecessor edges.
+
+The compiler returns one complete string. This means an error encountered during recursive emission cannot leave a partial module on standard output. A larger compiler may build an in-memory module, run semantic checks before emission and write the module only after verification.
+
 [Course index](README.md)
