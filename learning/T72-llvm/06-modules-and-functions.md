@@ -52,4 +52,29 @@ The second call consumes the first call's result. If scale has observable effect
 
 A declaration's type and calling convention describe the call interface. Native interoperability also depends on the target ABI and parameter attributes. A successful link resolves a symbol name. It does not by itself prove that both sides agree on the interface.
 
+## Following a module boundary
+
+Imagine two source files compiled separately. The caller uses a function named scale. Its IR can declare the interface before the callee's body is available.
+
+```llvm
+declare i32 @scale(i32)
+
+define i32 @compute(i32 %x) {
+entry:
+  %scaled = call i32 @scale(i32 %x)
+  %result = add i32 %scaled, 1
+  ret i32 %result
+}
+```
+
+The declaration specifies a function taking an i32 and returning an i32. The definition in another module supplies the body. The linker or JIT resolves the reference according to the platform's symbol rules.
+
+A declaration can carry attributes describing memory effects or other properties. Such attributes are promises that enable reasoning. If a function is incorrectly described as having no relevant memory effects, an optimizer may move or remove a call in ways that change observable behavior.
+
+## Linkage and visibility
+
+A module-local definition can often be optimized with stronger knowledge of its uses. An externally visible definition may be referenced by code outside the current module. Linkage, visibility and platform rules influence whether a definition can be replaced or discarded.
+
+Linking and optimization interact. Whole-program or link-time optimization can make additional definitions available, but the compiler still must respect the applicable symbol and ABI contracts. A symbol that resolves successfully can have an incompatible calling convention, producing incorrect execution despite successful linking.
+
 [Course index](README.md)
