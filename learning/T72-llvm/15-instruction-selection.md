@@ -26,4 +26,19 @@ Another target may require separate address arithmetic. The source computation r
 
 Instruction selection considers available patterns and target constraints. Scheduling then considers dependencies and resource costs. Counting instructions alone cannot determine which sequence is faster on a particular processor.
 
+## Selection and scheduling in a dependency graph
+
+Suppose IR loads two independent values and adds them. The addition depends on both loads. The loads may be scheduled in either order when memory semantics permit it. The addition must wait for both results.
+
+```mermaid
+flowchart TD
+  A["Load a"] --> C["Add"]
+  B["Load b"] --> C
+  C --> D["Return"]
+```
+
+Instruction selection chooses target operations for these nodes. A target may support an instruction that combines a memory operand with arithmetic. Whether this is profitable depends on the target's constraints and scheduling model.
+
+Scheduling seeks a legal order that uses available execution resources well. Moving a load earlier may hide latency, but it can also keep its result live for longer and increase register pressure. The allocator may then need to spill another value. This interaction explains why locally attractive scheduling choices can have costs later.
+
 [Course index](README.md)
