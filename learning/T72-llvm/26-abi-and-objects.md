@@ -53,4 +53,25 @@ Aggregate arguments make the interface more involved. A platform ABI can classif
 
 When investigating an interface failure, compare the target triple, function declaration, parameter attributes and generated caller and callee. Check stack alignment and preserved registers. A successful link establishes symbol resolution; it does not establish that the caller and callee agree on their contract.
 
+## Reading an ELF relocation
+
+A caller can be compiled before the definition of an external function is available. The object file records a symbol reference and a relocation. The relocation kind tells the linker how to compute and encode the final reference. A relative call may require a displacement from the instruction to the target.
+
+```sh
+clang -c caller.c -o caller.o
+readelf -s caller.o
+readelf -r caller.o
+objdump -dr caller.o
+```
+
+The symbol table can mark the called function as undefined in this object. That is normal for an external reference. The relocation table identifies where resolution is needed. Disassembly with relocations helps connect the reference to a particular instruction.
+
+## Matching interfaces
+
+Suppose a generated function takes two 64-bit integers and returns their sum. On System V AMD64, ordinary integer arguments begin in RDI and RSI. Windows x64 begins in RCX and RDX. The arithmetic can be correct while the function reads the wrong registers because the caller and callee use different conventions.
+
+Structures require additional classification. Depending on the ABI and structure layout, fields may be passed in registers or through an indirect pointer. The frontend must lower the signature consistently with the platform's rules.
+
+The target triple, data layout and calling convention are related but distinct. The triple identifies a target environment. Data layout specifies representation properties. The calling convention describes the interface for a call. Inspect all three when integrating generated code with a host.
+
 [Course index](README.md)
