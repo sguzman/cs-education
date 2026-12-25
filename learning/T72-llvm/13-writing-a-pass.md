@@ -23,4 +23,12 @@ A pass reports which analyses it preserves. Returning a claim that all analyses 
 
 A pass plugin can register a pipeline name with LLVM. The exact build and registration interfaces depend on the LLVM version. Keeping the LLVM version and build configuration explicit makes the plugin easier to reproduce.
 
+## Following a replacement
+
+Suppose an addition produces a value used by two later instructions. Replacing it with its left operand requires updating both uses. Erasing the instruction before updating those uses leaves dangling references in the IR implementation.
+
+LLVM provides operations for replacing uses and erasing instructions. A pass must also avoid invalidating its own iteration state. One common approach advances the iterator before erasing the current instruction.
+
+After transformation, verify the function and inspect the output. A successful verifier check establishes structural validity. The algebraic argument and instruction semantics establish whether the replacement is legal.
+
 [Course index](README.md)
