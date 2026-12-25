@@ -82,4 +82,20 @@ Renaming can be understood as a traversal of the dominator tree. Maintain a stac
 
 This procedure explains why a source variable may have several SSA names even though it has one spelling. It also explains why phi operands are filled on edges rather than by choosing a single definition at the join.
 
+## Computing dominance by hand
+
+Consider a diamond with entry branching to left and right, both of which branch to join. Join then branches to exit. Entry dominates every reachable block. Left does not dominate join because the path through right bypasses it. Join dominates exit if every path to exit passes through join.
+
+One iterative algorithm assigns each block a set of dominators. Initialize entry to itself and each other reachable block to the set of all reachable blocks. Repeatedly replace a nonentry block's set by the intersection of its predecessors' sets, plus the block itself. Stop when no set changes.
+
+For join, the left predecessor has dominators {entry, left} and the right predecessor has {entry, right}. Their intersection is {entry}. Adding join gives {entry, join}. The immediate dominator of join is entry. The algorithm needs iteration on cyclic graphs because facts can travel around a back edge.
+
+## From dominance to phi placement
+
+A dominance frontier identifies points where a definition dominates a predecessor of a block but does not strictly dominate the block itself. In the diamond, join lies in the frontier of left. A definition of a source variable in left may therefore need a phi at join if the variable is live there.
+
+Suppose entry initializes x to 0, left assigns 5 and right leaves x unchanged. At join, the incoming values are 5 from left and 0 from right. A phi represents that choice. Renaming walks the dominator tree with a stack of current definitions for each variable. On entering a block, it pushes new definitions, rewrites uses to the current stack top and supplies successor phi inputs. On leaving the block it pops the definitions introduced there.
+
+Phi placement can itself introduce definitions that require additional frontier processing. Pruned SSA additionally uses liveness to avoid inserting phis for variables whose values cannot reach a use. LLVM's promotion implementation has its own efficient details, but the frontier construction explains why joins and loop headers require special treatment.
+
 [Course index](README.md)
