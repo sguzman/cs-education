@@ -23,4 +23,12 @@ Moving an instruction before a branch may cause it to execute on paths where it 
 
 A legal transformation may still be slower. Duplicating a computation can reduce a dependency chain while increasing code size and register pressure. Profitability depends on the target and workload. Measure representative programs and keep correctness arguments separate from performance estimates.
 
+## A counterexample to a tempting rewrite
+
+Replacing signed division by two with arithmetic right shift by one seems natural. For 6 both give 3. For -3, signed division gives -1 because it rounds toward zero. Arithmetic shift gives -2 because the sign-extended bit pattern corresponds to rounding downward.
+
+A range analysis proving the input nonnegative can justify the simpler rewrite. Without that proof, the transformation needs a correction or a different implementation.
+
+The counterexample is small enough to reason about by hand. It exposes the precise missing precondition, which is more useful than a general claim that the optimization sometimes fails.
+
 [Course index](README.md)
