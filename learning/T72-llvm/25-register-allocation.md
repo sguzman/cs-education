@@ -25,4 +25,14 @@ The edges represent overlapping live ranges in this simplified example. Actual a
 
 A spill may store a value to a stack slot and reload it near a use. The cost depends on execution frequency. Spilling inside a hot loop can be expensive even when the function contains only one static spill instruction.
 
+## An allocation example
+
+Suppose a block computes a, b and c, then uses all three in a later operation. Immediately before that operation, all three values are live. If the available register class has only two registers, at least one value must be represented differently or recomputed.
+
+A spill stores a value to a stack slot and reloads it when needed. If c is inexpensive to recompute, rematerialization may avoid the store and reload. If c depends on an expensive operation, retaining it may be preferable.
+
+Live ranges can overlap only in part of a function. Splitting a range lets the allocator choose different locations in different regions. For example, a value needed across a call might move to a preserved register before the call and return to another register afterward.
+
+The cost is not simply the number of spilled values. A reload inside a loop that runs a million times can dominate a reload on a rare error path. Allocation heuristics estimate such frequencies. Inspecting the final assembly reveals where stack traffic remains, while measurements establish whether that traffic matters on the target.
+
 [Course index](README.md)
