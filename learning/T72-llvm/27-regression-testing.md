@@ -114,6 +114,59 @@ A positive test shows that the intended rewrite occurs. A negative case with add
 
 Keep checks focused on the property under test. Matching every line of an entire module makes harmless formatting and metadata changes unnecessarily disruptive. Structural checks complement semantic reasoning and do not prove the transformation correct.
 
+
+## The pass fixture in the example project
+
+The [regression fixture](examples/remove-add-zero/test.ll) contains three functions. The first checks the basic rewrite, the second checks replacement of multiple uses and the third checks that an unrelated addition remains intact.
+
+```llvm
+; RUN: opt -load-pass-plugin %plugin -passes='function(remove-add-zero),verify' -S %s | FileCheck %s
+
+; CHECK-LABEL: define i32 @identity(
+; CHECK-NOT: add i32
+; CHECK: ret i32 %x
+define i32 @identity(i32 %x) {
+entry:
+  %sum = add i32 %x, 0
+  ret i32 %sum
+}
+
+; CHECK-LABEL: define i32 @two_uses(
+; CHECK-NOT: add i32
+; CHECK: %product = mul i32 %x, %x
+; CHECK: ret i32 %product
+define i32 @two_uses(i32 %x) {
+entry:
+  %sum = add i32 %x, 0
+  %product = mul i32 %sum, %sum
+  ret i32 %product
+}
+
+; CHECK-LABEL: define i32 @add_one(
+; CHECK: %sum = add i32 %x, 1
+; CHECK: ret i32 %sum
+define i32 @add_one(i32 %x) {
+entry:
+  %sum = add i32 %x, 1
+  ret i32 %sum
+}
+```
+
+The RUN directive uses a project-defined %plugin substitution. For a standalone build, supply the actual plugin path. With Bash and the LLVM tools available, the equivalent invocation is
+
+```sh
+set -o pipefail
+opt -load-pass-plugin "$PLUGIN" \
+  -passes='function(remove-add-zero),verify' -S test.ll |
+  FileCheck test.ll
+```
+
+Run this from the example project directory after setting PLUGIN to the built library's path. The command has not been executed with the plugin in this environment.
+
+CHECK-LABEL separates the function regions. CHECK-NOT applies between the surrounding positive matches, so its scope is deliberately limited. The two-use case checks that both operands now refer to the original parameter. The final case protects against an overbroad matcher that would incorrectly remove addition by one.
+
+A passing textual test would establish these output properties for these fixtures. It would not prove correctness for every integer width, flag combination or input. The pass's semantic argument and the verifier address additional obligations.
+
 ---
 
 **[← Previous](26-abi-and-objects.md) · [Index](README.md) · [Next →](28-reduction-and-diagnosis.md)**
