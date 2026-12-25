@@ -1,0 +1,58 @@
+name: LLVM textbook examples
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'learning/T72-llvm/**'
+      - '.github/workflows/llvm-textbook.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  llvm-examples:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LLVM development tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y llvm-18-dev llvm-18-tools clang-18 cmake ninja-build
+          echo /usr/lib/llvm-18/bin >> "$GITHUB_PATH"
+      - name: Report toolchain
+        run: |
+          llvm-config --version
+          opt --version
+          FileCheck --version
+          clang++-18 --version
+      - name: Build the pass plugin
+        run: |
+          cmake -S learning/T72-llvm/examples/remove-add-zero -B build/pass -G Ninja \
+            -DLLVM_DIR="$(llvm-config --cmakedir)" -DCMAKE_CXX_COMPILER=clang++-18
+          cmake --build build/pass
+      - name: Run pass regression checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          plugin="$(find build/pass -type f -name 'RemoveAddZero.so' -print -quit)"
+          test -n "$plugin"
+          opt -load-pass-plugin "$plugin" -passes='function(remove-add-zero),verify' -S \
+            learning/T72-llvm/examples/remove-add-zero/test.ll |
+            FileCheck learning/T72-llvm/examples/remove-add-zero/test.ll
+          opt -load-pass-plugin "$plugin" -passes='function(remove-add-zero),verify' -S \
+            learning/T72-llvm/examples/remove-add-zero/example.ll
+      - name: Build and run the ORC JIT example
+        shell: bash
+        run: |
+          set -euo pipefail
+          cmake -S learning/T72-llvm/examples/orc-jit -B build/orc -G Ninja \
+            -DLLVM_DIR="$(llvm-config --cmakedir)" -DCMAKE_CXX_COMPILER=clang++-18
+          cmake --build build/orc
+          result="$(build/orc/orc-jit)"
+          echo "JIT result: $result"
+          test "$result" = 42
+      - name: Check repository links
+        run: python3 scripts/check.py
