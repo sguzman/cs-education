@@ -10,4 +10,12 @@ Object emission records machine instructions and associated metadata in a target
 
 When an interface fails, compare the caller and callee's target, calling convention and parameter attributes. A function can compute the right value internally and still fail because its caller supplies arguments in an incompatible form.
 
+## Matching a caller and callee
+
+A caller and callee must agree on the target ABI. For example, System V AMD64 and Windows x64 assign integer arguments differently. The same source signature can therefore require different machine-level interfaces.
+
+An object file may contain a call whose destination is not yet resolved. The relocation tells the linker which symbol the call references and how to encode the reference. Position-independent code introduces additional addressing choices.
+
+For an interoperability failure, inspect the target triple, calling convention, parameter attributes and generated assembly on both sides. Aggregate arguments deserve special attention because the ABI may classify their fields or pass them indirectly.
+
 [Course index](README.md)
