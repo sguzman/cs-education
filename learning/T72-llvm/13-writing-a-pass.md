@@ -167,6 +167,15 @@ The verifier checks IR structure. Inspect result.ll for the multiplication using
 
 The example returns no preserved analyses after a change. The pass does not change control-flow edges, but this conservative answer avoids depending on the validity of cached results. A refined implementation could preserve specific control-flow analyses after establishing their contracts. Returning all preserved after arbitrary mutation would allow stale results to be reused.
 
+
+## Keeping a regression fixture with the pass
+
+The [example fixture](examples/remove-add-zero/test.ll) checks a matching addition, a result with two uses and an addition that must remain unchanged. Chapter 27 explains the FileCheck directives. After building the plugin, the fixture can be run with opt and FileCheck using the plugin's actual path.
+
+The two-use case is important because the pass replaces an SSA definition. Updating only one consumer would leave another use of the old instruction. Erasing the instruction afterward would violate the IR's use relationships. The nonzero case constrains the matcher's scope.
+
+The fixture checks textual output and the pipeline includes the verifier. Neither establishes semantic correctness for every input. The arithmetic identity and the instruction's poison behavior remain part of the justification. This example's C++ plugin and FileCheck invocation still require a compatible LLVM development installation for an end-to-end build.
+
 ---
 
 **[← Previous](12-optimization-legality.md) · [Index](README.md) · [Next →](14-targets-and-assembly.md)**
