@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 01 · From source to LLVM IR / Entry 2 of 35**
+
+**[← Previous](00-prologue.md) · [Index](README.md) · [Next →](02-control-flow-and-phi.md)**
+
+---
+
 # 01 · From source to LLVM IR
 
 **Stage** — C, working knowledge  
@@ -189,3 +195,7 @@ The most useful first reading of a function follows its data dependencies. Start
 ## Further reference
 
 The [LLVM Language Reference](https://llvm.org/docs/LangRef.html) defines instruction semantics and types. The explanation above provides the foundation needed for this chapter without requiring a visit to that reference.
+
+---
+
+**[← Previous](00-prologue.md) · [Index](README.md) · [Next →](02-control-flow-and-phi.md)**

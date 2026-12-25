@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 26 · ABI and object emission / Entry 27 of 35**
+
+**[← Previous](25-register-allocation.md) · [Index](README.md) · [Next →](27-regression-testing.md)**
+
+---
+
 # 26 · ABI and object emission
 
 **Stage** — A · Advanced study
@@ -94,4 +100,6 @@ A linker resolving a name does not prove that caller and callee agree on argumen
 
 Aggregate classification is platform-specific. Consult the target ABI for structure layout, argument classification, return conventions and stack alignment. A source-level signature alone does not settle the machine interface.
 
-[Course index](README.md)
+---
+
+**[← Previous](25-register-allocation.md) · [Index](README.md) · [Next →](27-regression-testing.md)**

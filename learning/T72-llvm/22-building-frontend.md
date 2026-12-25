@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 22 · Building a small frontend / Entry 23 of 35**
+
+**[← Previous](21-pass-manager.md) · [Index](README.md) · [Next →](23-jit-and-linking.md)**
+
+---
+
 # 22 · Building a small frontend
 
 **Stage** — A · Advanced study
@@ -107,4 +113,6 @@ An implementation can allocate local slots in the entry block, initialize them w
 
 A local whose address escapes to a call may remain in memory because the call can observe or modify it. Promotion is an optimization opportunity, not a language correctness requirement. The initial IR must already implement the source semantics when run without promotion.
 
-[Course index](README.md)
+---
+
+**[← Previous](21-pass-manager.md) · [Index](README.md) · [Next →](23-jit-and-linking.md)**

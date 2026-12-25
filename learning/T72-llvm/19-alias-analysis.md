@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 19 · Alias analysis and memory effects / Entry 20 of 35**
+
+**[← Previous](18-poison-and-undefined-behavior.md) · [Index](README.md) · [Next →](20-loops-and-analysis.md)**
+
+---
+
 # 19 · Alias analysis and memory effects
 
 **Stage** — A · Advanced study
@@ -49,4 +55,6 @@ A noalias contract can provide useful information, but its meaning depends on wh
 
 When an optimization fails to occur, inspect the actual accesses and call effects. A conservative result can be correct even if a particular execution happens to use disjoint objects. Improving precision requires evidence valid for all executions covered by the transformation.
 
-[Course index](README.md)
+---
+
+**[← Previous](18-poison-and-undefined-behavior.md) · [Index](README.md) · [Next →](20-loops-and-analysis.md)**

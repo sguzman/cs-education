@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 28 · Reducing a failing case / Entry 29 of 35**
+
+**[← Previous](27-regression-testing.md) · [Index](README.md) · [Next →](29-semantic-validation.md)**
+
+---
+
 # 28 · Reducing a failing case
 
 **Stage** — A · Advanced study
@@ -89,4 +95,6 @@ A reducer may preserve a symptom while changing its cause. Review the final cand
 
 Reduction is not necessarily a proof of minimality. The result depends on the available transformations and search order. A small readable case is useful even when another reduction might make it smaller.
 
-[Course index](README.md)
+---
+
+**[← Previous](27-regression-testing.md) · [Index](README.md) · [Next →](29-semantic-validation.md)**

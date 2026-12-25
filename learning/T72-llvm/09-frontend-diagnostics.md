@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 09 · Frontend diagnostics and correctness / Entry 10 of 35**
+
+**[← Previous](08-lowering-expressions.md) · [Index](README.md) · [Next →](10-pass-pipelines.md)**
+
+---
+
 # 09 · Frontend diagnostics and correctness
 
 **Stage** — C · Foundation
@@ -85,4 +91,6 @@ A shell may create or truncate the output file before Python starts. A failed in
 
 The implementation reports the first error encountered. A production frontend may recover at statement boundaries and report several errors, but recovery requires a rule for where parsing resumes. Without one, a single missing delimiter can produce many misleading follow-on messages.
 
-[Course index](README.md)
+---
+
+**[← Previous](08-lowering-expressions.md) · [Index](README.md) · [Next →](10-pass-pipelines.md)**

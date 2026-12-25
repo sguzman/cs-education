@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 24 · Machine-level representation / Entry 25 of 35**
+
+**[← Previous](23-jit-and-linking.md) · [Index](README.md) · [Next →](25-register-allocation.md)**
+
+---
+
 # 24 · Machine-level representation
 
 **Stage** — A · Advanced study
@@ -64,4 +70,6 @@ The result includes a machine function and may include the original LLVM IR. Ins
 
 MIR is closely tied to a target and LLVM version. Keep the version and target settings with a reproducer.
 
-[Course index](README.md)
+---
+
+**[← Previous](23-jit-and-linking.md) · [Index](README.md) · [Next →](25-register-allocation.md)**

@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 10 · Passes and pipelines / Entry 11 of 35**
+
+**[← Previous](09-frontend-diagnostics.md) · [Index](README.md) · [Next →](11-constant-propagation.md)**
+
+---
+
 # 10 · Passes and pipelines
 
 **Stage** — B · Independent application
@@ -110,4 +116,6 @@ A dominator tree describes which blocks lie on every path to another block. If a
 
 Preservation is a contract between a transformation and the analysis manager. A pass can preserve everything when it changes nothing. After a change it can invalidate analyses conservatively, or preserve specific results that remain valid or have been updated. Preserving the control-flow graph does not automatically preserve memory analyses after replacing a load or store.
 
-[Course index](README.md)
+---
+
+**[← Previous](09-frontend-diagnostics.md) · [Index](README.md) · [Next →](11-constant-propagation.md)**

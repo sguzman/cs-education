@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 00 · Prologue — Why study LLVM? / Entry 1 of 35**
+
+**[← Previous](README.md) · [Index](README.md) · [Next →](01-from-source-to-ir.md)**
+
+---
+
 # 00 · Prologue — Why study LLVM?
 
 A program can be correct in the language in which it was written and still run slowly, behave differently after a compiler change, or fail when linked to another component. Understanding the path from source text to machine code makes these events easier to investigate. LLVM gives us a concrete setting in which to study that path.
@@ -25,3 +31,7 @@ Imagine a language that evaluates integer expressions. The source expression `x 
 The value of studying the intermediate stages is that each change becomes explainable. We can identify which component made a decision, which facts justified it and which assumptions would make it invalid.
 
 Begin with [From source to IR](01-from-source-to-ir.md). The [course index](README.md) gives the complete reading order.
+
+---
+
+**[← Previous](README.md) · [Index](README.md) · [Next →](01-from-source-to-ir.md)**

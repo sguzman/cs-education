@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 07 · From tokens to a frontend / Entry 8 of 35**
+
+**[← Previous](06-modules-and-functions.md) · [Index](README.md) · [Next →](08-lowering-expressions.md)**
+
+---
+
 # 07 · From tokens to a frontend
 
 **Stage** — C · Foundation
@@ -145,4 +151,6 @@ For x - y - 1, the right operand of the first subtraction is parsed with minimum
 
 The parser constructs a tree and does not emit instructions. This separation allows the compiler to change its output representation without changing precedence rules. Chapter 08 supplies the emitter for this tree.
 
-[Course index](README.md)
+---
+
+**[← Previous](06-modules-and-functions.md) · [Index](README.md) · [Next →](08-lowering-expressions.md)**

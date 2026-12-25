@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 20 · Loop analysis / Entry 21 of 35**
+
+**[← Previous](19-alias-analysis.md) · [Index](README.md) · [Next →](21-pass-manager.md)**
+
+---
+
 # 20 · Loop analysis
 
 **Stage** — A · Advanced study
@@ -110,4 +116,6 @@ Scalar evolution can describe certain values as recurrences, including an initia
 
 Loop transformations must also respect memory dependencies. Unrolling replicates body operations and reduces branch overhead, but increases code size. Vectorization can combine iterations when the dependence and numerical rules allow it. The fact that two iterations use different indices does not establish independence if their pointers can overlap.
 
-[Course index](README.md)
+---
+
+**[← Previous](19-alias-analysis.md) · [Index](README.md) · [Next →](21-pass-manager.md)**

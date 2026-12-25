@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 12 · Optimization legality / Entry 13 of 35**
+
+**[← Previous](11-constant-propagation.md) · [Index](README.md) · [Next →](13-writing-a-pass.md)**
+
+---
+
 # 12 · Optimization legality
 
 **Stage** — B · Independent application
@@ -107,4 +113,6 @@ Poison can propagate through instructions and can trigger undefined behavior in 
 
 A transformation can preserve behavior and still be unprofitable. Hoisting an inexpensive operation can lengthen its result's live range, increasing register pressure. Duplicating a computation can reduce dependency latency but enlarge the instruction cache footprint. A cost model estimates these tradeoffs for a target. Its estimate has no authority to override a failed legality check.
 
-[Course index](README.md)
+---
+
+**[← Previous](11-constant-propagation.md) · [Index](README.md) · [Next →](13-writing-a-pass.md)**

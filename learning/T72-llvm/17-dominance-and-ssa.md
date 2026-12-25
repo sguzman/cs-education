@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 17 · Dominance and SSA construction / Entry 18 of 35**
+
+**[← Previous](16-debugging-and-reduction.md) · [Index](README.md) · [Next →](18-poison-and-undefined-behavior.md)**
+
+---
+
 # 17 · Dominance and SSA construction
 
 **Stage** — A · Advanced study
@@ -115,4 +121,6 @@ opt -S -passes='mem2reg,verify' increment.ll -o promoted.ll
 
 Inspect the removed loads and stores and the values that replace them. Promotion must preserve the behavior of the original memory-based function. The verifier checks structural invariants of the result, including dominance and phi predecessor relationships.
 
-[Course index](README.md)
+---
+
+**[← Previous](16-debugging-and-reduction.md) · [Index](README.md) · [Next →](18-poison-and-undefined-behavior.md)**

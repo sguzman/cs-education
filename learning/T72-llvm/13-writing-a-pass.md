@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 13 · Writing an LLVM pass / Entry 14 of 35**
+
+**[← Previous](12-optimization-legality.md) · [Index](README.md) · [Next →](14-targets-and-assembly.md)**
+
+---
+
 # 13 · Writing an LLVM pass
 
 **Stage** — B · Independent application  
@@ -161,4 +167,6 @@ The verifier checks IR structure. Inspect result.ll for the multiplication using
 
 The example returns no preserved analyses after a change. The pass does not change control-flow edges, but this conservative answer avoids depending on the validity of cached results. A refined implementation could preserve specific control-flow analyses after establishing their contracts. Returning all preserved after arbitrary mutation would allow stale results to be reused.
 
-[Course index](README.md)
+---
+
+**[← Previous](12-optimization-legality.md) · [Index](README.md) · [Next →](14-targets-and-assembly.md)**

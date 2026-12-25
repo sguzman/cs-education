@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 29 · Semantic validation / Entry 30 of 35**
+
+**[← Previous](28-reduction-and-diagnosis.md) · [Index](README.md) · [Next →](30-performance-evaluation.md)**
+
+---
+
 # 29 · Semantic validation
 
 **Stage** — A · Advanced study
@@ -54,4 +60,6 @@ Translation validators model supported LLVM instructions and seek a counterexamp
 
 Combine validation with structural verification and regression tests. Each answers a different question. A verifier can reject malformed IR, a test can preserve a known example, and a semantic argument addresses the transformation's allowed behaviors.
 
-[Course index](README.md)
+---
+
+**[← Previous](28-reduction-and-diagnosis.md) · [Index](README.md) · [Next →](30-performance-evaluation.md)**

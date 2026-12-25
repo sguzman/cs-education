@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 18 · Poison and undefined behavior / Entry 19 of 35**
+
+**[← Previous](17-dominance-and-ssa.md) · [Index](README.md) · [Next →](19-alias-analysis.md)**
+
+---
+
 # 18 · Poison and undefined behavior
 
 **Stage** — A · Advanced study
@@ -76,4 +82,6 @@ Removing nsw from an addition can make the result more defined. Adding nsw can i
 
 When reviewing a transformation, identify the operations that can produce poison or immediate undefined behavior, then follow their uses. Pay particular attention to newly executed operations, branch conditions, memory addresses and attributes. The [LLVM language reference](https://llvm.org/docs/LangRef.html#poison-values) supplies the version-specific instruction rules.
 
-[Course index](README.md)
+---
+
+**[← Previous](17-dominance-and-ssa.md) · [Index](README.md) · [Next →](19-alias-analysis.md)**

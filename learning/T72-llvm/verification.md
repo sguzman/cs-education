@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / LLVM course verification / Entry 35 of 35**
+
+**[← Previous](33-case-study.md) · [Index](README.md) · Next →**
+
+---
+
 # LLVM course verification
 
 ## IR examples
@@ -15,3 +21,7 @@ The Python expression compiler was run with `x + 3 * y`, `x + )` and `unknown * 
 The environment used for this pass did not provide clang, opt, llvm-as, llc, CMake or LLVM development headers. The C++ pass plugin and the toolchain command sequences have therefore not been built or run end to end. Their results remain unverified.
 
 The course still needs a full editorial depth review against its proficiency criteria, particularly for backend internals, JIT integration and research-level material. Structural validation of examples does not establish textbook completeness.
+
+---
+
+**[← Previous](33-case-study.md) · [Index](README.md) · Next →**

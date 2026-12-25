@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 14 · Targets and assembly / Entry 15 of 35**
+
+**[← Previous](13-writing-a-pass.md) · [Index](README.md) · [Next →](15-instruction-selection.md)**
+
+---
+
 # 14 · Targets and assembly
 
 **Stage** — B · Independent application
@@ -94,4 +100,6 @@ A target triple identifies architecture and platform conventions. Processor feat
 
 When comparing generated assembly, record the target, optimization level and CPU features. Assembly produced for a specific CPU is not necessarily suitable for every machine in the same architecture family.
 
-[Course index](README.md)
+---
+
+**[← Previous](13-writing-a-pass.md) · [Index](README.md) · [Next →](15-instruction-selection.md)**

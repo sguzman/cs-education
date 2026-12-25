@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 03 · Checking and transforming IR / Entry 4 of 35**
+
+**[← Previous](02-control-flow-and-phi.md) · [Index](README.md) · [Next →](04-types-and-layout.md)**
+
+---
+
 # 03 · Checking and transforming IR
 
 **Stage** — C, working knowledge  
@@ -198,3 +204,7 @@ This record makes a failure easier to reproduce and helps distinguish a malforme
 ## Further reference
 
 The [LLVM Language Reference](https://llvm.org/docs/LangRef.html) and [New Pass Manager documentation](https://llvm.org/docs/NewPassManager.html) provide formal details and implementation guidance.
+
+---
+
+**[← Previous](02-control-flow-and-phi.md) · [Index](README.md) · [Next →](04-types-and-layout.md)**

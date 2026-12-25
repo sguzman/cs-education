@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 32 · Designing a compiler experiment / Entry 33 of 35**
+
+**[← Previous](31-research-reading.md) · [Index](README.md) · [Next →](33-case-study.md)**
+
+---
+
 # 32 · Designing a compiler experiment
 
 **Stage** — Research
@@ -36,4 +42,6 @@ Retain the commands, raw measurements, input identifiers and generated artifacts
 
 The conclusion should stay within the tested conditions. A result on one target and workload provides evidence for that setting. Broader claims require broader evidence.
 
-[Course index](README.md)
+---
+
+**[← Previous](31-research-reading.md) · [Index](README.md) · [Next →](33-case-study.md)**

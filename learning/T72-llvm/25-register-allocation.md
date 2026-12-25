@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 25 · Register allocation / Entry 26 of 35**
+
+**[← Previous](24-machine-ir.md) · [Index](README.md) · [Next →](26-abi-and-objects.md)**
+
+---
+
 # 25 · Register allocation
 
 **Stage** — A · Advanced study
@@ -87,4 +93,6 @@ When registers are scarce, an allocator can split a live range and place part of
 
 A spill slot also needs an appropriate size and alignment. Stack traffic in assembly can come from spills, saved registers or local objects, so inspect surrounding instructions before assigning a cause.
 
-[Course index](README.md)
+---
+
+**[← Previous](24-machine-ir.md) · [Index](README.md) · [Next →](26-abi-and-objects.md)**

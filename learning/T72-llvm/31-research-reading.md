@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 31 · Reading LLVM research / Entry 32 of 35**
+
+**[← Previous](30-performance-evaluation.md) · [Index](README.md) · [Next →](32-research-experiment.md)**
+
+---
+
 # 31 · Reading LLVM research
 
 **Stage** — Research
@@ -54,4 +60,6 @@ Read the experimental setup alongside the results. Note compiler versions, basel
 
 A graph of average speedup can conceal regressions. Inspect per-benchmark results and the method used to aggregate them. When artifacts are available, record the revision and configuration needed to reproduce a result. Distinguish the paper's measurements from your own inferences.
 
-[Course index](README.md)
+---
+
+**[← Previous](30-performance-evaluation.md) · [Index](README.md) · [Next →](32-research-experiment.md)**

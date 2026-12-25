@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 16 · Debugging a miscompilation / Entry 17 of 35**
+
+**[← Previous](15-instruction-selection.md) · [Index](README.md) · [Next →](17-dominance-and-ssa.md)**
+
+---
+
 # 16 · Debugging a miscompilation
 
 **Stage** — B · Independent application
@@ -98,4 +104,6 @@ For a wrong-code bug, a crash predicate is insufficient. The test must compile a
 
 A useful report contains the reduced input, expected and actual behavior, target, tool versions and exact commands. Explain why the expected behavior follows from the source or IR semantics. If a particular pass appears responsible, include adjacent IR snapshots. A short reproduction with a clear semantic argument gives maintainers evidence they can act on.
 
-[Course index](README.md)
+---
+
+**[← Previous](15-instruction-selection.md) · [Index](README.md) · [Next →](17-dominance-and-ssa.md)**

@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 27 · Regression testing in LLVM / Entry 28 of 35**
+
+**[← Previous](26-abi-and-objects.md) · [Index](README.md) · [Next →](28-reduction-and-diagnosis.md)**
+
+---
+
 # 27 · Regression testing in LLVM
 
 **Stage** — A · Advanced study
@@ -108,4 +114,6 @@ A positive test shows that the intended rewrite occurs. A negative case with add
 
 Keep checks focused on the property under test. Matching every line of an entire module makes harmless formatting and metadata changes unnecessarily disruptive. Structural checks complement semantic reasoning and do not prove the transformation correct.
 
-[Course index](README.md)
+---
+
+**[← Previous](26-abi-and-objects.md) · [Index](README.md) · [Next →](28-reduction-and-diagnosis.md)**

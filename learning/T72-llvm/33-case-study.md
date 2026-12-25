@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 33 · Case study — Following a function through LLVM / Entry 34 of 35**
+
+**[← Previous](32-research-experiment.md) · [Index](README.md) · [Next →](verification.md)**
+
+---
+
 # 33 · Case study — Following a function through LLVM
 
 This case study connects the representations used throughout the course. A small function provides enough structure to examine frontend lowering, SSA, optimization and target code. The commands assume a compatible installation of Clang and LLVM tools. Output varies with version and target.
@@ -129,4 +135,6 @@ At the machine boundary, identify argument locations and the return register for
 
 The final assembly is specific to the target and toolchain. Preserve the exact commands and inspect the actual output rather than treating an illustrative sequence as guaranteed. Structural verification and matching sample results provide useful evidence, with semantic reasoning covering the cases those checks do not establish.
 
-[Course index](README.md)
+---
+
+**[← Previous](32-research-experiment.md) · [Index](README.md) · [Next →](verification.md)**

@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 30 · Evaluating optimization performance / Entry 31 of 35**
+
+**[← Previous](29-semantic-validation.md) · [Index](README.md) · [Next →](31-research-reading.md)**
+
+---
+
 # 30 · Evaluating optimization performance
 
 **Stage** — A · Advanced study
@@ -32,4 +38,6 @@ A rewrite that shortens a dependency chain can improve throughput when that chai
 
 Measure compilation time and output size separately. A costly analysis may improve runtime for a long-running application while being unsuitable for an interactive compiler. Report the tradeoff and the measurement conditions.
 
-[Course index](README.md)
+---
+
+**[← Previous](29-semantic-validation.md) · [Index](README.md) · [Next →](31-research-reading.md)**

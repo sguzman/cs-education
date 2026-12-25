@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 23 · Linking and JIT compilation / Entry 24 of 35**
+
+**[← Previous](22-building-frontend.md) · [Index](README.md) · [Next →](24-machine-ir.md)**
+
+---
+
 # 23 · Linking and JIT compilation
 
 **Stage** — A · Advanced study
@@ -82,4 +88,6 @@ A function pointer into JIT-owned code remains usable only while the underlying 
 
 External symbols also need a resolution path. A declaration in IR does not automatically make a host function available to the JIT. The embedding program must configure suitable symbol lookup or define the required symbols. Failure to resolve a symbol is a linking problem even when the IR verifies successfully.
 
-[Course index](README.md)
+---
+
+**[← Previous](22-building-frontend.md) · [Index](README.md) · [Next →](24-machine-ir.md)**

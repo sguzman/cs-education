@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 04 · Types and data layout / Entry 5 of 35**
+
+**[← Previous](03-checking-and-transforming-ir.md) · [Index](README.md) · [Next →](05-addressing-and-memory.md)**
+
+---
+
 # 04 · Types and data layout
 
 **Stage** — C · Foundation
@@ -76,4 +82,6 @@ This fragment assumes an existing module and a sized structure type. The allocat
 
 A module can be inspected without executing it, but code that hard-codes offsets is already making a representation choice. Retargeting such a module requires revisiting those choices. Prefer typed address calculations where possible and use the target's layout API where concrete sizes are necessary. Chapter 05 connects these rules to the instructions that calculate and access addresses.
 
-[Course index](README.md)
+---
+
+**[← Previous](03-checking-and-transforming-ir.md) · [Index](README.md) · [Next →](05-addressing-and-memory.md)**

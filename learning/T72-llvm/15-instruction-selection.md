@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 15 · Instruction selection and scheduling / Entry 16 of 35**
+
+**[← Previous](14-targets-and-assembly.md) · [Index](README.md) · [Next →](16-debugging-and-reduction.md)**
+
+---
+
 # 15 · Instruction selection and scheduling
 
 **Stage** — B · Independent application
@@ -106,4 +112,6 @@ clang -O2 -S -x ir indexed.ll -o indexed.s
 
 The driver may optimize the IR before instruction selection. To investigate selection itself, use the LLVM code-generation tools and their version-specific options. Keep the input IR and target settings fixed while comparing outputs. The MIR representation in chapter 24 exposes machine instructions and register classes more directly.
 
-[Course index](README.md)
+---
+
+**[← Previous](14-targets-and-assembly.md) · [Index](README.md) · [Next →](16-debugging-and-reduction.md)**

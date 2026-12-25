@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 05 · Addressing and memory / Entry 6 of 35**
+
+**[← Previous](04-types-and-layout.md) · [Index](README.md) · [Next →](06-modules-and-functions.md)**
+
+---
+
 # 05 · Addressing and memory
 
 **Stage** — C · Foundation
@@ -90,4 +96,6 @@ opt -passes='mem2reg' -S increment.ll -o promoted.ll
 
 Inspect `promoted.ll` for the disappearance of the slot and its accesses. Promotion constructs SSA values where control flow requires them. Chapter 17 explains how dominance and merge points determine those values.
 
-[Course index](README.md)
+---
+
+**[← Previous](04-types-and-layout.md) · [Index](README.md) · [Next →](06-modules-and-functions.md)**

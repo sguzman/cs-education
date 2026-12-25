@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 11 · Constants and dead code / Entry 12 of 35**
+
+**[← Previous](10-pass-pipelines.md) · [Index](README.md) · [Next →](12-optimization-legality.md)**
+
+---
+
 # 11 · Constants and dead code
 
 **Stage** — B · Independent application
@@ -138,4 +144,6 @@ A loop can revise a constant into a varying fact. Suppose a loop phi receives 0 
 
 After folding, an instruction can become unused. An unused multiplication can ordinarily be removed. An unused call that writes a file cannot be removed merely because its return value is unused. Similarly, volatile accesses carry observable requirements. LLVM's actual dead-code passes consult instruction semantics and side-effect information. Eliminating a computation and eliminating an unreachable block are separate decisions, even when one enables the other.
 
-[Course index](README.md)
+---
+
+**[← Previous](10-pass-pipelines.md) · [Index](README.md) · [Next →](12-optimization-legality.md)**

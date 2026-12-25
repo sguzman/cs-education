@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / Index**
+
+**← Previous · [Index](README.md) · [Next →](00-prologue.md)**
+
+---
+
 # LLVM · Learning course
 
 English · 2020s general academic register
@@ -55,3 +61,15 @@ Begin with the [prologue](00-prologue.md) for the purpose and reading sequence. 
 [Track pathway](../../docs/T72-llvm.md) · [Proficiency criteria](../../docs/proficiency/T66-T75.md#t72-llvm)
 
 The course remains under development. The [verification record](verification.md) describes the checks performed and the remaining editorial and toolchain work. No exercises or answer keys are included as separate assessment materials.
+
+## Appendix
+
+- [Verification record](verification.md)
+
+## Reading navigation
+
+Each entry links to its previous and next entry at the top and bottom. The index is the starting point, and the verification appendix follows chapter 33. When adding or reordering entries, update the entry numbers and both navigation bars.
+
+---
+
+**← Previous · [Index](README.md) · [Next →](00-prologue.md)**

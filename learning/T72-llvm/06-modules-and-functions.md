@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 06 · Modules and function interfaces / Entry 7 of 35**
+
+**[← Previous](05-addressing-and-memory.md) · [Index](README.md) · [Next →](07-frontend-pipeline.md)**
+
+---
+
 # 06 · Modules and function interfaces
 
 **Stage** — C · Foundation
@@ -83,4 +89,6 @@ The declaration lets main.c compile before the body of twice is available. The l
 
 Link-time optimization can preserve IR until a later stage, giving the optimizer visibility across translation units. This changes when some optimization decisions occur. The external interface must still obey the program's linking and ABI contracts.
 
-[Course index](README.md)
+---
+
+**[← Previous](05-addressing-and-memory.md) · [Index](README.md) · [Next →](07-frontend-pipeline.md)**

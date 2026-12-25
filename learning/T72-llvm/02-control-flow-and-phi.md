@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 02 · Control flow and phi / Entry 3 of 35**
+
+**[← Previous](01-from-source-to-ir.md) · [Index](README.md) · [Next →](03-checking-and-transforming-ir.md)**
+
+---
+
 # 02 · Control flow and phi
 
 **Stage** — C, working knowledge  
@@ -181,3 +187,7 @@ The stable way to read these forms is to trace control transfers and value depen
 ## Further reference
 
 The [LLVM Language Reference](https://llvm.org/docs/LangRef.html#phi-instruction) specifies phi semantics. The chapter contains the concepts needed to follow the examples independently.
+
+---
+
+**[← Previous](01-from-source-to-ir.md) · [Index](README.md) · [Next →](03-checking-and-transforming-ir.md)**

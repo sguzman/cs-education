@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 08 · Lowering expressions and variables / Entry 9 of 35**
+
+**[← Previous](07-frontend-pipeline.md) · [Index](README.md) · [Next →](09-frontend-diagnostics.md)**
+
+---
+
 # 08 · Lowering expressions and variables
 
 **Stage** — C · Foundation
@@ -135,4 +141,6 @@ The order of definitions makes every temporary available before its use in this 
 
 The compiler returns one complete string. This means an error encountered during recursive emission cannot leave a partial module on standard output. A larger compiler may build an in-memory module, run semantic checks before emission and write the module only after verification.
 
-[Course index](README.md)
+---
+
+**[← Previous](07-frontend-pipeline.md) · [Index](README.md) · [Next →](09-frontend-diagnostics.md)**

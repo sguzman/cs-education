@@ -1,3 +1,9 @@
+**[LLVM textbook](README.md) / 21 · The new pass manager / Entry 22 of 35**
+
+**[← Previous](20-loops-and-analysis.md) · [Index](README.md) · [Next →](22-building-frontend.md)**
+
+---
+
 # 21 · The new pass manager
 
 **Stage** — A · Advanced study
@@ -81,4 +87,6 @@ The diagnostic output shows the pass and analysis execution order for the instal
 
 Cross-level analysis access has restrictions. A function pass cannot freely mutate arbitrary other functions or assume that a module analysis is available for recomputation. Adaptors and proxies coordinate these boundaries. These restrictions help maintain valid caches and support predictable execution.
 
-[Course index](README.md)
+---
+
+**[← Previous](20-loops-and-analysis.md) · [Index](README.md) · [Next →](22-building-frontend.md)**
