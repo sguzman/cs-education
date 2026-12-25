@@ -1,0 +1,25 @@
+# 14 · Targets and assembly
+
+**Stage** — B · Independent application
+
+LLVM IR describes operations without committing every value to a machine register. Code generation selects instructions for a particular architecture and arranges them according to its calling convention and machine constraints.
+
+## One computation, several forms
+
+An IR addition can map to different machine instructions on x86-64 and AArch64. One architecture may combine an address calculation with a load. Another may need a separate instruction. The target's instruction set shapes the available choices.
+
+```sh
+clang -S -O2 -target x86_64-linux-gnu example.c -o example.s
+```
+
+The command requests assembly for the stated target. Cross-target compilation may require additional target support or a suitable sysroot, especially when source files include system headers.
+
+## Registers and calling conventions
+
+An ABI specifies where arguments and return values are placed and which registers a function must preserve. A function that calls another function must account for registers that the callee may overwrite.
+
+## Register allocation
+
+The IR can name many values, while a processor has a limited number of registers. Register allocation assigns machine locations to values that are live at the same time. When registers are insufficient, some values may be spilled to memory. The resulting loads and stores can affect performance.
+
+[Course index](README.md)
