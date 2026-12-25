@@ -63,4 +63,47 @@ A scheduler must respect data dependencies and relevant memory ordering. Two loa
 
 A target scheduling model estimates latency and resource use. It cannot know every runtime condition, such as whether a particular load misses in cache. Compare alternative schedules using the same processor, workload and measurement method. Instruction count alone is a weak proxy for execution time.
 
+## A selection example
+
+Consider this IR, assuming a target where i32 has a four-byte allocation size.
+
+```llvm
+define i32 @indexed_add(ptr %base, i64 %index, i32 %extra) {
+entry:
+  %addr = getelementptr i32, ptr %base, i64 %index
+  %value = load i32, ptr %addr, align 4
+  %sum = add i32 %value, %extra
+  ret i32 %sum
+}
+```
+
+On System V x86-64, a possible Intel-syntax sequence is
+
+```asm
+indexed_add:
+    mov eax, DWORD PTR [rdi + rsi*4]
+    add eax, edx
+    ret
+```
+
+The memory operand encodes base, index and scale. There is no separate instruction for the GEP. The load still happens, and the caller must supply an address valid for the access. AArch64 may also encode some shifted register offsets in a load, subject to its own operand restrictions.
+
+Instruction selection maps legal operations to patterns. Legalization may first split an unsupported type or expand an operation for which the target has no direct instruction. For example, a wide integer operation can require multiple narrower operations and carry handling. The target's registers and instruction set constrain this choice.
+
+## Dependencies and scheduling
+
+Suppose a block loads a and b, computes a × 7 and b × 9, then adds the results. Each multiplication depends on its own load. The two chains can overlap if memory ordering permits. A scheduler can issue both loads early, but doing so extends the time for which their results occupy registers.
+
+The target may replace multiplication by a small constant with shifts and additions. Whether this is preferable depends on instruction latency, throughput and resource use. An instruction sequence with fewer instructions can still have a longer dependency chain.
+
+## Observing the backend
+
+Clang can emit assembly from an LLVM IR file.
+
+```sh
+clang -O2 -S -x ir indexed.ll -o indexed.s
+```
+
+The driver may optimize the IR before instruction selection. To investigate selection itself, use the LLVM code-generation tools and their version-specific options. Keep the input IR and target settings fixed while comparing outputs. The MIR representation in chapter 24 exposes machine instructions and register classes more directly.
+
 [Course index](README.md)
