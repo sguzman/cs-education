@@ -31,4 +31,12 @@ The output is textual IR. Compare definitions and uses in the two files. A chang
 
 An analysis result is valid for a particular IR state. If a pass changes the control-flow graph, a cached dominator tree may no longer describe the function. A transformation must update the analysis or report that it is invalidated.
 
+## A pipeline in practice
+
+Consider a function that allocates a local integer, stores 4, loads it and adds 2. Promotion can eliminate eligible memory traffic. Constant propagation can then expose the result 6. A later simplification can remove unused computations.
+
+Each stage operates on the output of earlier stages. Inspecting only the final result hides which pass enabled a particular change. Capture intermediate IR when investigating a surprising optimization.
+
+A pass that leaves control flow unchanged may preserve some analyses, but that fact alone does not preserve every analysis. Memory changes can invalidate memory-related results.
+
 [Course index](README.md)
