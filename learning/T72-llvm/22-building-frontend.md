@@ -10,4 +10,26 @@ A conditional expression requires additional blocks and a merge. The emitter mus
 
 Keep semantic diagnostics attached to source locations. A malformed source program should produce a useful language-level diagnostic. Invalid IR after successful semantic checking normally indicates a compiler defect.
 
+## Lowering a conditional
+
+A frontend for an expression language can represent an if-expression using three new blocks after the condition. It emits a conditional branch, generates each arm and connects the resulting blocks to a merge.
+
+```llvm
+define i32 @absolute(i32 %x) {
+entry:
+  %negative = icmp slt i32 %x, 0
+  br i1 %negative, label %neg, label %keep
+neg:
+  %n = sub i32 0, %x
+  br label %merge
+keep:
+  br label %merge
+merge:
+  %r = phi i32 [ %n, %neg ], [ %x, %keep ]
+  ret i32 %r
+}
+```
+
+This function uses wrapping subtraction. For the minimum signed value, the result cannot represent the mathematical absolute value in the same signed width. A source language that traps or uses larger integers needs different lowering. The frontend's semantic rules determine the correct implementation.
+
 [Course index](README.md)
