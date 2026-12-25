@@ -7,13 +7,13 @@ An independent study catalog for computing, physics, and genetics, with room for
 - [Subject areas](docs/subject-areas.md) — current and possible areas of study.
 - [Advanced physics pathways](docs/advanced-physics.md) — ten independently scored specialties.
 - [Physics and genetics pathways](docs/physics-pathways.md) — thirty physics tracks and one genetics track.
-- [Language resources](docs/language-resources.md) — Haskell, Rust and Nix manuals and courses.
+- [Language resources](docs/language-resources.md) — language, shell and assembly references.
 - [Program](docs/program.md) — stages, standards and workload.
 - [Curriculum research](docs/university-review.md) — four university program structures.
 - [Course pathways](docs/course-pathways.md) — sequence by track with official syllabi.
 - [Proficiency milestones](docs/proficiency-milestones.md) — knowledge and performance targets for every track and grade.
 - [Grading model](docs/grading-model.md) — separate 100-point competency scores.
-- [Tracks](docs/tracks.md) — sixty scored tracks, expandable with new specializations.
+- [Tracks](docs/tracks.md) — sixty-five scored tracks, expandable with new specializations.
 - [Competency map](docs/competency-map.md) — the separate skills to assess.
 - [Assessment screens](assessments/README.md) — optional rounds of up to 10 questions.
 - [Assessment session protocol](docs/assessment-sessions.md) — scoring and private records.
@@ -24,7 +24,7 @@ An independent study catalog for computing, physics, and genetics, with room for
 
 ## First action
 
-Begin with a short in-chat multiple-choice check. Scores are kept by track and subdomain. The written diagnostic is available later as optional supporting evidence. All study and assessment work is currently unverified.
+Choose a track and review its proficiency criteria. Begin a short in-chat multiple-choice check only when you opt in. Scores are kept by track and subdomain. The written diagnostic is available later as optional supporting evidence. All study and assessment work is currently unverified.
 
 ## Repository guide
 
