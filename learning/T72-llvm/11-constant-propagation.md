@@ -75,4 +75,24 @@ In a larger function, a removed edge may supply an operand to a phi. The transfo
 
 An unused instruction can be removed only when its effects permit removal. An unused call can still write memory or otherwise affect observable behavior. A volatile access has additional constraints. Dead-code reasoning therefore considers effects as well as use counts.
 
+## Dataflow across a control-flow graph
+
+Local folding handles operands that are already constants. A dataflow analysis can carry facts across block boundaries. For each program point, the analysis records what it knows about a value. A simple constant-propagation domain can distinguish an unknown incoming fact, a known constant and a value that may differ between paths.
+
+Consider a branch that assigns 4 on the left and 4 on the right. At the join, both incoming paths agree, so the merged fact is 4. If the right branch assigns 7 instead, the merged value cannot be represented as one constant. A simple analysis records it as varying.
+
+| Left fact | Right fact | Merged fact |
+| --- | --- | --- |
+| 4 | 4 | 4 |
+| 4 | 7 | Varying |
+| 4 | No reachable path | 4 |
+
+The last row requires tracking reachability. An unreachable predecessor does not contribute a runtime value. Sparse conditional constant propagation combines value information with executable-edge information, allowing it to discover facts that an analysis of all syntactic paths would miss.
+
+## Reaching a fixed point
+
+A worklist algorithm begins with the entry facts. When a block's input changes, the analysis recomputes its output. If the output changes, successors are added to the worklist. Processing continues until no fact changes.
+
+Loops explain why a single forward pass is insufficient. A back edge can introduce a new fact into a header that was already visited. With a finite-height domain and monotone updates, the process reaches a fixed point. The representation and update rules determine both precision and cost.
+
 [Course index](README.md)
