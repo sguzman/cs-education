@@ -53,4 +53,18 @@ Moving an operation out of a conditional can also change its execution domain. A
 
 Profitability is a separate question. Even a legal rewrite may increase code size or register pressure. Compare target output and representative measurements before attributing a performance improvement to the transformation.
 
+## A legality argument over bit patterns
+
+For unflagged i32 addition, adding zero preserves every 32-bit pattern. This establishes the arithmetic identity for ordinary values. A transformation must also consider the instruction's semantics for poison and undef and any flags attached to the operation.
+
+A rewrite can be valid in one direction without being valid in the reverse direction. Removing a restrictive flag may make an operation more defined. Adding the flag can introduce poison where the original operation had a concrete result. LLVM's refinement rules formalize this directionality.
+
+## A guarded division
+
+Suppose a function checks whether a divisor is zero and performs signed division only on the nonzero path. Moving the division before the check can introduce undefined behavior on the zero path. Signed division also has an overflow case for the minimum signed integer divided by -1.
+
+A legality analysis must establish the operation's preconditions at its new location. A fact available after a branch may be unavailable before it. Dominance and value-range reasoning can establish where such facts hold.
+
+This is why a transformation's matching pattern is only part of its implementation. The legality predicate must account for the complete semantic conditions. The profitability decision can then consider target costs separately.
+
 [Course index](README.md)
