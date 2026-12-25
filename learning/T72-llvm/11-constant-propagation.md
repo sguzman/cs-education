@@ -95,4 +95,47 @@ A worklist algorithm begins with the entry facts. When a block's input changes, 
 
 Loops explain why a single forward pass is insufficient. A back edge can introduce a new fact into a header that was already visited. With a finite-height domain and monotone updates, the process reaches a fixed point. The representation and update rules determine both precision and cost.
 
+## A worked data-flow analysis
+
+Imagine a simplified analysis with three kinds of facts for each SSA value. The bottom fact means no executable value has yet been established. A constant fact contains one bit pattern. The top fact means the analysis cannot describe the value as a single constant. These are analysis facts, distinct from LLVM's `undef` and poison values.
+
+| Merge | Result |
+| --- | --- |
+| Bottom and 4 | 4 |
+| 4 and 4 | 4 |
+| 4 and 7 | Top |
+| Top and 4 | Top |
+
+Consider this function.
+
+```llvm
+define i32 @choose() {
+entry:
+  %c = icmp eq i32 3, 3
+  br i1 %c, label %left, label %right
+left:
+  br label %join
+right:
+  br label %join
+join:
+  %v = phi i32 [ 4, %left ], [ 7, %right ]
+  %r = mul i32 %v, 2
+  ret i32 %r
+}
+```
+
+The comparison makes only the left edge executable. Although the phi has two syntactic inputs, only the left input contributes to an execution. Its value is therefore 4, allowing the multiplication to become 8. An analysis that merges both incoming constants without considering reachability loses this fact.
+
+An illustrative command is `opt -S -passes='sccp,simplifycfg' choose.ll -o result.ll`. The first pass uses conditional constant propagation and the second simplifies the resulting graph. Inspect the output to see which instructions remain.
+
+## How a worklist discovers facts
+
+An implementation can maintain a queue of changed values and a queue of newly executable edges. Initially the entry block is executable. When a comparison becomes constant, its branch marks one successor edge executable. When an edge becomes executable, phi nodes in its destination are revisited. When a value changes, its users are revisited.
+
+A loop can revise a constant into a varying fact. Suppose a loop phi receives 0 from entry and an incremented value from the back edge. Before the back edge is known executable, the phi may appear constant. Once the back edge contributes 1, the merge becomes top in this simple domain. The analysis must propagate that change to users. Monotone transitions through a finite-height domain ensure termination.
+
+## Dead code and effects
+
+After folding, an instruction can become unused. An unused multiplication can ordinarily be removed. An unused call that writes a file cannot be removed merely because its return value is unused. Similarly, volatile accesses carry observable requirements. LLVM's actual dead-code passes consult instruction semantics and side-effect information. Eliminating a computation and eliminating an unreachable block are separate decisions, even when one enables the other.
+
 [Course index](README.md)
