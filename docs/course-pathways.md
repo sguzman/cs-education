@@ -137,3 +137,22 @@ This is a curated route, not a claim that each university offers a matching degr
 | T63 AArch64 | [Arm A64 guide](https://support.arm.com/documentation/102374/0104) | Use [Arm ABI specifications](https://github.com/ARM-software/abi-aa) for a native or emulated library. Official guide and reference. | B057 |
 | T64 RISC-V | [Berkeley CS 61C RISC-V notes](https://notes.cs61c.org/content/rv-intro/) | Extend to RV64 and [ELF psABI](https://github.com/riscv-non-isa/riscv-elf-psabi-doc); record extensions used. | B058 |
 | T65 Lua | [Lua 5.4 manual](https://www.lua.org/manual/5.4/) and [Programming in Lua](https://www.lua.org/pil/) | Study metatables, coroutines and C embedding. The book targets 5.3. Official self-study resources. | B059 |
+
+## Verification, graphics and systems engineering
+
+The university course below is an archived example. Other entries use official project documentation or self-study texts. Record versions and distinguish reference material from assessed coursework.
+
+| Track | Preparation | Depth and evidence | Reading |
+| --- | --- | --- | --- |
+| [T66 Lean formal verification](T66-lean-verification.md) | [Primary resource](https://lean-lang.org/learn/) | [Further study](https://lean-lang.org/theorem_proving_in_lean4/) and [C75](../campaigns/C75-lean-verification.md) | B060 |
+| [T67 GPU programming](T67-gpu-programming.md) | [Primary resource](https://registry.khronos.org/OpenCL/specs/unified/html/OpenCL_API.html) | [Further study](https://docs.nvidia.com/cuda/cuda-programming-guide/) and [C76](../campaigns/C76-gpu-programming.md) | B061 |
+| [T68 CUDA](T68-cuda.md) | [Primary resource](https://docs.nvidia.com/cuda/cuda-programming-guide/) | [Further study](https://developer.nvidia.com/how-to-teach-cuda) and [C77](../campaigns/C77-cuda.md) | B061 |
+| [T69 Computer graphics](T69-computer-graphics.md) | [Primary resource](https://www.graphics.stanford.edu/courses/cs248-99/) | [Further study](https://pbr-book.org/4ed/) and [C78](../campaigns/C78-computer-graphics.md) | B062, B063 |
+| [T70 Vulkan](T70-vulkan.md) | [Primary resource](https://docs.vulkan.org/tutorial/latest/) | [Further study](https://docs.vulkan.org/guide/latest/) and [C79](../campaigns/C79-vulkan.md) | B062 |
+| [T71 Linux kernel engineering](T71-linux-kernel.md) | [Primary resource](https://docs.kernel.org/) | [Further study](https://docs.kernel.org/process/howto.html) and [C80](../campaigns/C80-linux-kernel.md) | B064 |
+| [T72 LLVM](T72-llvm.md) | [Primary resource](https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/) | [Further study](https://llvm.org/docs/LangRef.html) and [C81](../campaigns/C81-llvm.md) | B068 |
+| [T73 WebAssembly](T73-webassembly.md) | [Primary resource](https://webassembly.org/) | [Further study](https://webassembly.github.io/spec/core/) and [C82](../campaigns/C82-webassembly.md) | B065 |
+| [T74 Physics simulation](T74-physics-simulation.md) | [Primary resource](https://www.cs.cmu.edu/~baraff/sigcourse/) | [Further study](https://box2d.org/documentation/md_simulation.html) and [C83](../campaigns/C83-physics-simulation.md) | B066 |
+| [T75 Computational geometry](T75-computational-geometry.md) | [Primary resource](https://doc.cgal.org/latest/Manual/index.html) | [Further study](https://doi.org/10.1007/978-3-540-77974-2) and [C84](../campaigns/C84-computational-geometry.md) | B067 |
+
+T67 covers parallel execution and memory concepts across APIs. T68 covers CUDA-specific tools and NVIDIA execution. T69 covers graphics algorithms and light transport. T70 covers the Vulkan API. T74 covers dynamics and numerical simulation, while T75 covers geometric algorithms and robustness.
