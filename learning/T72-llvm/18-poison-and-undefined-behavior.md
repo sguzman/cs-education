@@ -23,4 +23,33 @@ The first result is a concrete bit pattern. The second is poison. Poison is not 
 
 A transformation that inserts `nsw` into an arbitrary addition may introduce poison on a previously defined input. A range proof that excludes signed overflow can justify the flag. The distinction also explains why replacing LLVM arithmetic with mathematical integer arithmetic in a proof requires explicit range assumptions.
 
+## Refinement and deferred errors
+
+The distinction between poison and immediate undefined behavior explains why some speculative transformations are legal. An instruction can produce poison without immediately making the entire execution undefined. Whether poison becomes consequential depends on its later uses.
+
+```llvm
+define i8 @example(i1 %take, i8 %x) {
+entry:
+  %sum = add nsw i8 %x, 1
+  %result = select i1 %take, i8 %sum, i8 0
+  ret i8 %result
+}
+```
+
+For x equal to 127, the addition produces poison. When take is false, the select chooses zero and does not propagate poison from the unselected value. When take is true, the result is poison. A caller that uses the returned value in a context requiring a defined value can encounter undefined behavior. The precise effect depends on the use and any applicable attributes.
+
+A branch on poison is undefined behavior. By contrast, an unselected value of a select does not contaminate its result. Treating every poison-producing instruction as an immediate trap would incorrectly rule out transformations that LLVM permits.
+
+## Freeze and arbitrary values
+
+Freeze produces a concrete value when its operand is poison or undef. The result is fixed for uses of that dynamic execution of the freeze instruction. It can be useful when a transformation needs a stable value, but it does not recover the intended mathematical result.
+
+```llvm
+%stable = freeze i8 %possibly_poison
+```
+
+Two uses of stable agree. Two separate freezes need not choose the same arbitrary value. A proof involving freeze must account for this choice rather than assuming it always becomes zero.
+
+The practical consequence is to reason about the entire path from a potentially poison-producing operation to its uses. Adding flags, replacing selects with branches or moving computations can change which values are observed. Structural verification cannot establish that such a rewrite preserves refinement.
+
 [Course index](README.md)
