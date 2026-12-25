@@ -44,4 +44,22 @@ Measure compilation time separately. An extra analysis may improve runtime while
 
 A useful result describes the workload distribution. A pass that helps large loops and hurts small functions can have a misleading aggregate average. Report the cases separately and explain the limits of generalization.
 
+## Interpreting a timing distribution
+
+Consider an illustrative set of five elapsed times in milliseconds. A baseline produces 10.0, 10.3, 9.8, 10.1 and 10.2. A modified build produces 9.7, 10.4, 9.9, 10.0 and 10.2. The median changes from 10.1 to 10.0 ms. The difference is small relative to the observed spread. These few measurements do not justify a strong speedup claim.
+
+The example is deliberately small. A real experiment should choose repetitions appropriate to the measurement noise and the effect of interest. Keep the raw observations, record the order of runs and distinguish warm-up from measured execution. If the workload is interactive, cold-start cost may be relevant in its own right.
+
+## Controlling the comparison
+
+Build the baseline and modified compiler from the same revision with the same configuration, except for the change under study. Compile identical inputs for the same target and CPU features. Preserve the generated binaries and record compiler flags.
+
+Randomized or interleaved run order can reduce bias from gradual changes in temperature and background activity. It does not eliminate every source of variation. Inspect outliers and report exclusions with reasons.
+
+For multiple workloads, show per-workload results before combining them. A geometric mean of positive ratios can summarize relative changes, but it can hide important regressions. State the ratio convention and the set of workloads included. Report compile time, runtime and code size separately when they answer different questions.
+
+## Connecting numbers to mechanisms
+
+A measured improvement does not establish its cause. Inspect assembly and relevant counters to see whether the proposed change reduced the expected work. Treat the explanation as a hypothesis when evidence remains incomplete. A pass that removes IR instructions may leave machine code unchanged.
+
 [Course index](README.md)
