@@ -64,6 +64,11 @@ This map defines the domains whose scores are kept separate. The initial broad a
 | T58 Experimental physics | Measurement design and calibration; Uncertainty propagation and systematic error; Statistical fitting and model comparison; Reproducible lab records and reporting; Experimental ethics and safety planning |
 | T59 Mathematical physics | Linear operators and eigenfunction expansions; Green's functions and boundary problems; Complex analysis and integral methods; Asymptotic and perturbation methods; Variational methods and symmetry |
 | T60 Computational complexity theory | Models of computation and resource bounds; Complexity classes, hierarchy theorems and reductions; NP-completeness and completeness proofs; Randomized complexity and derandomization; Circuit complexity, lower bounds and advanced topics |
+| T61 Fish shell | Interactive shell and command execution; Variables, scope and expansion; Control flow and functions; Completions and interactive configuration; Portable automation and tooling |
+| T62 x86-64 assembly | Registers, instructions and addressing; Control flow and calling conventions; Memory layout and binary tools; Floating point and SIMD; Optimization and microarchitecture |
+| T63 Arm AArch64 assembly | A64 registers, instructions and addressing; Control flow and AAPCS64; Memory and toolchains; Floating point and Advanced SIMD; Optimization and architecture |
+| T64 RISC-V assembly | RV32I and RV64I registers and instructions; Control flow and calling conventions; Assembly, linking and debugging; Extensions and memory ordering; Architecture and performance |
+| T65 Lua | Values, control flow and functions; Tables and metatables; Modules, errors and testing; Coroutines and runtime; C API and embedding |
 
 ## Coverage rules
 
@@ -71,4 +76,4 @@ Keep a score for each competency. Never fill missing scores with a track average
 
 ## Map status
 
-Sixty scored tracks are defined, including Haskell, Rust and Nix. HCI research and human factors (T07) is separated from practical UX/UI design (T14). Ethics and technology (T13) has its own case-based competencies and score. The AI subtracks are distinct so one broad AI score cannot hide differences between machine learning, LLMs, reasoning/planning and reinforcement learning. Competency lists are initial proposals and can be refined. No individual competency has been assessed yet.
+Sixty-five scored tracks are defined, including Haskell, Rust and Nix. HCI research and human factors (T07) is separated from practical UX/UI design (T14). Ethics and technology (T13) has its own case-based competencies and score. The AI subtracks are distinct so one broad AI score cannot hide differences between machine learning, LLMs, reasoning/planning and reinforcement learning. Competency lists are initial proposals and can be refined. No individual competency has been assessed yet.
