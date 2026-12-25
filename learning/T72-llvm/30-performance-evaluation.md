@@ -38,6 +38,19 @@ A rewrite that shortens a dependency chain can improve throughput when that chai
 
 Measure compilation time and output size separately. A costly analysis may improve runtime for a long-running application while being unsuitable for an interactive compiler. Report the tradeoff and the measurement conditions.
 
+
+## Designing a measurement record
+
+A useful run record identifies the compiler revision, target triple, CPU features, optimization pipeline, input revision and measurement unit. Record each repetition separately. Keep failures and timeouts in the record so that a missing result cannot silently become a favorable average.
+
+For paired runs, compare baseline and candidate under similar conditions. If a background process slows both runs in one pair, the pair can still contain useful information. Alternating which configuration runs first reduces a systematic order effect. Pairing does not eliminate thermal or cache effects, so record the run order as well.
+
+Suppose two workloads have baseline times of 100 ms and 1,000 ms, and candidate times of 90 ms and 1,050 ms. These are illustrative values. The first workload improves by 10 percent in elapsed time. The second becomes 5 percent slower. Summing times gives 1,100 ms against 1,140 ms, a slowdown for that particular combined workload.
+
+The geometric mean of the speed ratios answers a different question. The ratios are 100/90 and 1000/1050. Their geometric mean is approximately 1.029. This equally weighted summary favors the candidate even though the total time increased. The difference comes from the weighting and the question being asked.
+
+Report the individual results alongside any aggregate. Choose a weighting scheme that reflects the intended use and explain it. A compiler used in an interactive editor may care strongly about latency on small files, while an overnight build may be dominated by a few large compilation units.
+
 ---
 
 **[← Previous](29-semantic-validation.md) · [Index](README.md) · [Next →](31-research-reading.md)**
