@@ -37,6 +37,7 @@ The transformation changes the dependency graph. It does not change the multipli
 The following C++ source defines a pass and registers it as a plugin for LLVM's new pass manager. LLVM's C++ interfaces can change between releases. Build the plugin against the same LLVM installation that supplies the `opt` executable.
 
 ```cpp
+#include "llvm/Config/llvm-config.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/Function.h"
 #include "llvm/IR/Instructions.h"
@@ -83,8 +84,6 @@ llvmGetPassPluginInfo() {
     }};
 }
 ```
-
-Depending on the LLVM release, an explicit include of `llvm/Config/llvm-config.h` may be needed for `LLVM_VERSION_STRING`. Add it to the includes for a portable build.
 
 The pass walks each basic block. The iterator advances before the instruction is erased, leaving it positioned at the next instruction. The cast checks whether the instruction is a binary operator. The opcode check restricts the transformation to integer addition. The constant check restricts it further to a scalar integer zero on the right.
 
