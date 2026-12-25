@@ -69,6 +69,34 @@ A copy from one virtual register to another can disappear if both receive the sa
 Inspect a function before and after allocation using the MIR techniques in chapter 24. Follow each value's live range, the physical register choices and any inserted stack traffic. A stack store can also save a callee-saved register or initialize a local object. Determine its role from surrounding instructions and machine function information.
 
 LLVM's allocators use heuristics and target information beyond the simplified graph described here. The central tradeoff remains the same. A good assignment satisfies the machine's constraints while avoiding expensive movement on important execution paths.
+
+## Solving liveness across a loop
+
+Consider a simplified machine-level graph with entry E, header H, body B and exit X. E defines a and jumps to H. H tests a condition using a and branches to B or X. B computes a new a from the old a and jumps to H. X returns a. Treat this as a non-SSA variable-level illustration, with other operands omitted.
+
+The local sets record uses before a definition and definitions within each block.
+
+| Block | Use | Def | Successors |
+| --- | --- | --- | --- |
+| E | empty | a | H |
+| H | a | empty | B, X |
+| B | a | a | H |
+| X | a | empty | none |
+
+Initialize all live-in and live-out sets to empty. For each block, live-out is the union of successor live-in sets. Live-in is local use plus live-out minus local definitions. Repeat until no set changes.
+
+The return in X makes a live on entry to X. H must therefore have a live on exit along the edge to X. B also uses a before redefining it, so a is live on entry to B. The back edge makes a live on exit from B once H's live-in is known. E defines a before H needs it, so a need not be live on entry to E.
+
+In the fixed point, H and B both have a live on entry and exit. X has a live on entry and nothing live on exit. E has nothing live on entry and a live on exit. A single traversal in an unfavorable order can miss the back-edge information.
+
+LLVM's machine representations can use virtual registers and more detailed value-number information. The simplified sets explain the data-flow dependency. Real allocation must also respect register classes, instruction constraints and overlapping physical registers.
+
+## A call changes the allocation
+
+Imagine two values a and b remain live across a call. The target has two caller-saved registers and one callee-saved register available to this example. Keeping a in the callee-saved register requires preserving that register's incoming value. Keeping b in a caller-saved register requires moving or spilling b before the call and restoring it afterward.
+
+An alternative spills both values. The cheaper choice depends on whether the callee-saved register is already saved, the call frequency and the cost of memory operations. A frequently executed loop can make a one-time save preferable to repeated spills. The allocator estimates these costs from the available target and execution-frequency information.
+
 ---
 
 **[← Previous](24-machine-ir.md) · [Index](README.md) · [Next →](26-abi-and-objects.md)**
