@@ -5,7 +5,7 @@ This is a sourced starter shelf, not a chapter-by-chapter reading plan. Each tit
 | ID | Title and author | Track | Priority | Status | Source |
 | --- | --- | --- | --- | --- | --- |
 | B001 | Introduction to Algorithms, Cormen, Leiserson, Rivest, Stein, 4th ed. | T01 | Core | Unread | [MIT Press](https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/) |
-| B002 | Computer Systems: A Programmer's Perspective, Bryant and O'Hallaron, 3rd ed. | T02 | Core | Unread | [Authors' site](https://csapp.cs.cmu.edu/) |
+| B002 | Computer Systems: A Programmer's Perspective, Bryant and O'Hallaron, 3rd ed. | T02, T62 | Core | Unread | [Authors' site](https://csapp.cs.cmu.edu/) |
 | B003 | Operating Systems: Three Easy Pieces, Arpaci-Dusseau and Arpaci-Dusseau | T02 | Core | Unread | [Authors' site](https://pages.cs.wisc.edu/~remzi/OSTEP/) |
 | B004 | Structure and Interpretation of Computer Programs, Abelson and Sussman, with Sussman | T03 | Recommended | Unread | [Comparison edition](https://sicp.sourceacademy.org/) |
 | B005 | Practical Foundations for Programming Languages, Harper, 2nd ed. | T03 | Core | Unread | [Author's site](https://www.cs.cmu.edu/~rwh/pfpl.html) |
@@ -21,9 +21,9 @@ This is a sourced starter shelf, not a chapter-by-chapter reading plan. Each tit
 | B015 | Cryptography Engineering: Design Principles and Practical Applications, Ferguson, Schneier and Kohno | T06 | Reference | Unread | [Wiley](https://onlinelibrary.wiley.com/doi/book/10.1002/9781118722367) |
 | B016 | Designing with the Mind in Mind, Johnson, 3rd ed. | T07 | Recommended | Unread | [Elsevier](https://shop.elsevier.com/books/designing-with-the-mind-in-mind/johnson/978-0-12-818202-4) |
 | B017 | Research Methods in Human-Computer Interaction, Lazar, Feng and Hochheiser, 2nd ed. | T07 | Recommended | Unread | [Elsevier](https://www.educate.elsevier.com/book/details/9780128053904) |
-| B018 | Numerical Linear Algebra, Trefethen and Bau | T08 | Recommended | Unread | [Author's book page](https://people.maths.ox.ac.uk/trefethen/text.html) |
+| B018 | Numerical Linear Algebra, Trefethen and Bau | T08, T57 | Recommended | Unread | [Author's book page](https://people.maths.ox.ac.uk/trefethen/text.html) |
 | B019 | Numerical Optimization, Nocedal and Wright, 2nd ed. | T08 | Reference | Unread | [Springer](https://link.springer.com/book/10.1007/978-0-387-40065-5) |
-| B020 | Introduction to Applied Mathematics, Strang | T08 | Reference | Unread | [Author's book page](https://math.mit.edu/~gs/books/itam.html) |
+| B020 | Introduction to Applied Mathematics, Strang | T08, T57 | Reference | Unread | [Author's book page](https://math.mit.edu/~gs/books/itam.html) |
 | B021 | Build a Large Language Model (From Scratch), Sebastian Raschka | T09 | Recommended | Unread | [Manning](https://www.manning.com/books/build-a-large-language-model-from-scratch) |
 | B022 | Speech and Language Processing, Jurafsky and Martin, 3rd ed. draft | T09 | Recommended | Unread | [Authors' draft](https://web.stanford.edu/~jurafsky/slp3/) |
 | B023 | Artificial Intelligence: A Modern Approach, Russell and Norvig, 4th ed. | T10 | Core | Unread | [Pearson](https://www.pearson.com/en-us/subject-catalog/p/artificial-intelligence-a-modernapproach/P200000003500/9780134610993) |
@@ -48,7 +48,7 @@ This is a sourced starter shelf, not a chapter-by-chapter reading plan. Each tit
 | B042 | Classical Mechanics, John R. Taylor | T20–T26, T28 | Recommended | Unread | [MIT Press](https://mitpress.mit.edu/9781891389221/classical-mechanics/) |
 | B043 | Introduction to Electrodynamics, David J. Griffiths, 4th ed. | T33–T40 | Recommended | Unread | [Cambridge University Press](https://www.cambridge.org/highereducation/books/introduction-to-electrodynamics/3AB220820DBB628E5A43D52C4B011ED4) |
 | B044 | Introduction to Quantum Mechanics, Griffiths and Schroeter, 3rd ed. | T43–T47 | Recommended | Unread | [Cambridge University Press](https://www.cambridge.org/highereducation/books/introduction-to-quantum-mechanics/990799CA07A83FC5312402AF6860311E) |
-| B045 | Statistical Physics of Particles, Mehran Kardar | T30–T32 | Reference | Unread | [Cambridge University Press](https://www.cambridge.org/highereducation/books/statistical-physics-of-particles/3CC2F33BD9F8DC56758DBDDB5B870558) |
+| B045 | Statistical Physics of Particles, Mehran Kardar | T30–T32, T52 | Reference | Unread | [Cambridge University Press](https://www.cambridge.org/highereducation/books/statistical-physics-of-particles/3CC2F33BD9F8DC56758DBDDB5B870558) |
 | B046 | An Introduction to Genetic Analysis, Griffiths et al., 7th ed. | T49 | Recommended | Unread | [MIT syllabus recommendation](https://ocw.mit.edu/courses/7-03-genetics-fall-2004/pages/syllabus/) |
 | B047 | Classical Mechanics, Goldstein, Poole and Safko, 3rd ed. | T50 | Recommended | Unread | [Pearson](https://www.pearson.com/en-gb/subject-catalog/p/Goldstein-Classical-Mechanics-Pearson-New-International-Edition-3rd-Edition/P200000004309?view=educator) |
 | B048 | Spacetime and Geometry, Sean M. Carroll | T51 | Recommended | Unread | [Cambridge University Press](https://www.cambridge.org/highereducation/books/spacetime-and-geometry/38EDABF9E2BADCE6FBCF2B22DC12BFFE) |
@@ -70,10 +70,12 @@ This is a sourced starter shelf, not a chapter-by-chapter reading plan. Each tit
 | B062 | Fundamentals of Computer Graphics, 5th ed. | T69, T70 | Core | Unread | [Routledge](https://www.routledge.com/Fundamentals-of-Computer-Graphics/Marschner-Shirley/p/book/9781032122861) |
 | B063 | Physically Based Rendering, Pharr, Jakob and Humphreys, 4th ed. | T69 | Recommended | Unread | [Online text](https://pbr-book.org/4ed/) |
 | B064 | Linux Kernel Development, Robert Love, 3rd ed. | T71 | Recommended | Unread | [Pearson](https://www.pearson.com/en-us/subject-catalog/p/Love-Linux-Kernel-Development-3rd-Edition/P200000000442?view=educator) |
-| webassembly | The Art of WebAssembly, Rick Battagline | T73 | Recommended | Unread | [No Starch Press](https://nostarch.com/art-webassembly/) |
+| B065 | The Art of WebAssembly, Rick Battagline | T73 | Recommended | Unread | [No Starch Press](https://nostarch.com/art-webassembly/) |
 | B066 | Real-Time Collision Detection, Christer Ericson | T74, T75 | Recommended | Unread | [Elsevier](https://shop.elsevier.com/books/real-time-collision-detection/ericson/978-1-55860-732-3) |
-| computational-geometry | Computational Geometry: Algorithms and Applications, de Berg et al., 3rd ed. | T75 | Core | Unread | [Springer](https://doi.org/10.1007/978-3-540-77974-2) |
+| B067 | Computational Geometry: Algorithms and Applications, de Berg et al., 3rd ed. | T75 | Core | Unread | [Springer](https://doi.org/10.1007/978-3-540-77974-2) |
 | B068 | Engineering a Compiler, Cooper and Torczon, 3rd ed. | T72 | Recommended | Unread | [Elsevier](https://shop.elsevier.com/books/engineering-a-compiler/cooper/978-0-12-815412-0) |
+
+| B069 | NixOS & Flakes Book, community-maintained online guide | T18 | Recommended | Unread | [Source](https://github.com/ryan4yin/nixos-and-flakes-book) |
 
 ## Reading records
 
