@@ -46,4 +46,22 @@ LLVM can emit machine representations at selected pass boundaries using backend 
 
 A machine verifier can detect certain structural violations, such as inconsistent register constraints. It cannot establish that every selected instruction implements the intended source operation. That requires examining the lowering rules and the target instruction semantics.
 
+## Reading a machine instruction
+
+Machine IR records target opcodes and operands. A virtual register such as `%0` represents a compiler-created register value. A physical register such as `$rax` names a hardware register. Machine operands can also represent immediates, block references and memory-related information.
+
+A target instruction may define a register and use others. Some instructions require a destination to share a register with an input. Others implicitly read or write flags. Those constraints matter even when they are absent from the original IR expression.
+
+## Inspecting MIR
+
+LLVM's llc can stop at selected code-generation passes and serialize machine IR. The pass names and supported options vary with the release and target. For a compatible x86 installation, a common starting point is
+
+```sh
+llc -mtriple=x86_64-linux-gnu -stop-after=finalize-isel input.ll -o selected.mir
+```
+
+The result includes a machine function and may include the original LLVM IR. Inspect the machine basic blocks, virtual register classes and target opcodes. A later stage can contain physical registers and stack slots instead. Comparing the two stages shows where allocation introduced moves or spills.
+
+MIR is closely tied to a target and LLVM version. Keep the version and target settings with a reproducer.
+
 [Course index](README.md)
