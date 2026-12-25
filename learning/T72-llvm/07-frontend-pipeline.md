@@ -2,82 +2,61 @@
 
 **Stage** — C · Foundation
 
-A frontend turns source text into a representation that later stages can analyze. The process typically separates lexical analysis, parsing, semantic checks and IR generation.
+A frontend gives a programming language its meaning before LLVM sees it. LLVM knows how to add two integer values. It does not know whether a name in your language refers to a local variable, whether multiplication binds more tightly than addition, or what should happen when a program divides by zero. Those decisions belong to the language implementation.
 
-```mermaid
-flowchart LR
-  A["Source text"] --> B["Tokens"]
-  B --> C["Syntax tree"]
-  C --> D["Type checking"]
-  D --> E["LLVM IR"]
-```
+The [runnable expression compiler](examples/expression.py) follows a small example all the way from text to LLVM IR. Its language accepts decimal integers, the parameters x and y, parentheses, unary minus and the operators +, − and *. Arithmetic wraps modulo 2^64. This intentionally small contract lets us examine the boundaries between the frontend's stages.
 
-## A small expression language
+## Lexical analysis
 
-Imagine a language containing integer literals, names and addition. The text `x + 3 * 2` becomes a sequence of tokens. Parsing produces a tree in which multiplication binds more tightly than addition.
+A lexer groups characters into tokens. For the text `x + 3 * y`, the token stream contains a name, a plus sign, an integer, a star, another name and an end marker. Each token also carries the position at which it began.
 
-```mermaid
-flowchart TD
-  A["add"] --> B["name x"]
-  A --> C["multiply"]
-  C --> D["3"]
-  C --> E["2"]
-```
+| Text | Kind | Zero-based position |
+| --- | --- | ---: |
+| x | name | 0 |
+| + | + | 2 |
+| 3 | int | 4 |
+| * | * | 6 |
+| y | name | 8 |
+| end of input | end | 9 |
 
-A parser records the structure of the expression. A semantic pass checks that x is defined and that the operands have compatible types. An IR emitter then creates values for the multiplication and addition.
+Whitespace separates tokens but is otherwise ignored in this language. The lexer matches at the current position, so it cannot silently skip an unrecognized character. For example, `x @ y` stops at the at sign. The reported column is one-based for the reader.
 
-The constant multiplication can be folded to 6 if the language's arithmetic rules permit it. Folding may occur in the frontend or in an optimization pass. Keeping the distinction clear helps when debugging a compiler that produces an unexpected result.
+A token is already more useful than a raw string. The parser can distinguish the name `x` from the integer `3` without repeating character-level decisions. The example stores the original spelling too, which makes diagnostics easier.
 
-## Error reporting
+## Parsing and precedence
 
-A frontend should preserve source locations through parsing and type checking. If x is undefined, a diagnostic tied to its source location is more useful than an error about a missing LLVM value. IR verification remains valuable as a check on the compiler implementation.
-
-## Following a token stream
-
-For the expression `x + 3 * 2`, a lexer can produce a name token, plus, integer, star and integer. The parser uses precedence to construct an addition whose right child is a multiplication.
-
-A parser that instead groups the expression as `(x + 3) * 2` changes its meaning. With x equal to 4, the intended result is 10 and the other result is 14. This small difference shows why parsing establishes structure before IR generation begins.
-
-Type checking then resolves x and verifies the arithmetic operators. The emitter receives a tree whose meaning has already been established.
-
-## Parsing precedence
-
-A recursive-descent parser can give multiplication tighter precedence by placing it in a lower-level parsing routine. A sum consists of products separated by plus signs. A product consists of atoms separated by multiplication signs.
-
-```text
-sum     := product ("+" product)*
-product := atom ("*" atom)*
-atom    := integer | name | "(" sum ")"
-```
-
-For `x + 3 * 2`, the sum parser first obtains the atom x through the product parser. It then sees the plus and requests another product. That product consumes both 3 and 2. The resulting tree has addition at the root and multiplication on the right.
-
-Parentheses call the sum parser recursively. This lets `(x + 3) * 2` form a different tree without changing the arithmetic instructions available in LLVM. The frontend determines source grouping before emitting IR.
-
-A parser should also retain the source span of each node. When a closing parenthesis is missing, the diagnostic can point to the relevant token instead of reporting a later failure in code generation.
-
-## A small parser in detail
-
-A lexer reads characters and produces tokens with kinds, values and source spans. For the text `x + 3 * 2`, the token kinds are name, plus, integer, star and integer. The parser builds a tree according to precedence.
-
-```text
-sum     := product ("+" product)*
-product := atom ("*" atom)*
-atom    := integer | name | "(" sum ")"
-```
-
-A sum parser first reads one product. It then consumes each plus and the following product. The product parser consumes multiplication before returning to the sum parser. As a result, the tree for the example has addition at its root and multiplication on the right.
+The parser constructs a tree describing how the tokens fit together. Multiplication has higher precedence than addition, so the right child of the addition is a multiplication.
 
 ```mermaid
 flowchart TD
-  A["Add"] --> B["Name x"]
-  A --> C["Multiply"]
+  A["Addition"] --> B["Name x"]
+  A --> C["Multiplication"]
   C --> D["Integer 3"]
-  C --> E["Integer 2"]
+  C --> E["Name y"]
 ```
 
-A simple emitter visits the children before their parent. It resolves x to its current binding, creates the multiplication result, then emits the addition. With x equal to 4, the right child produces 6 and the root produces 10.
+The example uses precedence climbing. Each binary operator has a numeric precedence. A call to `expression(minimum)` reads an initial operand and then consumes operators whose precedence is at least the minimum. When it parses the right operand, it raises the minimum by one. This makes operators of the same precedence associate to the left.
 
-Parsing establishes grouping. Name resolution and type checking establish whether the grouped expression is meaningful. IR generation then implements that meaning. Keeping these responsibilities distinct makes it easier to identify which stage introduced an error.
+For `x - y - 1`, the first subtraction parses its right operand with a minimum above subtraction's precedence. That recursive call reads y and stops before the second minus. The outer call builds x − y, then consumes the next minus and builds (x − y) − 1. Parentheses explicitly start a new expression and require a matching closing parenthesis.
+
+Unary minus uses a still higher minimum. Thus `-x * y` groups as `(-x) * y`. These choices are language rules implemented by the parser. LLVM cannot recover the intended grouping if the parser gets it wrong.
+
+## Names and semantic checks
+
+A syntax tree can be well formed while referring to an unknown name. The example checks names during emission and accepts only x and y. A larger frontend normally resolves names in a separate semantic pass, associates each use with a declaration, and checks types before emitting IR. This separation helps report several useful errors without creating partially valid output.
+
+The example's tree uses tuples. A binary node contains an operator and two child nodes. A name node retains its source position. Real languages often use explicit node classes and source spans covering entire expressions, allowing diagnostics to underline the relevant text.
+
+## Running the example
+
+From this directory, run the following with Python 3.
+
+```sh
+python3 examples/expression.py 'x + 3 * y'
+```
+
+The program writes an LLVM function named `expression`. Its first arithmetic instruction multiplies 3 by y. Its second adds x to the product. The output is text, so generating it does not require LLVM to be installed. A compatible LLVM toolchain is needed to verify or compile it.
+
+The implementation is deliberately limited. It has no declarations, floating-point values, function calls or control flow. Those features require additional syntax and semantic rules. The next chapter follows the existing tree into SSA values and explains where control flow changes that process.
 
 [Course index](README.md)
