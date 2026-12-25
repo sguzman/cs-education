@@ -134,6 +134,67 @@ When a verifier reports a dominance error, locate the definition and each use of
 
 These steps establish a practical method for investigating broken IR. Start with the smallest function that exhibits the issue, preserve the relevant control flow and inspect the result after each transformation. Once the structure is valid, compare behavior against the intended specification.
 
+## The difference between a proof and a test
+
+A test executes a program on selected inputs and compares the result with an expected result. Tests are especially useful when a transformation has a small counterexample. They can demonstrate that a transformation is wrong. A passing set of tests generally cannot establish that it is correct for every possible input.
+
+For a 32-bit input, even one integer parameter admits more than four billion bit patterns. A test suite that examines a few hundred values covers a tiny portion of that space. The situation becomes more complex when memory and control flow are involved.
+
+A correctness argument focuses on the semantic relationship between the original and transformed programs. For the identity chain above, the argument follows from the arithmetic rules for unflagged integer operations. For a more complicated transformation, the argument may require facts about a branch condition, a range of values or whether two pointers can refer to the same memory.
+
+The practical workflow combines these methods. The verifier checks structural invariants. Tests look for concrete behavioral differences. Analysis establishes the conditions under which a transformation is legal.
+
+## Memory and ordering
+
+Consider two stores through pointers.
+
+```llvm
+define i32 @observe(ptr %p, ptr %q) {
+entry:
+  store i32 1, ptr %p
+  store i32 2, ptr %q
+  %value = load i32, ptr %p
+  ret i32 %value
+}
+```
+
+Assume both pointers are valid and consider two cases. If they refer to distinct, nonoverlapping locations, the function returns 1. If they refer to the same location, the second store changes the value that the load reads, and the function returns 2.
+
+An optimization that replaces the load with the constant 1 would be wrong for the second case. The IR would remain well formed. Its types and control flow would be valid. The error would come from an unjustified assumption about aliasing.
+
+An analysis can sometimes establish that the locations do not overlap. A frontend can also provide appropriate information when source-language rules justify it. Such information must accurately describe the program. Incorrect assumptions can make otherwise sound optimizations produce unexpected results.
+
+This example illustrates why memory transformations require reasoning beyond the value dependencies visible in SSA. The order of memory operations can matter even when the operations have no ordinary SSA dependency on one another.
+
+## Reading a transformation as a change in dependencies
+
+A transformation often becomes easier to understand when the original and replacement are considered together.
+
+```llvm
+; Before
+%a = add i32 %x, 0
+%b = mul i32 %a, 1
+
+; After
+; Uses of %b can refer to %x.
+```
+
+The original computation creates a chain from `%x` to `%a` to `%b`. Removing the chain requires updating every use of the removed values. Leaving a use behind would create an invalid reference.
+
+The operation is straightforward because both instructions are pure arithmetic in this example. An instruction that writes memory cannot be removed merely because its result is unused. Its effect may be observable elsewhere.
+
+A pass also needs to maintain the structural information that other passes rely on. When a transformation changes control flow, previously computed information about dominance or loops may become invalid. LLVM's pass infrastructure provides ways to report which analyses remain valid.
+
+## Understanding the scope of a diagnostic
+
+A diagnostic describes a particular failure in the input the tool examined. A parser may reject a malformed instruction before the verifier can inspect the function. A verifier may accept an instruction's syntax and later reject its relationship to other instructions.
+
+For example, the invalid function at the beginning of this chapter uses a value on a path where its definition is unavailable. The syntax of the return is recognizable. The problem becomes apparent when the function's control-flow graph and value definitions are considered together.
+
+When investigating an optimization failure, preserve the original input and the transformed output. Compare the smallest relevant functions and record the tool version and pass pipeline. A change in the pipeline can expose or conceal a bug by changing the representation supplied to a later pass.
+
+This record makes a failure easier to reproduce and helps distinguish a malformed transformation from an incorrect assumption about source behavior. It also provides the context needed to explain the issue to another compiler developer.
+
 ## Further reference
 
 The [LLVM Language Reference](https://llvm.org/docs/LangRef.html) and [New Pass Manager documentation](https://llvm.org/docs/NewPassManager.html) provide formal details and implementation guidance.
