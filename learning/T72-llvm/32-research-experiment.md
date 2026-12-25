@@ -58,4 +58,16 @@ Measure compilation time and execution time separately. Retain per-workload meas
 
 A conclusion should name the conditions under which the evidence supports the claim. A result on generated arithmetic functions does not establish a general improvement for all LLVM programs.
 
+## Formulating a bounded experiment
+
+A useful question is whether a specific transformation improves a defined workload under a fixed target configuration. State the baseline, candidate, measurement and expected mechanism before collecting results.
+
+For example, a redundant arithmetic rewrite may reduce code size in a selected family of functions. Compare the unmodified compiler with the same revision plus the pass. Keep the optimization pipeline and target features fixed. Inspect the generated machine code to establish whether the rewrite survives later optimization.
+
+## Recording the outcome
+
+Record tool revisions, commands, input identities and raw measurements. Separate correctness failures from performance measurements. If the candidate produces incorrect output, its speed is not evidence of a successful optimization.
+
+Summarize both improvements and regressions. Repeated measurements help characterize variability, while a held-out set of inputs can reveal overfitting to the development examples. A negative result can identify a limitation in the cost model or show that an existing pass already handles the pattern.
+
 [Course index](README.md)
