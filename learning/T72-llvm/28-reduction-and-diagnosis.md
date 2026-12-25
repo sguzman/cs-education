@@ -10,4 +10,12 @@ For a miscompilation, compare behavior under controlled conditions and preserve 
 
 After reduction, inspect the smallest differing transformation. A minimal example can expose a missing precondition much more clearly than a large application trace.
 
+## Preserving the failure
+
+Imagine an input that crashes an optimization pass. An interestingness script should run that pass and recognize the specific crash signature. A parse error should count as uninteresting.
+
+The reducer repeatedly proposes smaller inputs and asks the script whether the property remains. It can remove functions, blocks or instructions while maintaining the chosen condition.
+
+For a wrong-code report, the condition is harder. The script must compare results under conditions where the original program has defined behavior. A reduced input that introduces undefined behavior may preserve a difference while losing the evidence of a compiler bug.
+
 [Course index](README.md)
