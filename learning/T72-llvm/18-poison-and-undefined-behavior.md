@@ -82,6 +82,35 @@ Removing nsw from an addition can make the result more defined. Adding nsw can i
 
 When reviewing a transformation, identify the operations that can produce poison or immediate undefined behavior, then follow their uses. Pay particular attention to newly executed operations, branch conditions, memory addresses and attributes. The [LLVM language reference](https://llvm.org/docs/LangRef.html#poison-values) supplies the version-specific instruction rules.
 
+
+## Why a select is not a bitwise operation
+
+A select can prevent poison in an unselected value from propagating. A bitwise operation generally propagates poison from either operand. This matters when replacing control-dependent logic with arithmetic.
+
+```llvm
+define i1 @choose_false() {
+entry:
+  %r = select i1 false, i1 poison, i1 false
+  ret i1 %r
+}
+
+define i1 @combine_false() {
+entry:
+  %r = and i1 false, poison
+  ret i1 %r
+}
+```
+
+The first function selects false. The second computes poison under the instruction's propagation rules. An optimizer may refine a poison result to a concrete value, so optimized output can look more defined than the original instruction. That does not make the two source expressions interchangeable in both directions.
+
+A branch on poison triggers undefined behavior. Replacing a defined false condition with poison can therefore introduce undefined behavior in a surrounding function. The legality of a rewrite depends on the values that can occur and on the direction of the transformation.
+
+## Following a promise through a branch
+
+Suppose a function checks that a signed i8 value lies between 0 and 100, then adds one on the accepted path. Every accepted value has a signed sum between 1 and 101. This range fits in i8, so an nsw addition on that path has a justification.
+
+If the addition is moved before the check, it can produce poison for other inputs. Whether this is legal depends on how that poison is used. A select can discard an unselected poison value, while a branch on a comparison of that value can trigger undefined behavior. A pass must follow the uses and the control-flow conditions together.
+
 ---
 
 **[← Previous](17-dominance-and-ssa.md) · [Index](README.md) · [Next →](19-alias-analysis.md)**
