@@ -27,4 +27,12 @@ Two pointers may identify overlapping storage. A store through one can affect a 
 
 Memory operations also have alignment and ordering properties. Atomic and volatile accesses have specific rules that ordinary loads and stores do not provide. These properties become especially important when code interacts with concurrent threads or externally observable memory.
 
+## Worked address calculation
+
+Suppose an array begins at address 1000 and each element occupies four bytes on the target. An index of 3 gives an address of 1012. GEP computes this address from the base and the element size. A subsequent load reads the bytes at that address.
+
+For a struct, field offsets can include padding. GEP uses the structure's layout to select a field. The calculation depends on the type supplied to GEP even though the pointer itself is opaque.
+
+If a later store changes those bytes, a second load may produce a different value. Reusing the first load is legal only when the compiler can establish the relevant memory conditions.
+
 [Course index](README.md)
