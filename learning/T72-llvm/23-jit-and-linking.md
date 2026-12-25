@@ -65,7 +65,7 @@ The following complete example illustrates the interface used by LLVM 19. It ass
 int main() {
     if (llvm::InitializeNativeTarget() ||
         llvm::InitializeNativeTargetAsmPrinter()) {
-        llvm::errs() << "Native target initialization failed\\n";
+        llvm::errs() << "Native target initialization failed\n";
         return 1;
     }
 
@@ -90,13 +90,13 @@ int main() {
         llvm::orc::ThreadSafeModule(std::move(module), std::move(context))));
     auto address = exitOnError(jit->lookup("twice"));
     auto twice = address.toPtr<int (*)(int)>();
-    llvm::outs() << twice(21) << "\\n";
+    llvm::outs() << twice(21) << "\n";
 }
 ```
 
 ```sh
-c++ jit-demo.cpp $(llvm-config --cxxflags) -std=c++17 \\
-  $(llvm-config --ldflags --libs core orcjit native asmparser --system-libs) \\
+c++ jit-demo.cpp $(llvm-config --cxxflags) -std=c++17 \
+  $(llvm-config --ldflags --libs core orcjit native asmparser --system-libs) \
   -o jit-demo
 ./jit-demo
 ```
