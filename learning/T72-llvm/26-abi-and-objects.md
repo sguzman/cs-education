@@ -18,4 +18,14 @@ An object file may contain a call whose destination is not yet resolved. The rel
 
 For an interoperability failure, inspect the target triple, calling convention, parameter attributes and generated assembly on both sides. Aggregate arguments deserve special attention because the ABI may classify their fields or pass them indirectly.
 
+## A concrete ABI comparison
+
+For ordinary integer arguments, System V AMD64 commonly passes the first arguments in registers such as RDI and RSI. Windows x64 uses a different convention, beginning with RCX and RDX. Both target x86-64 processors, but a caller compiled for one convention cannot assume the other convention's register assignments.
+
+Consider a generated function that adds two 64-bit integers. The IR can describe two i64 parameters and an i64 result. The backend must additionally know which ABI applies. A mismatch can cause the function to read unrelated register contents even though the arithmetic instruction itself is correct.
+
+Object files provide another boundary. A call to an external function may initially contain a placeholder and a relocation. The linker resolves the referenced symbol and adjusts the encoded reference according to the relocation kind. Position-independent code may use indirection through tables or other target mechanisms.
+
+When diagnosing a mismatch, compare the target triples and calling conventions first. Then inspect caller and callee assembly, stack alignment and preserved registers. Finally inspect the symbol and relocation records. This separates a wrong interface from a symbol that was never resolved.
+
 [Course index](README.md)
