@@ -18,4 +18,14 @@ Generate trees with recorded sizes and seeds. Separate parsing time, IR construc
 
 Check that both compilers produce equivalent results on the defined inputs used in the experiment. Record cases where the change increases runtime or memory use. A reproducible report includes the workload generator, commands, versions and limitations of the conclusion.
 
+## Designing a reproducible comparison
+
+Suppose the hypothesis is that a new local simplification reduces compilation time on generated expression trees. Define the baseline as a specific compiler revision and build the modified compiler from the same revision with only the proposed change.
+
+Generate trees with recorded seeds and sizes. Keep the generator and resulting inputs. Measure parsing, IR construction and optimization separately. A change in total compilation time may otherwise be attributed to the wrong phase.
+
+Run each configuration repeatedly on the same machine. Record the commands, target, compiler flags and relevant environment. Check that the generated programs preserve the intended results on the defined inputs used for the experiment. A faster compiler that changes program behavior does not satisfy the hypothesis.
+
+Report results by input size and include regressions. If the change helps large trees and harms small ones, an aggregate average can conceal the tradeoff. Explain the range of workloads covered and preserve enough information for another reader to reproduce the comparison.
+
 [Course index](README.md)
