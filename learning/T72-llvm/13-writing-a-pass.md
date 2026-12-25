@@ -34,7 +34,7 @@ The transformation changes the dependency graph. It does not change the multipli
 
 ## Implementing the function pass
 
-The following C++ source defines a pass and registers it as a plugin for LLVM's new pass manager. LLVM's C++ interfaces can change between releases. Build the plugin against the same LLVM installation that supplies the `opt` executable.
+The [example project](examples/remove-add-zero/RemoveAddZero.cpp) contains the following C++ source, which defines a pass and registers it as a plugin for LLVM's new pass manager. LLVM's C++ interfaces can change between releases. Build the plugin against the same LLVM installation that supplies the `opt` executable.
 
 ```cpp
 #include "llvm/Config/llvm-config.h"
@@ -111,7 +111,7 @@ add_llvm_pass_plugin(RemoveAddZero RemoveAddZero.cpp)
 target_compile_features(RemoveAddZero PRIVATE cxx_std_17)
 ```
 
-Configure against the intended LLVM installation, supplying `LLVM_DIR` if CMake cannot find its package configuration. Build the plugin using the generated build system. The shared-library filename and location depend on the platform and generator.
+The project also contains [CMakeLists.txt](examples/remove-add-zero/CMakeLists.txt) and [example.ll](examples/remove-add-zero/example.ll). From that directory, configure against the intended LLVM installation, supplying `LLVM_DIR` if CMake cannot find its package configuration. Build the plugin with `cmake --build build`. The shared-library filename and location depend on the platform and generator.
 
 On Linux, with the plugin path adjusted to the actual build output, invoke
 
@@ -133,5 +133,32 @@ A more ambitious pass needs a broader legality analysis. Replacing a load, for e
 This example does not handle vector zero constants, left-hand zero operands or every form of integer simplification. It deliberately keeps the transformation narrow so the reader can inspect the matching and replacement logic. A production implementation also needs careful handling of debug information, pipeline integration and compile-time cost.
 
 The [new pass manager documentation](https://llvm.org/docs/NewPassManager.html) provides optional reference detail. The implementation above should be read with the LLVM version used for the build.
+
+## Reading the mutation loop
+
+The pass visits instructions in each block. The iterator is advanced before deletion because erasing an instruction invalidates an iterator pointing to that instruction. The saved next position remains usable for this local deletion. The replacement operand has the same type as the addition result, as required by the binary instruction.
+
+For a value used twice, replaceAllUsesWith updates both uses. Erasing first would leave dangling references. Conversely, replacing uses without erasing leaves a dead instruction behind. These are separate operations with separate purposes.
+
+The matcher handles scalar integer constants on the right. It does not match a vector zero or an addition with zero on the left. The narrow matching rule affects coverage, while the identity establishes the rewrite for matching ordinary integer values. LLVM's poison and undef semantics also matter when extending the matcher to other instructions or flags.
+
+## Build and verification sequence
+
+From the example project directory, with LLVM's CMake package discoverable, run
+
+```sh
+cmake -S . -B build -DLLVM_DIR="$(llvm-config --cmakedir)"
+cmake --build build
+opt -load-pass-plugin ./build/RemoveAddZero.so \
+  -passes='function(remove-add-zero),verify' -S example.ll -o result.ll
+```
+
+The last command assumes a Linux shared-library filename and a single-configuration build. Adjust the path for the actual platform. Use the same LLVM installation for llvm-config, the build and opt. A plugin compiled against an incompatible LLVM build may fail to load.
+
+The verifier checks IR structure. Inspect result.ll for the multiplication using the original argument. The plugin has not been built in the course author's environment, so the build instructions remain unverified for a particular LLVM release. LLVM's C++ API and packaging can vary.
+
+## Analysis invalidation
+
+The example returns no preserved analyses after a change. The pass does not change control-flow edges, but this conservative answer avoids depending on the validity of cached results. A refined implementation could preserve specific control-flow analyses after establishing their contracts. Returning all preserved after arbitrary mutation would allow stale results to be reused.
 
 [Course index](README.md)
