@@ -64,4 +64,22 @@ Pruned SSA uses liveness information to avoid merges whose results are never nee
 
 Dominance is a property of the graph, not a prediction of which path will be taken at runtime. A branch that appears unlikely still contributes an edge until it is legally removed. Unreachable blocks and exceptional control flow require special care in real implementations. After changing edges, update or invalidate the relevant analyses and verify phi operands against the new predecessors.
 
+## Computing dominance on a small graph
+
+Let entry E branch to L and R. Both reach J, which branches to exit X. The dominators of E are just E. The dominators of L are E and L, and those of R are E and R. To reach J, execution can go through either arm. Neither arm is unavoidable. The dominators of J are therefore E and J. The dominators of X are E, J and X.
+
+A standard iterative calculation starts with the entry's set containing itself and every other reachable block's set containing all reachable blocks. For each nonentry block, intersect the dominator sets of its predecessors, then add the block itself. Repeat until the sets stop changing.
+
+For J, the intersection of the sets for L and R is E. Adding J gives the result above. On graphs with cycles, information can take several rounds to propagate. Efficient implementations use more specialized algorithms, but the intersection rule explains the property being computed.
+
+## From sets to a dominator tree
+
+The immediate dominator of a nonentry block is its closest strict dominator. In the example, E immediately dominates L, R and J. J immediately dominates X. Connecting these relationships produces a tree.
+
+Now suppose a source variable is assigned in L and R, and used in X. The definitions meet at J. Because neither L nor R dominates J, a phi at J selects the incoming value. That phi's result dominates X and can be used there.
+
+Renaming can be understood as a traversal of the dominator tree. Maintain a stack of current definitions for each source variable. Push a new definition when visiting an assignment. At a use, read the current top. At an outgoing edge, supply the current definition to any successor phi. When leaving a subtree, pop the definitions introduced within it.
+
+This procedure explains why a source variable may have several SSA names even though it has one spelling. It also explains why phi operands are filled on edges rather than by choosing a single definition at the join.
+
 [Course index](README.md)
