@@ -100,6 +100,47 @@ A target triple identifies architecture and platform conventions. Processor feat
 
 When comparing generated assembly, record the target, optimization level and CPU features. Assembly produced for a specific CPU is not necessarily suitable for every machine in the same architecture family.
 
+
+## A target changes the data model
+
+A target triple identifies a platform family, including architecture and operating-system conventions. The data model is a separate part of the contract. On common 64-bit Unix systems using LP64, C long and pointers are both 64 bits. On 64-bit Windows using LLP64, pointers are 64 bits while long is 32 bits.
+
+Consider a function returning sizeof(long). The frontend can determine this value from the selected C target model before instruction selection. The same source can therefore produce different constants in IR. Changing only the backend target of already lowered IR cannot reconstruct the original C type decision.
+
+The data layout describes the representation used by LLVM for target-dependent memory calculations. The ABI additionally governs how functions exchange values. An aggregate may be passed in registers on one platform and indirectly on another. Correct cross-language calls require agreement on both representation and calling convention.
+
+## A call with a live value
+
+Consider the source below.
+
+```c
+extern int transform(int);
+int combine(int x) {
+    return transform(x) + x;
+}
+```
+
+On System V AMD64 the first integer argument normally arrives in the EDI register family, and an int result is returned in EAX. The call may overwrite caller-saved registers, including EDI. Since x is needed after the call, the compiler must preserve it in some way.
+
+One possible sequence saves x in a callee-saved register, calls transform, then adds the saved value to EAX. If the function changes a callee-saved register, it must restore that register's incoming value before returning. The save and restore are obligations to the caller of combine.
+
+A different allocation might spill x to the stack. The ABI also imposes stack alignment rules at calls. These requirements explain why the prologue and epilogue can contain instructions that have no direct source expression counterpart.
+
+## Compare compilation targets
+
+Save the function in combine.c and compile without linking.
+
+```sh
+clang -O2 -S -target x86_64-linux-gnu combine.c -o sysv.s
+clang -O2 -S -target aarch64-linux-gnu combine.c -o arm.s
+```
+
+The source has no system headers, which avoids a common cross-compilation dependency. The compiler still needs the relevant backend. The assembly can be generated on a host that cannot execute the target instructions.
+
+Trace the incoming argument, the call, the preserved value and the return register. On AArch64, a common ABI passes the first integer argument in w0 and returns an int in w0. A call can overwrite that register. The preserved value may move into a callee-saved register or memory.
+
+Exact instructions vary with compiler version, target and optimization settings. The useful comparison is the sequence of obligations fulfilled by each target. The arithmetic result must agree with the source for defined inputs.
+
 ---
 
 **[← Previous](13-writing-a-pass.md) · [Index](README.md) · [Next →](15-instruction-selection.md)**
