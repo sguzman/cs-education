@@ -40,4 +40,22 @@ Repeat measurements and preserve raw data. Compare results by input size and rep
 
 A reproducible report contains the generator, seeds, tool versions, build instructions, commands and analysis procedure. Its conclusion should state the tested conditions and identify questions that remain open. A result on synthetic expression trees does not establish an improvement for all compiler workloads.
 
+## Designing the comparison in detail
+
+Suppose a proposed pass detects repeated arithmetic expressions in a function. The claim is that it reduces runtime on functions with many repeated expressions without excessive compilation cost. Define what counts as repetition, which operations are eligible and which semantic assumptions the pass uses.
+
+The baseline uses the existing optimization pipeline. The modified configuration uses the same pipeline plus the new pass at a recorded position. Both builds use the same compiler revision and target settings. A change in pass order can alter the opportunity available to the new pass, so preserve the full pipeline description.
+
+## Workload construction
+
+A synthetic generator can vary expression depth, number of repeated subexpressions and function size. Record its seed and parameters. Include cases with little repetition to measure overhead when the pass finds no opportunities. Add representative real programs when available, because synthetic trees do not capture every control-flow or memory pattern.
+
+Validate the intended behavior before measuring speed. Compare outputs on defined inputs and inspect the legality of the transformation. A bounded test can reveal a counterexample but cannot prove correctness for arbitrary programs.
+
+## Reporting outcomes
+
+Measure compilation time and execution time separately. Retain per-workload measurements and describe variability. If a pass helps one family and hurts another, report the tradeoff. Preserve commands, versions, generated inputs and analysis scripts so the result can be reproduced.
+
+A conclusion should name the conditions under which the evidence supports the claim. A result on generated arithmetic functions does not establish a general improvement for all LLVM programs.
+
 [Course index](README.md)
