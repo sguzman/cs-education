@@ -1,0 +1,650 @@
+{
+  "version": "llvm-screen-v1.0",
+  "status": "reviewed-draft",
+  "forms": {
+    "A": "Initial baseline",
+    "B": "Fresh follow-up after study"
+  },
+  "questions": [
+    {
+      "id": "T72-A01",
+      "track": "T72",
+      "form": "A",
+      "batch": 1,
+      "competency": "LLVM IR and SSA",
+      "level": "foundation",
+      "prompt": "At a phi node in block merge, which value is selected after control arrives from block left?",
+      "options": [
+        "The value from the most recently executed block",
+        "The first incoming value in the textual list",
+        "The value common to all predecessors",
+        "The incoming value paired with left"
+      ],
+      "source": "https://llvm.org/docs/LangRef.html"
+    },
+    {
+      "id": "T72-A02",
+      "track": "T72",
+      "form": "A",
+      "batch": 1,
+      "competency": "LLVM IR and SSA",
+      "level": "foundation",
+      "prompt": "In LLVM IR, what does getelementptr normally do?",
+      "options": [
+        "Validates that the computed address is safe to load",
+        "Loads from the computed address",
+        "Computes a pointer from a base and indices",
+        "Allocates storage at the computed address"
+      ],
+      "source": "https://llvm.org/docs/GetElementPtr.html"
+    },
+    {
+      "id": "T72-A03",
+      "track": "T72",
+      "form": "A",
+      "batch": 1,
+      "competency": "Frontend construction",
+      "level": "foundation",
+      "prompt": "What is a token in a typical expression frontend?",
+      "options": [
+        "A typed IR instruction",
+        "A complete expression tree",
+        "A symbol-table entry for every declaration",
+        "A lexical unit such as an identifier or plus sign"
+      ],
+      "source": "https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/index.html"
+    },
+    {
+      "id": "T72-A04",
+      "track": "T72",
+      "form": "A",
+      "batch": 1,
+      "competency": "Frontend construction",
+      "level": "foundation",
+      "prompt": "For x + 3 * y with usual arithmetic precedence, which AST structure is expected?",
+      "options": [
+        "Addition and multiplication at the same tree level",
+        "Addition with multiplication as its right child",
+        "Multiplication with addition as its left child",
+        "Addition with multiplication as its left child"
+      ],
+      "source": "https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/index.html"
+    },
+    {
+      "id": "T72-A05",
+      "track": "T72",
+      "form": "A",
+      "batch": 1,
+      "competency": "Optimization passes",
+      "level": "foundation",
+      "prompt": "Which transformation is a basic constant-folding opportunity?",
+      "options": [
+        "Replace add i32 2, 3 with i32 5",
+        "Remove a call whose return value is unused",
+        "Replace a load from an unknown pointer with zero",
+        "Move a division above its zero guard"
+      ],
+      "source": "https://llvm.org/docs/LangRef.html"
+    },
+    {
+      "id": "T72-A06",
+      "track": "T72",
+      "form": "A",
+      "batch": 1,
+      "competency": "Optimization passes",
+      "level": "foundation",
+      "prompt": "A pass changes the CFG. What should it report about cached analyses?",
+      "options": [
+        "Preserve every analysis because the IR still verifies",
+        "Preserve dominance because it was computed earlier",
+        "Invalidate the IR itself while retaining cached analyses",
+        "Preserve only analyses it can establish remain valid"
+      ],
+      "source": "https://llvm.org/docs/NewPassManager.html"
+    },
+    {
+      "id": "T72-A07",
+      "track": "T72",
+      "form": "A",
+      "batch": 1,
+      "competency": "Code generation and targets",
+      "level": "foundation",
+      "prompt": "What does a target data layout describe?",
+      "options": [
+        "Instruction latencies and scheduling priorities",
+        "Properties such as pointer sizes and type alignment",
+        "The order in which optimization passes run",
+        "The source language's operator precedence"
+      ],
+      "source": "https://llvm.org/docs/CodeGenerator.html"
+    },
+    {
+      "id": "T72-A08",
+      "track": "T72",
+      "form": "A",
+      "batch": 1,
+      "competency": "Code generation and targets",
+      "level": "foundation",
+      "prompt": "On a load/store architecture, how might an IR load followed by addition be lowered?",
+      "options": [
+        "A relocation that performs the addition",
+        "A phi instruction executed by the processor",
+        "A register spill in every case",
+        "A load into a register followed by an addition"
+      ],
+      "source": "https://llvm.org/docs/CodeGenerator.html"
+    },
+    {
+      "id": "T72-A09",
+      "track": "T72",
+      "form": "A",
+      "batch": 1,
+      "competency": "Testing and debugging",
+      "level": "foundation",
+      "prompt": "What does LLVM's IR verifier primarily check?",
+      "options": [
+        "Whether the target code uses valid registers",
+        "Structural IR invariants such as type and dominance rules",
+        "Whether optimization reduced instruction count",
+        "Whether all source-level behaviors are preserved"
+      ],
+      "source": "https://llvm.org/docs/CommandGuide/FileCheck.html"
+    },
+    {
+      "id": "T72-A10",
+      "track": "T72",
+      "form": "A",
+      "batch": 1,
+      "competency": "Testing and debugging",
+      "level": "foundation",
+      "prompt": "A FileCheck CHECK-NOT between two positive matches applies where?",
+      "options": [
+        "To all future compiler versions",
+        "Only to the first line of output",
+        "Between those surrounding matches",
+        "Automatically to every file in the repository"
+      ],
+      "source": "https://llvm.org/docs/CommandGuide/FileCheck.html"
+    },
+    {
+      "id": "T72-A11",
+      "track": "T72",
+      "form": "A",
+      "batch": 2,
+      "competency": "LLVM IR and SSA",
+      "level": "application",
+      "prompt": "A block returns %v, defined only in its left predecessor. The right predecessor can also reach the block. What is the issue?",
+      "options": [
+        "Renaming %v makes the use valid",
+        "The return type must be void at a merge",
+        "The definition may not dominate the use",
+        "The definition is valid because left is a predecessor"
+      ],
+      "source": "https://llvm.org/docs/LangRef.html"
+    },
+    {
+      "id": "T72-A12",
+      "track": "T72",
+      "form": "A",
+      "batch": 2,
+      "competency": "LLVM IR and SSA",
+      "level": "application",
+      "prompt": "For i8, what is the result of add i8 127, 1 without flags?",
+      "options": [
+        "The value 0 because i8 is signed",
+        "Poison from signed overflow",
+        "A widened i16 result of 128",
+        "The bit pattern 0x80"
+      ],
+      "source": "https://llvm.org/docs/LangRef.html"
+    },
+    {
+      "id": "T72-A13",
+      "track": "T72",
+      "form": "A",
+      "batch": 2,
+      "competency": "Frontend construction",
+      "level": "application",
+      "prompt": "A frontend sees a variable name that has no binding in scope. What should semantic analysis do?",
+      "options": [
+        "Infer a new local binding from the use",
+        "Report an unknown-name error",
+        "Defer the name to code generation",
+        "Resolve it to the nearest spelling"
+      ],
+      "source": "https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/index.html"
+    },
+    {
+      "id": "T72-A14",
+      "track": "T72",
+      "form": "A",
+      "batch": 2,
+      "competency": "Frontend construction",
+      "level": "application",
+      "prompt": "A source language short-circuits a && b. How should lowering preserve a side effect in b?",
+      "options": [
+        "Evaluate b only along the path where a is true",
+        "Evaluate b only along the path where a is false",
+        "Evaluate both operands before branching",
+        "Evaluate b unconditionally and select the result"
+      ],
+      "source": "https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/index.html"
+    },
+    {
+      "id": "T72-A15",
+      "track": "T72",
+      "form": "A",
+      "batch": 2,
+      "competency": "Optimization passes",
+      "level": "application",
+      "prompt": "Two loads surround a store through a possibly aliasing pointer. When may the second load be replaced by the first?",
+      "options": [
+        "Whenever the second load has fewer users",
+        "When relevant memory reasoning proves the store cannot change the loaded value",
+        "Whenever both loads use the same pointer spelling",
+        "Whenever the store writes a constant"
+      ],
+      "source": "https://llvm.org/docs/LangRef.html"
+    },
+    {
+      "id": "T72-A16",
+      "track": "T72",
+      "form": "A",
+      "batch": 2,
+      "competency": "Optimization passes",
+      "level": "application",
+      "prompt": "A loop-invariant division is guarded so the divisor is nonzero only inside the loop. What must be checked before hoisting it?",
+      "options": [
+        "Only whether the operands have short names",
+        "Whether the loop has exactly one back edge",
+        "Whether executing it on newly reached paths can introduce undefined behavior",
+        "Whether the division has more than one use"
+      ],
+      "source": "https://llvm.org/docs/LangRef.html"
+    },
+    {
+      "id": "T72-A17",
+      "track": "T72",
+      "form": "A",
+      "batch": 2,
+      "competency": "Code generation and targets",
+      "level": "application",
+      "prompt": "Why might a value live across a function call be placed in a callee-saved register?",
+      "options": [
+        "The calling convention requires the callee to preserve that register",
+        "The register holds only constant values",
+        "The linker assigns every SSA value a stack slot",
+        "All registers are always preserved by calls"
+      ],
+      "source": "https://llvm.org/docs/CodeGenerator.html"
+    },
+    {
+      "id": "T72-A18",
+      "track": "T72",
+      "form": "A",
+      "batch": 2,
+      "competency": "Code generation and targets",
+      "level": "application",
+      "prompt": "On x86-64, a memory operand uses base + index times 4. What common IR pattern might it implement?",
+      "options": [
+        "Addressing an element of an i32 array",
+        "Selecting an incoming value for a phi",
+        "Computing the address of a byte array element with unit stride",
+        "Addressing an element of an i64 array with unit stride"
+      ],
+      "source": "https://llvm.org/docs/CodeGenerator.html"
+    },
+    {
+      "id": "T72-A19",
+      "track": "T72",
+      "form": "A",
+      "batch": 2,
+      "competency": "Testing and debugging",
+      "level": "application",
+      "prompt": "A test passes the verifier but produces the wrong result after optimization. What does that show?",
+      "options": [
+        "The input must have no defined behavior",
+        "The output necessarily fails parsing",
+        "Well-formed IR can still be semantically incorrect",
+        "The verifier proves all transformations correct"
+      ],
+      "source": "https://llvm.org/docs/CommandGuide/FileCheck.html"
+    },
+    {
+      "id": "T72-A20",
+      "track": "T72",
+      "form": "A",
+      "batch": 2,
+      "competency": "Testing and debugging",
+      "level": "application",
+      "prompt": "A large IR input reproduces a miscompile. What is a useful reduction criterion?",
+      "options": [
+        "Keep the specific failure reproducible while removing irrelevant IR",
+        "Keep the file size exactly unchanged",
+        "Accept any crash even if unrelated",
+        "Remove all target information regardless of relevance"
+      ],
+      "source": "https://llvm.org/docs/CommandGuide/llvm-reduce.html"
+    },
+    {
+      "id": "T72-B01",
+      "track": "T72",
+      "form": "B",
+      "batch": 1,
+      "competency": "LLVM IR and SSA",
+      "level": "foundation",
+      "prompt": "A phi has incoming [1, %left] and [2, %right]. Execution enters from right. What value does it produce?",
+      "options": [
+        "An unspecified value solely because there are two predecessors",
+        "2",
+        "1",
+        "Both values"
+      ],
+      "source": "https://llvm.org/docs/LangRef.html"
+    },
+    {
+      "id": "T72-B02",
+      "track": "T72",
+      "form": "B",
+      "batch": 1,
+      "competency": "LLVM IR and SSA",
+      "level": "foundation",
+      "prompt": "An address is computed by getelementptr i32, ptr %p, i64 3. What determines the byte offset?",
+      "options": [
+        "The number of bytes in the pointer alone",
+        "The target data layout's allocation size of i32",
+        "The runtime value stored at %p",
+        "The number of predecessors of the block"
+      ],
+      "source": "https://llvm.org/docs/GetElementPtr.html"
+    },
+    {
+      "id": "T72-B03",
+      "track": "T72",
+      "form": "B",
+      "batch": 1,
+      "competency": "Frontend construction",
+      "level": "foundation",
+      "prompt": "A lexer reads the source text 12 + 4. What should the parser receive?",
+      "options": [
+        "A number token containing the folded result 16",
+        "A single addition AST node with both numbers",
+        "Two number tokens with the operator discarded",
+        "A number token, a plus token and a number token"
+      ],
+      "source": "https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/index.html"
+    },
+    {
+      "id": "T72-B04",
+      "track": "T72",
+      "form": "B",
+      "batch": 1,
+      "competency": "Frontend construction",
+      "level": "foundation",
+      "prompt": "A language specifies checked signed addition. What must the frontend arrange on overflow?",
+      "options": [
+        "Unconditional wrapping with no check",
+        "An nsw flag alone to trigger a required runtime exception",
+        "A different register allocation policy",
+        "Behavior matching the language's specified overflow handling"
+      ],
+      "source": "https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/index.html"
+    },
+    {
+      "id": "T72-B05",
+      "track": "T72",
+      "form": "B",
+      "batch": 1,
+      "competency": "Optimization passes",
+      "level": "foundation",
+      "prompt": "What does replacing an integer add of x and zero with x illustrate?",
+      "options": [
+        "Loop unrolling",
+        "Symbol relocation",
+        "An algebraic simplification",
+        "Register spilling"
+      ],
+      "source": "https://llvm.org/docs/LangRef.html"
+    },
+    {
+      "id": "T72-B06",
+      "track": "T72",
+      "form": "B",
+      "batch": 1,
+      "competency": "Optimization passes",
+      "level": "foundation",
+      "prompt": "A pass removes an instruction that does not alter control flow. Which analysis might still remain valid if its contract is satisfied?",
+      "options": [
+        "Every instruction-sensitive analysis automatically",
+        "No analysis can ever remain valid",
+        "A dominator tree",
+        "Any alias result regardless of what changed"
+      ],
+      "source": "https://llvm.org/docs/NewPassManager.html"
+    },
+    {
+      "id": "T72-B07",
+      "track": "T72",
+      "form": "B",
+      "batch": 1,
+      "competency": "Code generation and targets",
+      "level": "foundation",
+      "prompt": "Why can the same LLVM IR produce different assembly on x86-64 and AArch64?",
+      "options": [
+        "LLVM IR fixes one physical instruction per operation",
+        "Only source filenames affect instruction selection",
+        "Target choice changes the source program's intended semantics",
+        "Their instruction sets and target conventions differ"
+      ],
+      "source": "https://llvm.org/docs/CodeGenerator.html"
+    },
+    {
+      "id": "T72-B08",
+      "track": "T72",
+      "form": "B",
+      "batch": 1,
+      "competency": "Code generation and targets",
+      "level": "foundation",
+      "prompt": "What is a register spill?",
+      "options": [
+        "Inlining a function into its caller",
+        "Renaming an SSA block",
+        "Storing a live value to memory when registers are insufficient or unsuitable",
+        "Assigning a target triple"
+      ],
+      "source": "https://llvm.org/docs/CodeGenerator.html"
+    },
+    {
+      "id": "T72-B09",
+      "track": "T72",
+      "form": "B",
+      "batch": 1,
+      "competency": "Testing and debugging",
+      "level": "foundation",
+      "prompt": "Which regression case best checks an add-zero rewrite's boundary?",
+      "options": [
+        "Require every temporary name to be identical",
+        "Include both addition by zero and addition by one",
+        "Include only a function with no arithmetic",
+        "Check only that opt exits without error"
+      ],
+      "source": "https://llvm.org/docs/CommandGuide/FileCheck.html"
+    },
+    {
+      "id": "T72-B10",
+      "track": "T72",
+      "form": "B",
+      "batch": 1,
+      "competency": "Testing and debugging",
+      "level": "foundation",
+      "prompt": "What should a reducer's interestingness script return when the intended failure persists, following llvm-reduce conventions?",
+      "options": [
+        "Exit status 0",
+        "A JSON object without an exit status",
+        "Exit status 1",
+        "Any nonzero status"
+      ],
+      "source": "https://llvm.org/docs/CommandGuide/llvm-reduce.html"
+    },
+    {
+      "id": "T72-B11",
+      "track": "T72",
+      "form": "B",
+      "batch": 2,
+      "competency": "LLVM IR and SSA",
+      "level": "application",
+      "prompt": "What can add nsw i8 127, 1 produce?",
+      "options": [
+        "Poison",
+        "The wrapped value as a guaranteed defined result",
+        "A wider integer result",
+        "An automatic language-level exception"
+      ],
+      "source": "https://llvm.org/docs/LangRef.html"
+    },
+    {
+      "id": "T72-B12",
+      "track": "T72",
+      "form": "B",
+      "batch": 2,
+      "competency": "LLVM IR and SSA",
+      "level": "application",
+      "prompt": "Which change repairs a merge that returns a value defined separately on each incoming path?",
+      "options": [
+        "Add an unused alloca without storing into it",
+        "Move the return before the branch",
+        "Rename both definitions to the same SSA name",
+        "Use a phi with an incoming value for each predecessor"
+      ],
+      "source": "https://llvm.org/docs/LangRef.html"
+    },
+    {
+      "id": "T72-B13",
+      "track": "T72",
+      "form": "B",
+      "batch": 2,
+      "competency": "Frontend construction",
+      "level": "application",
+      "prompt": "When lowering an if expression whose branches yield values, what commonly combines the results?",
+      "options": [
+        "A phi at the merge block",
+        "A relocation in the parser",
+        "A target register name in the lexer",
+        "A single unconditional evaluation of both branches"
+      ],
+      "source": "https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/index.html"
+    },
+    {
+      "id": "T72-B14",
+      "track": "T72",
+      "form": "B",
+      "batch": 2,
+      "competency": "Frontend construction",
+      "level": "application",
+      "prompt": "In a parser for parenthesized expressions, what should happen on input (1 + )?",
+      "options": [
+        "Report a syntax error at the missing expression",
+        "Emit a valid addition with an arbitrary operand",
+        "Defer the missing operand to register allocation",
+        "Treat the closing parenthesis as a number"
+      ],
+      "source": "https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/index.html"
+    },
+    {
+      "id": "T72-B15",
+      "track": "T72",
+      "form": "B",
+      "batch": 2,
+      "competency": "Optimization passes",
+      "level": "application",
+      "prompt": "A transformation adds nsw to an unflagged i8 addition of x and 1. Which input challenges its legality?",
+      "options": [
+        "x = 0",
+        "x = 1",
+        "x = 126",
+        "x = 127"
+      ],
+      "source": "https://llvm.org/docs/LangRef.html"
+    },
+    {
+      "id": "T72-B16",
+      "track": "T72",
+      "form": "B",
+      "batch": 2,
+      "competency": "Optimization passes",
+      "level": "application",
+      "prompt": "A pass has proved a calculation is invariant within a loop. What additional issue can affect whether moving it is profitable?",
+      "options": [
+        "Profitability follows solely from the instruction name",
+        "Invariant values can never be moved",
+        "Moving it may execute work on paths that never enter the loop",
+        "All loop operations must remain in the loop"
+      ],
+      "source": "https://llvm.org/docs/LangRef.html"
+    },
+    {
+      "id": "T72-B17",
+      "track": "T72",
+      "form": "B",
+      "batch": 2,
+      "competency": "Code generation and targets",
+      "level": "application",
+      "prompt": "What does a relocation in an object file tell a linker?",
+      "options": [
+        "A function's local variables must be renamed",
+        "A location needs a target-specific adjustment using a symbol or address",
+        "Every instruction must be recompiled from source",
+        "The module has passed semantic validation"
+      ],
+      "source": "https://llvm.org/docs/CodeGenerator.html"
+    },
+    {
+      "id": "T72-B18",
+      "track": "T72",
+      "form": "B",
+      "batch": 2,
+      "competency": "Code generation and targets",
+      "level": "application",
+      "prompt": "A target has no instruction for a particular wide integer addition. What can legalization do?",
+      "options": [
+        "Expand it into narrower operations that propagate carry",
+        "Replace it with a load from address zero",
+        "Require the frontend to emit assembly for every addition",
+        "Drop the high bits without changing semantics"
+      ],
+      "source": "https://llvm.org/docs/CodeGenerator.html"
+    },
+    {
+      "id": "T72-B19",
+      "track": "T72",
+      "form": "B",
+      "batch": 2,
+      "competency": "Testing and debugging",
+      "level": "application",
+      "prompt": "An optimization test checks only that ret i32 %x appears. What might it miss?",
+      "options": [
+        "A missing return of %x",
+        "Every possible semantic bug with certainty",
+        "An unwanted dead addition still present before the return",
+        "Whether a positive match occurred"
+      ],
+      "source": "https://llvm.org/docs/CommandGuide/FileCheck.html"
+    },
+    {
+      "id": "T72-B20",
+      "track": "T72",
+      "form": "B",
+      "batch": 2,
+      "competency": "Testing and debugging",
+      "level": "application",
+      "prompt": "A translation validator times out on a loop transformation. How should the result be recorded?",
+      "options": [
+        "Proven incorrect",
+        "Inconclusive",
+        "Proven correct",
+        "Equivalent for every iteration"
+      ],
+      "source": "https://github.com/AliveToolkit/alive2"
+    }
+  ]
+}

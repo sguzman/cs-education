@@ -50,3 +50,7 @@ Use selectable options and the widget's submit control. After submission, use th
 ## Scope and limitations
 
 Recognition screens sample vocabulary and concept identification. They do not establish problem-solving mastery. T01 includes some application items, but ten items still cannot support stable competency scores. Each question is a draft and may be disputed or retired. See [session protocol](../docs/assessment-sessions.md) for scoring, privacy and future forms.
+
+## LLVM working-knowledge forms
+
+[T72 LLVM](llvm.md) has a separate 20-item baseline and a 20-item follow-up form, each split into two batches of ten. These screens are provisional and have not been administered.

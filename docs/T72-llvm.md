@@ -28,3 +28,7 @@ Book references B068. See the [book catalog](../reading/books.md).
 ## Proficiency
 
 [Grade criteria](proficiency/T66-T75.md#t72-llvm)
+
+## Assessment
+
+[LLVM working-knowledge assessment](../assessments/llvm.md) provides an optional baseline and a fresh follow-up form. Each form is split into two batches of ten. Results remain provisional until sufficient evidence is collected.
