@@ -21,8 +21,9 @@ Review the [proficiency milestones](proficiency-milestones.md) for the selected 
 
 ## Records and privacy
 
-For each attempt record date, track, question IDs, version, submitted answers, outcomes, excluded items and score. Use the [blank record](../assessments/record-template.json). The assistant can keep a running record in the chat and export it for private storage. This public repository contains no personal results. A chat alone is not a durable cross-conversation record.
+For each attempt record date, track, question IDs, version, submitted answers, outcomes, excluded items and score. Use the [blank record](../assessments/record-template.json). The assistant can keep a running record in the chat and export it for private storage. Completed assessment reports already recorded in this public repository are displayed on the public website at the learner’s request, including answers and explanations. Browser-only attempts remain local unless exported or added to the repository. A chat alone is not a durable cross-conversation record.
 
 ## Form development
 
 The current screens are drafts. T02–T59 primarily test recognition. T60 has no question form yet. Develop additional independent forms with worked applications, varied difficulty and reviewed distractors for each competency. Schedule delayed forms after a gap and use fresh questions for transfer. Record sources and review status before treating a form as stable. Optional short written or project evidence follows the grading model.
+

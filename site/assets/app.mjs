@@ -4,7 +4,7 @@ const root = document.body.dataset.root;
 const $ = s => document.querySelector(s);
 const storageKey = "study-catalog-progress-v1";
 const fresh = () => ({version: 1, attempts: [], read: [], lastReading: null});
-let state = fresh(), storageOK = true, banksPromise, keysPromise, catalogPromise;
+let state = fresh(), storageOK = true, banksPromise, keysPromise, catalogPromise, recordedPromise;
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
   if (saved?.version === 1 && Array.isArray(saved.attempts) && Array.isArray(saved.read)) state = saved;
@@ -37,10 +37,11 @@ async function json(path) {
 const banks = () => banksPromise ??= json("data/banks.json");
 const keys = () => keysPromise ??= json("data/keys.json");
 const catalog = () => catalogPromise ??= json("data/catalog.json");
+const recorded = () => recordedPromise ??= json("data/recorded-assessments.json");
 const uid = () => globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + Math.random().toString(36).slice(2);
 const now = () => new Date().toISOString();
 const fmt = n => n === null ? "—" : Number(n.toFixed(1)) + "%";
-const date = s => Number.isNaN(Date.parse(s)) ? "Unknown date" : new Date(s).toLocaleDateString();
+const date = s => !s ? "Date not recorded" : /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : Number.isNaN(Date.parse(s)) ? "Date not recorded" : new Date(s).toLocaleDateString();
 function notice(parent, message, kind = "") {
   const n = el("div", "notice " + kind, message); parent.append(n); return n;
 }
@@ -141,6 +142,9 @@ function setupReading() {
 }
 setupReading();
 
+function recordLink(r) {
+  return "assessments/take.html?id=" + encodeURIComponent(r.bankId) + "&record=" + encodeURIComponent(r.id);
+}
 function attemptLink(a, bank) {
   return "assessments/take.html?id=" + encodeURIComponent(bank.id) + "&attempt=" + encodeURIComponent(a.id);
 }
@@ -164,6 +168,7 @@ async function assessment() {
   const params = new URLSearchParams(location.search), id = params.get("id");
   const all = await banks(), bank = all[id];
   if (!bank || bank.archived) { host.replaceChildren(); notice(host,"This assessment is unavailable."); return; }
+  const record = params.has("record") ? (await recorded()).find(x => x.id === params.get("record") && x.bankId === id) : null;
   let a = state.attempts.find(x => x.id === params.get("attempt") && x.bankId === id && x.version === bank.version);
   const header = () => {
     const h = el("div","page-heading");
@@ -171,6 +176,10 @@ async function assessment() {
       el("p","",bank.batches.flat().length + " questions · " + bank.batches.length + " batches"));
     return h;
   };
+  if (params.has("record")) {
+    if (!record) { host.replaceChildren(header()); notice(host,"Recorded result not found.","warning"); return; }
+    await showResult(host, bank, null, header(), record); return;
+  }
   if (!a) {
     host.replaceChildren(header());
     notice(host,"Correct answers earn one point. Wrong and “I don’t know” answers earn zero. Skips remain unassessed. Results appear after finishing.");
@@ -240,10 +249,11 @@ async function assessment() {
   }, "button primary");
   render();
 }
-async function showResult(host, bank, a, header) {
-  const result = scoreAttempt(bank,(await keys())[bank.id],a.answers);
+async function showResult(host, bank, a, header, record = null) {
+  const result = record ? record.result : scoreAttempt(bank,(await keys())[bank.id],a.answers);
   const t = result.total;
   host.replaceChildren(header);
+  if (record) notice(host, "Recorded assessment · " + date(record.date) + (record.form ? " · Form " + record.form : "") + " · Published repository record");
   const summary = panel("Screening result");
   summary.append(el("div","big-score",fmt(t.percent)), el("p","",
     t.correct + " correct · " + t.incorrect + " incorrect, including " + t.idk +
@@ -268,9 +278,9 @@ async function showResult(host, bank, a, header) {
   }
   host.append(review);
   const actions = el("div","action-row");
-  actions.append(button("Export attempt", () => download(bank.id + "-attempt.json",
-    {format:"study-catalog-progress-v1",state:{version:1,attempts:[a],read:[],lastReading:null}})),
-    anchor("progress/index.html","View progress","button secondary"));
+  if (!record) actions.append(button("Export attempt", () => download(bank.id + "-attempt.json",
+    {format:"study-catalog-progress-v1",state:{version:1,attempts:[a],read:[],lastReading:null}})));
+  actions.append(anchor("progress/index.html","View assessment history","button secondary"));
   host.append(actions);
 }
 
@@ -323,7 +333,7 @@ function mergeImport(records, all) {
 }
 async function progress() {
   const host = $("#progress-app"); if (!host) return;
-  const all = await banks(), allKeys = await keys();
+  const all = await banks(), allKeys = await keys(), reports = await recorded();
   function render() {
     host.replaceChildren();
     const controls = el("div","action-row");
@@ -338,12 +348,21 @@ async function progress() {
     });
     label.append(input); controls.append(label); host.append(controls);
     const stats = el("div","metrics local-metrics");
-    for (const [label,value] of [["Saved attempts",state.attempts.length],["Graded",state.attempts.filter(a => a.status === "graded").length],["Documents read",state.read.length]]) {
+    for (const [label,value] of [["Recorded results",reports.length],["Browser attempts",state.attempts.length],["Documents read",state.read.length]]) {
       const m=el("div","metric"); m.append(el("span","",label),el("strong","",String(value))); stats.append(m);
     }
     host.append(stats);
-    progressAnalysis(host,all,allKeys);
-    const p = panel("Attempt history");
+    progressAnalysis(host,all,allKeys,reports);
+    const saved = panel("Recorded assessment results");
+    if (!reports.length) saved.append(el("p","muted","No completed repository assessments are recorded yet."));
+    for (const report of reports) {
+      const bank = all[report.bankId], t = report.result.total, row = el("div","history-row");
+      row.append(anchor(recordLink(report), bank.track + " · " + bank.title + " · View result →"),
+        el("span","muted",fmt(t.percent) + " · " + t.correct + "/" + t.scored + " · " + date(report.date)));
+      saved.append(row);
+    }
+    host.append(saved);
+    const p = panel("Browser attempt history");
     if (!state.attempts.length) p.append(el("p","muted","No attempts saved in this browser. Import previous batch records or start an assessment."));
     for (const a of [...state.attempts].reverse()) {
       const bank = all[a.bankId]; if (!bank || bank.version !== a.version) continue;
@@ -408,39 +427,39 @@ function trendChart(points) {
   return svg;
 }
 
-function progressAnalysis(host, all, allKeys) {
-  const graded = state.attempts.filter(a => a.status === "graded" && all[a.bankId]?.version === a.version);
-  if (!graded.length) return;
-  const groups = new Map();
-  for (const a of graded) {
-    if (!groups.has(a.bankId)) groups.set(a.bankId,[]);
-    groups.get(a.bankId).push(a);
+function progressAnalysis(host, all, allKeys, reports) {
+  const entries = reports.map(r => ({bankId:r.bankId, at:r.date, score:r.result, label:"Repository record", href:recordLink(r)}));
+  for (const a of state.attempts) {
+    if (a.status !== "graded" || all[a.bankId]?.version !== a.version) continue;
+    entries.push({bankId:a.bankId, at:a.gradedAt || a.updatedAt || a.createdAt,
+      score:scoreAttempt(all[a.bankId],allKeys[a.bankId],a.answers), label:"Browser attempt", href:attemptLink(a,all[a.bankId])});
   }
-  const p = panel("Score history");
-  p.append(el("p","muted","Compare attempts from the same bank and version."));
+  if (!entries.length) return;
+  const groups = new Map();
+  for (const entry of entries) {
+    if (!groups.has(entry.bankId)) groups.set(entry.bankId,[]);
+    groups.get(entry.bankId).push(entry);
+  }
+  const p = panel("Assessment trajectory");
+  p.append(el("p","muted","Compare results from the same assessment and version. Undated results remain listed but cannot be placed on a timeline. Scores are provisional screening evidence."));
   const select = el("select","history-select"); select.setAttribute("aria-label","Assessment history");
   for (const [id] of groups) {
     const b=all[id], opt=el("option","",b.track + " · " + b.title + " · " + b.version);
     opt.value=id; select.append(opt);
   }
-  select.value=graded.at(-1).bankId;
   const chart=el("div"); p.append(select,chart);
   function draw() {
-    const bank=all[select.value];
-    const entries=groups.get(bank.id).map(a => ({
-      at:a.gradedAt || a.updatedAt || a.createdAt,
-      score:scoreAttempt(bank,allKeys[bank.id],a.answers)
-    }));
-    const points=entries.filter(e => e.score.total.percent !== null)
-      .map(e => ({at:e.at,percent:e.score.total.percent}));
+    const results=groups.get(select.value);
+    const dated=results.filter(e => e.at && !Number.isNaN(Date.parse(e.at)))
+      .sort((a,b) => Date.parse(a.at)-Date.parse(b.at));
+    const points=dated.filter(e => e.score.total.percent !== null).map(e => ({at:e.at,percent:e.score.total.percent}));
     chart.replaceChildren();
     if (points.length) chart.append(trendChart(points));
-    else chart.append(el("p","muted","No scored responses in these attempts."));
-    const latest=entries.at(-1)?.score;
-    if (latest) for (const [name,v] of Object.entries(latest.byCompetency)) {
-      const row=el("div","score-row");
-      row.append(el("strong","",name),el("span","",fmt(v.percent)),meter(v.percent),
-        el("small","muted",v.correct + "/" + v.scored + " correct"));
+    else chart.append(el("p","muted","No dated scored attempts to plot yet."));
+    for (const e of [...dated, ...results.filter(e => !e.at || Number.isNaN(Date.parse(e.at)))]) {
+      const t=e.score.total, row=el("div","history-row");
+      row.append(anchor(e.href, date(e.at) + " · " + e.label + " →"),
+        el("span","muted",fmt(t.percent) + " · " + t.correct + "/" + t.scored + " correct"));
       chart.append(row);
     }
   }
@@ -449,14 +468,16 @@ function progressAnalysis(host, all, allKeys) {
 
 async function trackProgress() {
   const host = $("[data-track-progress]"); if (!host) return;
-  const all = await banks(), allKeys = await keys();
-  const match = state.attempts.filter(a => all[a.bankId]?.track === host.dataset.trackProgress && a.version === all[a.bankId]?.version && a.status === "graded");
-  if (!match.length) return;
-  const a = match.at(-1), bank = all[a.bankId];
-  const score = scoreAttempt(bank,allKeys[bank.id],a.answers).total;
-  const p = panel("Latest local screening"); p.append(el("strong","big-score",fmt(score.percent)),
-    anchor(attemptLink(a,bank),"Review result →","resource-link")); host.append(p);
+  const all = await banks(), reports = await recorded();
+  const match = reports.filter(r => all[r.bankId]?.track === host.dataset.trackProgress);
+  const local = state.attempts.filter(a => all[a.bankId]?.track === host.dataset.trackProgress && a.version === all[a.bankId]?.version && a.status === "graded");
+  if (!match.length && !local.length) return;
+  const p = panel("Assessment results");
+  for (const r of match) p.append(anchor(recordLink(r),date(r.date) + " · " + fmt(r.result.total.percent) + " · Review recorded result →","resource-link"));
+  if (local.length) p.append(anchor("progress/index.html","View browser attempts and trajectory →","resource-link"));
+  host.append(p);
 }
+
 function codeCopy() {
   for (const pre of document.querySelectorAll(".prose pre")) {
     const b = button("Copy", async () => {
@@ -475,3 +496,4 @@ for (const task of [assessment,progress,trackProgress]) {
     if (host) notice(host,e.message,"warning");
   });
 }
+

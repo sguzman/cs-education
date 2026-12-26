@@ -26,9 +26,9 @@ A keyed answer earns one point. A wrong answer or an explicit **I don’t know**
 
 ## Local progress
 
-Attempts and read markers are stored in browser local storage. The site does not send selections to a server or commit them to GitHub. Export JSON from Progress to keep a backup. Import that export, or select multiple existing T76 chat batch JSON files together to combine them into a draft. Review and finish the imported attempt to calculate the score. Browser data can be cleared, and progress does not automatically sync between devices.
+Previously recorded assessment results are published directly on the site under Progress and on their track pages, with answer reviews and comparisons by assessment and version. Reports are generated from completed `evidence/**/results.json` and `records/**/final-report.json` files; add future completed reports in the same format. Undated results are listed without an invented date. New browser attempts and read markers are stored in browser local storage. The site does not send selections to a server or commit them to GitHub. Export JSON from Progress to keep a backup. Import that export, or select multiple existing T76 chat batch JSON files together to combine them into a draft. Review and finish the imported attempt to calculate the score. Browser data can be cleared, and progress does not automatically sync between devices.
 
-The public site includes answer keys for local grading. They are inspectable in the site's data files. This is a self-study tool, not a secure examination system. Existing `records/` and `evidence/` files are excluded from the generated site and search index.
+The public site includes answer keys for local grading. They are inspectable in the site's data files. This is a self-study tool, not a secure examination system. Completed assessment reports from `records/` and `evidence/` are published in the generated results data, including answers and explanations. Other files in those directories are not published by this results feature.
 
 ## Deployment
 
@@ -37,3 +37,4 @@ Enable GitHub Pages with **GitHub Actions** as its source. The `Study Catalog Pa
 ## Browser smoke test
 
 After building, install Playwright and its Chromium browser in a development environment, then run `python3 site/tests/browser_smoke.py`. Use `--chromium PATH` for an existing Chromium executable. This test covers navigation, images, local persistence, IDK scoring, import, export and mobile navigation.
+

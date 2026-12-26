@@ -33,6 +33,19 @@ try:
         page.locator("#global-search").fill("T76")
         page.locator(".search-hit").first.click()
         assert "Rust backend architecture" in page.locator("h1").inner_text()
+        page.goto(base + "progress/index.html")
+        page.get_by_role("heading", name="Recorded assessment results").wait_for()
+        assert "75% · 30/40 · Date not recorded" in page.locator("#progress-app").inner_text()
+        assert "60% · 24/40 · 2026-12-26" in page.locator("#progress-app").inner_text()
+        page.get_by_role("link", name="T76 · Rust backend architecture · View result").click()
+        page.get_by_role("heading", name="Answer review").wait_for()
+        assert page.locator(".big-score").inner_text() == "75%"
+        assert page.locator(".review-item").count() == 40
+        page.goto(base + "tracks/T72/index.html")
+        page.get_by_role("link", name="2026-12-26 · 60% · Review recorded result").click()
+        page.get_by_role("heading", name="Answer review").wait_for()
+        assert page.locator(".big-score").inner_text() == "60%"
+        assert "16 incorrect, including 13" in page.locator(".panel").first.inner_text()
         page.goto(base + "read/learning/T72-llvm/00-prologue.html")
         image = page.locator(".prose img").first
         image.wait_for()
@@ -55,7 +68,10 @@ try:
         page.reload()
         page.get_by_role("heading", name="Screening result").wait_for()
         page.goto(base + "progress/index.html")
-        page.get_by_role("heading", name="Score history").wait_for()
+        page.get_by_role("heading", name="Assessment trajectory").wait_for()
+        page.get_by_label("Assessment history").select_option("rust-backend-architecture--T76")
+        assert "Date not recorded · Repository record" in page.locator("#progress-app").inner_text()
+        assert "0% · 0/40 correct" in page.locator("#progress-app").inner_text()
         assert page.locator(".trend-chart").is_visible()
         with page.expect_download() as download:
             page.get_by_role("button", name="Export all progress").click()
@@ -80,3 +96,4 @@ try:
 finally:
     server.shutdown()
     server.server_close()
+

@@ -183,7 +183,7 @@ def shell(route, title, section, body):
 <aside class="sidebar" id="sidebar">
 <a class="brand" href="{root}index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3 29 10v12l-13 7L3 22V10z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 10 13 7 13-7M16 17v12M9 7l13 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span>Study Catalog<small>Independent learning</small></span></a>
 <div class="nav-caption">WORKSPACE</div><nav aria-label="Main navigation">{nav}</nav>
-<div class="sidebar-bottom"><span class="status-dot"></span> Self-study workspace<br><small>Progress stays in this browser</small></div>
+<div class="sidebar-bottom"><span class="status-dot"></span> Self-study workspace<br><small>Recorded results + local progress</small></div>
 </aside>
 <div class="workspace">
 <header class="topbar"><button id="menu-toggle" class="menu-toggle" aria-controls="sidebar" aria-expanded="false">Menu</button>
@@ -292,6 +292,44 @@ def extract_banks(tracks):
     return banks, keys
 
 
+def recorded_assessments(banks):
+    """Publish completed repository reports; preserve recorded scores and dates."""
+    files = sorted((ROOT / "evidence").glob("**/results.json"))
+    files += sorted((ROOT / "records").glob("**/final-report.json"))
+    records = []
+    for path in files:
+        report = json.loads(path.read_text(encoding="utf-8"))
+        track = report.get("track", report.get("assessment"))
+        matches = [b for b in banks.values() if b["track"] == track and b["version"] == report.get("version")]
+        if len(matches) != 1:
+            raise ValueError("Cannot map recorded assessment to a unique bank: " + str(path))
+        bank = matches[0]
+        items = report["items"]
+        ids = {q["id"] for batch in bank["batches"] for q in batch}
+        if len(items) != len(ids) or {item["id"] for item in items} != ids:
+            raise ValueError("Recorded assessment items do not match bank: " + str(path))
+        def counts(c):
+            correct, incorrect = c["correct"], c["incorrect"]
+            scored = correct + incorrect
+            return {"correct": correct, "incorrect": incorrect, "idk": c.get("idk", 0),
+                    "skipped": c.get("skipped", 0), "unanswered": c.get("unanswered", 0),
+                    "available": c.get("available", scored + c.get("skipped", 0)),
+                    "scored": scored, "percent": 100 * correct / scored if scored else None}
+        total = counts(report["overall"])
+        if total["correct"] + total["incorrect"] + total["skipped"] + total["unanswered"] != len(items):
+            raise ValueError("Recorded totals do not match items: " + str(path))
+        normalized = [{"id": item["id"], "selected": item.get("selected", item.get("answer")),
+                       "expected": item.get("expected", item.get("keyed_answer")),
+                       "outcome": item["outcome"], "competency": item["competency"],
+                       "explanation": item.get("explanation", "")} for item in items]
+        records.append({"id": path.relative_to(ROOT).as_posix(), "bankId": bank["id"],
+                        "date": report.get("date"), "form": report.get("form"),
+                        "result": {"total": total,
+                                   "byCompetency": {k: counts(v) for k, v in report["by_competency"].items()},
+                                   "items": normalized}})
+    return records
+
+
 def cards(tracks, root=""):
     return "".join(
         f'<a class="track-card" data-track-card data-subject="{esc(t["subject"])}" '
@@ -333,6 +371,7 @@ def build(out):
     dump("data/catalog.json", {"tracks": tracks, "books": books})
     dump("data/banks.json", banks)
     dump("data/keys.json", keys)
+    dump("data/recorded-assessments.json", recorded_assessments(banks))
     active = [b for b in banks.values() if not b["archived"]]
     for file in sorted((ROOT / "learning").rglob("*")):
         if not file.is_file():
@@ -378,7 +417,7 @@ def build(out):
     root = ""
     home = '''<section class="hero"><div><div class="eyebrow">YOUR LEARNING WORKSPACE</div>
 <h1>Explore the Study Catalog</h1><p>Navigate your tracks, read the course material and assess your working knowledge in one place.</p>
-<div class="hero-actions"><a class="button primary" href="tracks/index.html">Explore tracks →</a><a class="button secondary" href="progress/index.html">View progress</a></div></div>
+<div class="hero-actions"><a class="button primary" href="tracks/index.html">Explore tracks →</a><a class="button secondary" href="progress/index.html">View assessment results</a></div></div>
 <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 180 160"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="m90 10 69 39v65l-69 39-69-39V49z"/><path d="m21 49 69 39 69-39M90 88v65M55 29l69 39M55 69l69-39M21 82l69 39 69-39"/><circle cx="90" cy="88" r="6" fill="currentColor"/></g></svg></div></section>'''
     metrics = [("Tracks", len(tracks), "tracks/index.html"), ("Reading documents", sum(p.startswith("learning/") for p in public), "reading/index.html"),
                ("Books", len(books), "resources/index.html"), ("Active assessments", len(active), "assessments/index.html")]
@@ -442,6 +481,7 @@ def build(out):
     body += '</div><p class="empty" hidden>No reading material matches.</p>'
     write(out, "reading/index.html", shell("reading/index.html", "Reading room", "reading", body))
     body = heading("PRACTICE", "Assessments", "Choose a track and take a self-study screen in batches of up to ten questions.")
+    body += '<p><a class="button secondary" href="../progress/index.html">Your assessment results and history →</a></p>'
     body += '<div class="notice">Correct answers earn one point. Incorrect and “I don’t know” answers earn zero. Skips and unanswered items remain unassessed.</div>'
     body += filters("assessments", ["All", "Computing", "Physics", "Genetics", "Role-focused"]) + '<div class="list-grid">'
     for b in banks.values():
@@ -475,8 +515,8 @@ def build(out):
         body += '</div>'
     body += '</div><p class="empty" hidden>No courses match.</p><p><a href="../' + read_route("docs/course-pathways.md") + '">Read the complete course pathways with source links →</a></p>'
     write(out, "courses/index.html", shell("courses/index.html", "Course pathways", "courses", body))
-    body = heading("LOCAL WORKSPACE", "Your progress", "Review saved attempts and reading progress in this browser.")
-    body += '<div class="notice">Progress is stored on this device. Export a backup to keep it or move it to another browser. Clearing browser data removes local progress.</div><div id="progress-app"></div>'
+    body = heading("YOUR LEARNING", "Assessment results & progress", "Explore recorded results, individual answers and your assessment history over time.")
+    body += '<div class="notice">Recorded results are published with this site. New browser attempts and reading progress are stored on this device; export a backup to move them or protect against clearing browser data.</div><div id="progress-app"></div>'
     write(out, "progress/index.html", shell("progress/index.html", "Progress", "progress", body))
     search = [{"title": t["id"] + " " + t["name"], "route": f'tracks/{t["id"]}/index.html', "kind": "Track", "text": t["focus"] + " " + " ".join(t["competencies"])} for t in tracks.values()]
     search += [{"title": d["title"], "route": d["route"], "kind": d["section"].title(), "text": d["path"] + " " + d["text"]} for d in docs]
@@ -491,3 +531,4 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, default=ROOT / "_site")
     args = parser.parse_args()
     build(args.output.resolve())
+
