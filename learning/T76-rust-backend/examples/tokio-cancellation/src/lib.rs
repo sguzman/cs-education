@@ -162,4 +162,27 @@ mod tests {
         assert_eq!(timeout(DEADLINE, handle).await.unwrap().unwrap().unwrap(), 1);
     }
 
+    #[tokio::test]
+    async fn shutdown_drains_jobs_already_buffered() {
+        let (jobs_tx, jobs_rx) = tokio::sync::mpsc::channel(2);
+        let (shutdown_tx, shutdown_rx) = oneshot::channel();
+        let (draining_tx, draining_rx) = oneshot::channel();
+        let (started_a, wait_a) = oneshot::channel();
+        let (release_a, released_a) = oneshot::channel();
+        let (started_b, wait_b) = oneshot::channel();
+        let (release_b, released_b) = oneshot::channel();
+        jobs_tx.send(Job { started: started_a, release: released_a }).await.unwrap();
+        jobs_tx.send(Job { started: started_b, release: released_b }).await.unwrap();
+        shutdown_tx.send(()).unwrap();
+        let handle = tokio::spawn(drain_jobs(jobs_rx, shutdown_rx, draining_tx));
+        timeout(DEADLINE, draining_rx).await.unwrap().unwrap();
+        assert!(jobs_tx.is_closed());
+        timeout(DEADLINE, wait_a).await.unwrap().unwrap();
+        timeout(DEADLINE, wait_b).await.unwrap().unwrap();
+        assert!(!handle.is_finished());
+        release_a.send(()).unwrap();
+        release_b.send(()).unwrap();
+        assert_eq!(timeout(DEADLINE, handle).await.unwrap().unwrap().unwrap(), 2);
+    }
+
 }

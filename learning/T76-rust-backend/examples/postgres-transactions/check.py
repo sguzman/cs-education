@@ -57,6 +57,9 @@ def wait_for(predicate, description, timeout=5):
 class TransactionChecks(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        isolation = psql("SHOW default_transaction_isolation").stdout.strip()
+        if isolation != "read committed":
+            raise RuntimeError(f"lab requires default read committed isolation, got {isolation!r}")
         psql(f"CREATE SCHEMA {SCHEMA}")
         try:
             psql((HERE / "schema.sql").read_text(encoding="utf-8"))
@@ -134,6 +137,27 @@ class TransactionChecks(unittest.TestCase):
             self.assertEqual(b.returncode, 0, berr)
             self.assertRegex(aout.strip(), r"^reserved,[0-9]+$")
             self.assertEqual(bout.strip(), aout.strip())
+            counts = psql("SELECT (SELECT count(*) FROM reservations) || ',' || (SELECT count(*) FROM idempotency_claims) || ',' || (SELECT count(*) FROM outbox)").stdout.strip()
+            self.assertEqual(counts, "1,1,1")
+        finally:
+            for process in (a, b):
+                if process is not None and process.poll() is None:
+                    process.terminate()
+                    process.communicate(timeout=5)
+
+    def test_waiting_duplicate_proceeds_when_first_claim_rolls_back(self):
+        app_a, app_b = SCHEMA + "_rollback_a", SCHEMA + "_rollback_b"
+        a = spawn("BEGIN; SELECT result FROM reserve_once(10,'rollback-race',42,'E5'); SELECT pg_sleep(8); ROLLBACK;", app_a)
+        b = None
+        try:
+            wait_for(lambda: psql(f"SELECT count(*) FROM pg_stat_activity WHERE application_name='{app_a}' AND wait_event='PgSleep'").stdout.strip() == "1", "first request to hold a claim")
+            b = spawn("SELECT result FROM reserve_once(10,'rollback-race',42,'E5');", app_b)
+            wait_for(lambda: psql(f"SELECT count(*) FROM pg_stat_activity WHERE application_name='{app_b}' AND wait_event_type='Lock'").stdout.strip() == "1", "duplicate request to wait for the first claim")
+            _, aerr = a.communicate(timeout=12)
+            self.assertEqual(a.returncode, 0, aerr)
+            bout, berr = b.communicate(timeout=12)
+            self.assertEqual(b.returncode, 0, berr)
+            self.assertEqual(bout.strip(), "reserved")
             counts = psql("SELECT (SELECT count(*) FROM reservations) || ',' || (SELECT count(*) FROM idempotency_claims) || ',' || (SELECT count(*) FROM outbox)").stdout.strip()
             self.assertEqual(counts, "1,1,1")
         finally:

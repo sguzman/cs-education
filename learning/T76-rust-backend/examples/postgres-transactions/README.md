@@ -6,7 +6,7 @@ The [schema](schema.sql) has a seat uniqueness constraint, a scoped idempotency-
 
 1. A reservation, result and outbox row are inserted in one transaction. Rollback leaves none of the three; commit leaves all three. A duplicate idempotency key is rejected. PostgreSQL sequences are not rolled back, so the test does not assume identity values are consecutive.
 2. Transaction A inserts a seat and remains open. A second connection attempts the same seat; the test observes it waiting for a lock before A commits, then checks that B receives unique-violation SQLSTATE `23505` and exactly A's reservation remains.
-3. The `reserve_once` teaching function stores an account-scoped key and request fields. Tests cover replay of the same result, a changed request under the same key, another account reusing the key, a competing seat, and rollback before a retry. Another test holds an uncommitted claim and observes a concurrent duplicate wait, then return the same result after commit.
+3. The `reserve_once` teaching function stores an account-scoped key and request fields. Tests cover replay of the same result, a changed request under the same key, another account reusing the key, a competing seat, and rollback before a retry. Another test holds an uncommitted claim and observes a concurrent duplicate wait, then return the same result after commit. A second concurrent test rolls the first claim back and observes the waiting request take ownership and commit.
 
 The sleep in A deliberately holds the transaction open. The harness waits for PostgreSQL to report A sleeping and B waiting on a lock; it does not assume an arbitrary client-side delay alone guarantees overlap. It is a controlled example of one observed ordering, not proof of all schedules.
 
