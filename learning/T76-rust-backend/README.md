@@ -4,7 +4,7 @@ English · 2020s general academic register
 
 This first reading unit develops working knowledge for [T76](../../docs/T76-rust-backend-architecture.md). It begins with the concurrency concepts that support the rest of the service. The reservation example connects the topics. Read the prologue for context and follow the sequence, or use the table to revisit a specific subject.
 
-The unit covers foundations and selected independent and advanced decisions. Reading it does not establish a proficiency grade. The later chapters deepen async scheduling, admission control and cancellation. Further coverage of authentication, deployment, schema evolution and performance engineering remains planned.
+The unit develops foundations through selected advanced service design and review. Reading it does not establish a proficiency grade. The later chapters deepen concurrency, ownership, APIs, data, operations, reliability and delivery through a shared reservation service.
 
 | Entry | Focus | Stage |
 | --- | --- | --- |
@@ -21,10 +21,30 @@ The unit covers foundations and selected independent and advanced decisions. Rea
 | [10 · Bounded concurrency and overload](10-bounded-concurrency.md) | Queues, admission, resource budgets and load | Independent to advanced |
 | [11 · Cancellation, task ownership and shutdown](11-cancellation-shutdown.md) | Task lifecycle, remote effects and graceful shutdown | Independent to advanced |
 | [12 · Reproducible builds and trustworthy tests](12-repeatable-delivery.md) | Cargo inputs, isolated tests and CI evidence | Foundation to advanced |
+| [13 · Ownership, lifetimes and domain models](13-ownership-domain-model.md) | Borrowing, invariants and allocation choices | Foundation to advanced |
+| [14 · Typed errors across service boundaries](14-typed-errors.md) | Error categories, propagation and retry decisions | Foundation to advanced |
+| [15 · HTTP contracts, validation and retry semantics](15-http-contracts.md) | Request semantics, keys, preconditions and compatibility | Foundation to advanced |
+| [16 · Transactions, isolation and concurrent invariants](16-isolation-transactions.md) | Constraints, snapshots, write skew and retries | Foundation to advanced |
+| [17 · Schema evolution and mixed-version deployments](17-schema-evolution.md) | Backfills, compatibility and rollback | Independent to advanced |
+| [18 · Observability: signals, context and service objectives](18-observability.md) | SLIs, telemetry and incident hypotheses | Foundation to advanced |
+| [19 · Performance investigation and capacity decisions](19-performance-investigation.md) | Baselines, bottlenecks and rollout evaluation | Independent to advanced |
+| [20 · Service identity, authorization and operational configuration](20-service-security-operations.md) | Trust boundaries, configuration and deployment | Foundation to advanced |
+| [21 · Durable work, outboxes and duplicate delivery](21-durable-work.md) | Local atomicity, delivery, deduplication and recovery | Independent to advanced |
+| [22 · An integrated service design and review](22-integrated-architecture.md) | End-to-end requirements, failures and evidence | Integration |
 
 ## Coverage and next work
 
-These entries emphasize async and concurrency because it was the largest gap in the initial screen. They also connect to the other four competencies through the reservation service. The next literature work is to deepen ownership and typed errors; HTTP and data contracts, transaction isolation and schema evolution; observability and performance investigations; and reproducible delivery, test isolation and evaluation. Each area still needs sustained treatment against its [proficiency criteria](../../docs/proficiency/T76-rust-backend-architecture.md); this index does not claim that the existing reading unit covers the entire track.
+The reading now addresses all five track competencies. The table is a map of where explanations begin, not a claim that every advanced case has been exhausted or that the learner has demonstrated proficiency.
+
+| Competency | Main entries | Further work to deepen or verify |
+| --- | --- | --- |
+| R1 · Rust design and ownership | 04, 13–14 | Compile and extend runnable multi-module examples; review API and allocation tradeoffs in a concrete implementation. |
+| R2 · Async and concurrency | 01–03, 09–11 | Verify behavior with a bounded task and shutdown example; add more contention and cancellation cases. |
+| R3 · APIs and data | 05, 15–17, 21 | Build and exercise a concrete schema, concurrent transaction and idempotency implementation; deepen cross-service recovery. |
+| R4 · Reliability and performance | 06, 18–19 | Add a complete instrumented case and measured investigation using real data; distinguish hypothetical examples from observed results. |
+| R5 · Delivery and evaluation | 07, 12, 17, 20, 22 | Build a reproducible service fixture and verify real CI, migrations and failure-injection behavior. |
+
+The chapters supply teaching and worked reasoning. Code labeled schematic is not an executable implementation, and reading alone is not assessment evidence. [Verification notes](verification.md) record checks and remaining limitations.
 
 The [proficiency criteria](../../docs/proficiency/T76-rust-backend-architecture.md) describe the broader targets. This unit contains explanations and worked examples. Assessment remains separate.
 

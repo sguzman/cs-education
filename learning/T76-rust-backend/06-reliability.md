@@ -1,4 +1,4 @@
-**[Rust backend architecture](README.md) / 06 · Latency, saturation and diagnosis / Entry 7 of 13**
+**[Rust backend architecture](README.md) / 06 · Latency, saturation and diagnosis / Entry 7 of 23**
 
 **[← Previous](05-data-correctness.md) · [Index](README.md) · [Next →](07-reproducibility.md)**
 
@@ -43,4 +43,3 @@ A reliable investigation records the hypothesis, evidence and effect of a change
 ---
 
 **[← Previous](05-data-correctness.md) · [Index](README.md) · [Next →](07-reproducibility.md)**
-

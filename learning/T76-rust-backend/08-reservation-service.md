@@ -1,4 +1,4 @@
-**[Rust backend architecture](README.md) / 08 · A reservation service from request to recovery / Entry 9 of 13**
+**[Rust backend architecture](README.md) / 08 · A reservation service from request to recovery / Entry 9 of 23**
 
 **[← Previous](07-reproducibility.md) · [Index](README.md) · [Next →](09-task-scheduling.md)**
 
@@ -53,4 +53,3 @@ The design is complete only within its stated assumptions. Retention of idempote
 ---
 
 **[← Previous](07-reproducibility.md) · [Index](README.md) · [Next →](09-task-scheduling.md)**
-

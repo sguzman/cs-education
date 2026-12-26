@@ -1,4 +1,4 @@
-**[Rust backend architecture](README.md) / 07 · Repeatable tests and technical evaluation / Entry 8 of 13**
+**[Rust backend architecture](README.md) / 07 · Repeatable tests and technical evaluation / Entry 8 of 23**
 
 **[← Previous](06-reliability.md) · [Index](README.md) · [Next →](08-reservation-service.md)**
 
@@ -51,4 +51,3 @@ A different implementation may be correct even when it differs from a reference 
 ---
 
 **[← Previous](06-reliability.md) · [Index](README.md) · [Next →](08-reservation-service.md)**
-

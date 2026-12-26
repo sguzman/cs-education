@@ -1,4 +1,4 @@
-**[Rust backend architecture](README.md) / 02 · Shared state, locks and ownership / Entry 3 of 13**
+**[Rust backend architecture](README.md) / 02 · Shared state, locks and ownership / Entry 3 of 23**
 
 **[← Previous](01-futures.md) · [Index](README.md) · [Next →](03-cancellation.md)**
 
@@ -79,4 +79,3 @@ This is a local coordination mechanism. Separate service processes have separate
 ---
 
 **[← Previous](01-futures.md) · [Index](README.md) · [Next →](03-cancellation.md)**
-

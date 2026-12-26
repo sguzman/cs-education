@@ -1,6 +1,6 @@
-**[Rust backend architecture](README.md) / 12 · Reproducible builds and trustworthy tests / Entry 13 of 13**
+**[Rust backend architecture](README.md) / 12 · Reproducible builds and trustworthy tests / Entry 13 of 23**
 
-**[← Previous](11-cancellation-shutdown.md) · [Index](README.md) · Next →**
+**[← Previous](11-cancellation-shutdown.md) · [Index](README.md) · [Next →](13-ownership-domain-model.md)**
 
 ---
 
@@ -74,4 +74,4 @@ No checklist removes the need for judgment. A real database integration test can
 
 ---
 
-**[← Previous](11-cancellation-shutdown.md) · [Index](README.md) · Next →**
+**[← Previous](11-cancellation-shutdown.md) · [Index](README.md) · [Next →](13-ownership-domain-model.md)**

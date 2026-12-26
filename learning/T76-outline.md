@@ -10,3 +10,6 @@ This outline describes the broader sequence. The [first reading unit](T76-rust-b
 
 Begin with the earliest gaps revealed by the baseline. The reading unit now continues with [task scheduling](T76-rust-backend/09-task-scheduling.md), [bounded concurrency](T76-rust-backend/10-bounded-concurrency.md), [cancellation and shutdown](T76-rust-backend/11-cancellation-shutdown.md), and [repeatable delivery](T76-rust-backend/12-repeatable-delivery.md). The remaining topics in the table are a coverage map, not a claim that each already has a complete lesson. Connect concepts across columns through a small service example. The sequence is adjustable and does not require completing every stage.
 
+
+
+The [reading-unit coverage map](T76-rust-backend/README.md#coverage-and-next-work) links the expanded chapters to all five competencies and identifies remaining implementation and verification work.

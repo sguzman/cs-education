@@ -1,4 +1,4 @@
-**[Rust backend architecture](README.md) / 09 · From futures to scheduled tasks / Entry 10 of 13**
+**[Rust backend architecture](README.md) / 09 · From futures to scheduled tasks / Entry 10 of 23**
 
 **[← Previous](08-reservation-service.md) · [Index](README.md) · [Next →](10-bounded-concurrency.md)**
 

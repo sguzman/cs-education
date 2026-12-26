@@ -1,4 +1,4 @@
-**[Rust backend architecture](README.md) / 05 · Transactions and concurrent writers / Entry 6 of 13**
+**[Rust backend architecture](README.md) / 05 · Transactions and concurrent writers / Entry 6 of 23**
 
 **[← Previous](04-domain-boundaries.md) · [Index](README.md) · [Next →](06-reliability.md)**
 
@@ -59,4 +59,3 @@ Where possible, record the key, the business change and the result in the same t
 ---
 
 **[← Previous](04-domain-boundaries.md) · [Index](README.md) · [Next →](06-reliability.md)**
-

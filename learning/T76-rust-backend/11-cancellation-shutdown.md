@@ -1,4 +1,4 @@
-**[Rust backend architecture](README.md) / 11 · Cancellation, task ownership and shutdown / Entry 12 of 13**
+**[Rust backend architecture](README.md) / 11 · Cancellation, task ownership and shutdown / Entry 12 of 23**
 
 **[← Previous](10-bounded-concurrency.md) · [Index](README.md) · [Next →](12-repeatable-delivery.md)**
 
