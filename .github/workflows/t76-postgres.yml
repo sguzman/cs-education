@@ -1,0 +1,48 @@
+name: Rust backend PostgreSQL transaction lab
+
+on:
+  push:
+    paths:
+      - 'learning/T76-rust-backend/examples/postgres-transactions/**'
+      - '.github/workflows/t76-postgres.yml'
+  pull_request:
+    paths:
+      - 'learning/T76-rust-backend/examples/postgres-transactions/**'
+      - '.github/workflows/t76-postgres.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  postgres-transactions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: lab
+          POSTGRES_PASSWORD: lab
+          POSTGRES_DB: lab
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U lab -d lab"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGUSER: lab
+      PGPASSWORD: lab
+      PGDATABASE: lab
+    steps:
+      - uses: actions/checkout@v4
+      - name: Report client and server versions
+        run: |
+          psql --version
+          psql -X -v ON_ERROR_STOP=1 -c 'SELECT version()'
+      - name: Exercise rollback, commit and concurrent conflicts
+        run: python3 learning/T76-rust-backend/examples/postgres-transactions/check.py

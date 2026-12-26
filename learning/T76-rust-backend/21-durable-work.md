@@ -14,6 +14,8 @@ One design stores both the reservation and an outgoing event in the same databas
 
 A separate relay reads pending outbox entries and sends them to a broker or downstream endpoint. It records a successful send according to the chosen protocol. The relay must deal with crashes and multiple workers. For example, a worker can acquire a lease or use database locking to claim work; the exact query, lock scope, lease duration and recovery policy depend on the database and throughput requirements. A claim that expires too soon can allow concurrent processing; one that never expires can leave work stuck after a crash.
 
+The [PostgreSQL transaction lab](examples/postgres-transactions/README.md) demonstrates that a reservation and an outbox row can commit or roll back together in one database. It does not send or consume messages.
+
 ## Why a send can be duplicated
 
 Follow this sequence:

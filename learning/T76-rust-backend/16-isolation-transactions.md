@@ -50,6 +50,8 @@ Row locks such as `SELECT ... FOR UPDATE` can serialize changes to rows that exi
 
 A uniqueness constraint, a lock and serializable isolation address different things. The constraint expresses a precise data invariant; a lock coordinates access through a protocol; serializable isolation constrains transaction histories and may require retries. They can be combined, but none substitutes for defining the application's meaning and external side effects.
 
+The [PostgreSQL transaction lab](examples/postgres-transactions/README.md) runs a real constrained insert race and inspects the committed rows. Its test documents which interleaving it observes and its limits.
+
 ## Observe what was actually committed
 
 A useful integration test runs competing operations against the chosen database version with the real schema and driver, then queries durable state after both operations resolve. For the seat invariant, verify at most one row and the documented winner/loser behavior. For the on-duty rule, arrange overlapping decisions and verify that the chosen protection either preserves the rule or aborts a transaction. A passing run is evidence for tested schedules; it is not a mathematical proof of all possible interleavings.
