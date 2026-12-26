@@ -41,8 +41,8 @@ The reading now addresses all five track competencies. The table is a map of whe
 
 | Competency | Main entries | Further work to deepen or verify |
 | --- | --- | --- |
-| R1 · Rust design and ownership | 04, 13–14 | Compile and extend runnable multi-module examples; review API and allocation tradeoffs in a concrete implementation. |
-| R2 · Async and concurrency | 01–03, 09–11, 23 | Verify behavior with a bounded task and shutdown example; add more contention and cancellation cases. |
+| R1 · Rust design and ownership | 04, 13–14 | Extend the CI-checked reservation lab into multi-module examples; review API and allocation tradeoffs in a concrete implementation. |
+| R2 · Async and concurrency | 01–03, 09–11, 23 | Extend the checked local two-thread example with bounded tasks and shutdown; add more contention and cancellation cases. |
 | R3 · APIs and data | 05, 15–17, 21, 24–25 | Build and exercise a concrete schema, concurrent transaction and idempotency implementation; deepen cross-service recovery. |
 | R4 · Reliability and performance | 06, 18–19, 24–25 | Add a complete instrumented case and measured investigation using real data; distinguish hypothetical examples from observed results. |
 | R5 · Delivery and evaluation | 07, 12, 17, 20, 22 | Build a reproducible service fixture and verify real CI, migrations and failure-injection behavior. |

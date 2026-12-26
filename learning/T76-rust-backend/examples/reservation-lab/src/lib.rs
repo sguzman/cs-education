@@ -1,4 +1,6 @@
 //! A process-local teaching example; it does not provide durable reservations.
+pub mod worker;
+
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 

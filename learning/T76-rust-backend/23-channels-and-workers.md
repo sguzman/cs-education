@@ -36,6 +36,8 @@ A worker needs an owner that tracks its task and decides how it stops. On shutdo
 
 FIFO queueing may be suitable for a single resource, but fairness across tenants is a separate question. A single high-volume producer can fill the queue and delay everyone else. Per-tenant limits, separate queues or weighted scheduling can improve isolation, but the implementation must avoid indefinite starvation and bound total resource use. Priority is an operational policy that should be reflected in latency and rejection metrics.
 
+The [reservation lab worker](examples/reservation-lab/README.md) demonstrates a bounded synchronous channel, a reply channel and draining on close. It runs on an OS thread and deliberately uses blocking calls; it is not a Tokio worker or a production-ready deadline implementation.
+
 ## Choosing between a lock and a worker
 
 A short synchronous mutex around an in-memory counter can be simpler than a worker task and a request-response protocol. A worker is useful when operations naturally belong to one owner, when a resource must not be shared concurrently, or when asynchronous command processing needs an explicit queue. A mutex around a complex I/O operation can serialize callers for a long period; a worker makes that serialization explicit but still serializes it. Neither technique automatically enforces a cross-process database invariant.
