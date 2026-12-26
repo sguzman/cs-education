@@ -1,4 +1,4 @@
-**[Rust backend architecture](README.md) / 00 · Prologue — What Rust backend architecture involves / Entry 1 of 9**
+**[Rust backend architecture](README.md) / 00 · Prologue — What Rust backend architecture involves / Entry 1 of 13**
 
 **[← Previous](README.md) · [Index](README.md) · [Next →](01-futures.md)**
 
@@ -34,7 +34,7 @@ For a technical evaluation, these distinctions determine what evidence is useful
 
 ## Reading this unit
 
-The first two chapters explain futures, scheduling and shared state. They address the largest gap in the baseline. The next chapters cover cancellation, ownership and service boundaries, data correctness, reliability, and repeatable evaluation. The final chapter joins the ideas in a worked reservation flow.
+The first two chapters explain futures, scheduling and shared state. They address the largest gap in the baseline. The next chapters cover cancellation, ownership and service boundaries, data correctness, reliability, and repeatable evaluation. Chapter 08 joins the ideas in a worked reservation flow. Chapters 09–11 return to the async and concurrency foundations in greater depth, from executor scheduling to admission control and shutdown; chapter 12 develops reproducible delivery and integration testing.
 
 The unit targets working knowledge and selected advanced situations. A multiple-choice result cannot establish implementation skill or production experience. The examples explain mechanisms and assumptions directly, with no exercises required. A fuller role textbook can extend the treatment to additional design alternatives, operational practice and implementation details.
 
@@ -49,3 +49,4 @@ The unit targets working knowledge and selected advanced situations. A multiple-
 ---
 
 **[← Previous](README.md) · [Index](README.md) · [Next →](01-futures.md)**
+

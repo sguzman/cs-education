@@ -1,4 +1,4 @@
-**[Rust backend architecture](README.md) / 03 · Deadlines, cancellation and uncertain outcomes / Entry 4 of 9**
+**[Rust backend architecture](README.md) / 03 · Deadlines, cancellation and uncertain outcomes / Entry 4 of 13**
 
 **[← Previous](02-shared-state.md) · [Index](README.md) · [Next →](04-domain-boundaries.md)**
 
@@ -45,3 +45,4 @@ A timeout can be a symptom of overload. Repeated retries increase load precisely
 ---
 
 **[← Previous](02-shared-state.md) · [Index](README.md) · [Next →](04-domain-boundaries.md)**
+

@@ -1,4 +1,4 @@
-**[Rust backend architecture](README.md) / 04 · Ownership and service boundaries / Entry 5 of 9**
+**[Rust backend architecture](README.md) / 04 · Ownership and service boundaries / Entry 5 of 13**
 
 **[← Previous](03-cancellation.md) · [Index](README.md) · [Next →](05-data-correctness.md)**
 
@@ -63,3 +63,4 @@ These boundaries have costs. Additional crates can complicate builds and introdu
 ---
 
 **[← Previous](03-cancellation.md) · [Index](README.md) · [Next →](05-data-correctness.md)**
+
