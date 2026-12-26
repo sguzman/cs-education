@@ -271,7 +271,7 @@ async function showResult(host, bank, a, header, record = null) {
   host.append(domains);
   const review = panel("Answer review");
   for (const item of result.items) {
-    const d = el("details","review-item"), status = item.outcome === "idk" ? "Incorrect · IDK" : item.outcome;
+    const d = el("details","review-item"), status = ["idk", "unknown"].includes(item.outcome) ? "Incorrect · IDK" : item.outcome;
     d.append(el("summary","",item.id + " · " + status), el("p","",
       "Your answer: " + (item.selected ?? "Unanswered") + " · Key: " + item.expected), el("p","",item.explanation));
     review.append(d);

@@ -41,6 +41,7 @@ try:
         page.get_by_role("heading", name="Answer review").wait_for()
         assert page.locator(".big-score").inner_text() == "75%"
         assert page.locator(".review-item").count() == 40
+        assert page.get_by_text("T76-V1-A24 · Incorrect · IDK").is_visible()
         page.goto(base + "tracks/T72/index.html")
         page.get_by_role("link", name="2026-12-26 · 60% · Review recorded result").click()
         page.get_by_role("heading", name="Answer review").wait_for()
