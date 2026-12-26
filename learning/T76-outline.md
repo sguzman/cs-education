@@ -1,6 +1,6 @@
 # T76 · Reading plan
 
-This is a sequence of proposed lessons. Full reading material will be written after the baseline and at the learner's request. Each future lesson should be self-contained, introduce the subject and its history, explain terms in context and use worked examples. Follow the [writing guide](../docs/textbook-writing-guide.md). Do not add practice questions to the reading unless requested.
+This outline describes the broader sequence. The [first reading unit](T76-rust-backend/README.md) develops the baseline's core topics in context. Each future lesson should be self-contained, introduce the subject and its history, explain terms in context and use worked examples. Follow the [writing guide](../docs/textbook-writing-guide.md). Do not add practice questions to the reading unless requested.
 
 | Stage | R1 · Rust | R2 · Concurrency | R3 · APIs and data | R4 · Reliability | R5 · Delivery |
 | --- | --- | --- | --- | --- | --- |
