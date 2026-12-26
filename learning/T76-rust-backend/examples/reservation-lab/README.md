@@ -21,4 +21,6 @@ The data is **in memory and process-local**. There is no database, persistence, 
 
 The [measurement program](src/bin/measure.rs) prepares unique labels, starts four threads together, and records each process-local reservation call's elapsed time. After a 2,000-operation warm-up it runs three fresh books with 20,000 attempts each. It reports successful throughput over the wall interval and nearest-rank p50, p95 and p99 for all attempts, alongside failures. Label creation is outside the timed region; each reservation still acquires the same mutex and inserts into a growing in-memory map. The interval includes thread release and result collection.
 
+A [recorded run and interpretation](measurement-2026-12-26.md) shows the actual observations and their limits.
+
 This is a closed-loop in-process measurement on a particular host. It has no HTTP, database, remote I/O, controlled arrival process, production-size dataset or injected failures. Timer overhead, scheduling, allocator behavior, CPU limits and host contention can dominate results. Use it to learn to report a workload and variability—not to estimate production capacity or claim one implementation is faster.

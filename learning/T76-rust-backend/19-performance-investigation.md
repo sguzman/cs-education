@@ -22,6 +22,8 @@ Run repeated baseline measurements and quantify variability before attributing a
 
 The load test itself needs scrutiny. A client can saturate its own CPU or sockets before the service reaches capacity. Network placement can add latency. A seed database that fits entirely in memory may behave differently from the intended data set. Check generator utilization and service resource use, and state what the tested environment does and does not represent.
 
+The [recorded in-memory measurement](examples/reservation-lab/measurement-2026-12-26.md) applies these reporting principles to three observed CI runs. It is not an end-to-end service benchmark.
+
 ## Diagnose a regression step by step
 
 Assume a release increases p99 from 220 ms to 750 ms at the same offered workload, while throughput and error rate are initially unchanged. First confirm the measurement definitions, traffic mix and deployment window. Next, compare request-stage histograms. If pool acquisition time rises and query execution time remains similar, inspect active connections, queue depth, transaction duration and database saturation. A connection may be held during work outside the SQL query, so a stable query timer does not prove that connection occupancy is unchanged.

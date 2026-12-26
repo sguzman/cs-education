@@ -69,7 +69,7 @@ A graceful shutdown is an ordered protocol, not one signal that instantly stops 
 
 The deployment system can terminate a process abruptly or before a long drain finishes. Durable queues, transactions and idempotency records therefore carry correctness across process loss; graceful shutdown improves the common case but cannot replace crash recovery. If multiple replicas exist, another replica can handle new work only if shared capacity and routing actually permit it.
 
-The [Tokio cancellation lab](examples/tokio-cancellation/README.md) includes tests that close admission and wait for a controlled in-flight job and buffered jobs. Its caller does not yet apply a drain timeout or escalation policy.
+The [Tokio cancellation lab](examples/tokio-cancellation/README.md) includes tests that close admission and wait for a controlled in-flight job and buffered jobs. A separate loopback TCP case also tests a drain deadline followed by abort. It does not establish cancellation of remote side effects.
 
 ## A task ownership table
 

@@ -27,12 +27,5 @@ jobs:
         run: |
           rustc --version
           cargo --version
-      - name: Generate provisional lockfile with TCP dependencies
-        run: cargo generate-lockfile
-      - name: Record generated lockfile for review
-        run: |
-          echo LOCKFILE_BEGIN
-          cat Cargo.lock
-          echo LOCKFILE_END
       - name: Test cancellation and shutdown examples
         run: cargo test --locked

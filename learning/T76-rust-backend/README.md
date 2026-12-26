@@ -42,9 +42,9 @@ The reading now addresses all five track competencies. The table is a map of whe
 | Competency | Main entries | Further work to deepen or verify |
 | --- | --- | --- |
 | R1 · Rust design and ownership | 04, 13–14 | Extend the CI-checked reservation lab into multi-module examples; review API and allocation tradeoffs in a concrete implementation. |
-| R2 · Async and concurrency | 01–03, 09–11, 23 | Extend the checked drain example with real I/O, timeout escalation and further contention and cancellation cases. |
+| R2 · Async and concurrency | 01–03, 09–11, 23 | Extend the checked loopback TCP drain case to realistic service dependencies and further contention and cancellation cases. |
 | R3 · APIs and data | 05, 15–17, 21, 24–25 | Extend the checked local idempotency operation with authentication, canonicalization, retention and cross-service recovery. |
-| R4 · Reliability and performance | 06, 18–19, 24–25 | Add a complete instrumented case and measured investigation using real data; distinguish hypothetical examples from observed results. |
+| R4 · Reliability and performance | 06, 18–19, 24–25 | Extend the observed in-memory measurement into an instrumented end-to-end service investigation; distinguish hypothetical examples from measurements. |
 | R5 · Delivery and evaluation | 07, 12, 17, 20, 22 | Build a reproducible service fixture and verify real CI, migrations and failure-injection behavior. |
 
 The [reservation lab](examples/reservation-lab/README.md) provides a small dependency-free Rust example for ownership and process-local concurrency. The [PostgreSQL transaction lab](examples/postgres-transactions/README.md) gives a database counterpart. The [Tokio cancellation lab](examples/tokio-cancellation/README.md) demonstrates task ownership and cooperative shutdown. The chapters supply teaching and worked reasoning. Code labeled schematic is not an executable implementation, and reading alone is not assessment evidence. The [coverage review](coverage-review.md) maps remaining work to the track criteria, and [verification notes](verification.md) record checks and limitations.
