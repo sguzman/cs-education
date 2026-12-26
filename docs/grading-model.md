@@ -10,6 +10,10 @@ Maintain a score from 0 to 100 for each competency in the [competency map](compe
 
 Use **not yet assessed** where evidence is insufficient. Do not convert missing work into zero.
 
+## Multiple-choice scoring
+
+A correct answer earns one point. An incorrect answer or an explicit **I don’t know (IDK)** earns zero. IDK is included in the incorrect total and may also be shown as a separate subset. An explicit skip or missing response remains unassessed and is excluded from the score denominator. Always show coverage so a short attempt cannot be mistaken for a complete one.
+
 ## Evidence weights
 
 | Evidence | Weight | Typical form |

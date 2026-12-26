@@ -6,66 +6,76 @@
   "status": "completed screening",
   "overall": {
     "correct": 24,
-    "incorrect": 3,
+    "incorrect": 16,
     "idk": 13,
-    "skipped": 0
+    "skipped": 0,
+    "incorrect_selected": 3
   },
   "by_batch": {
     "1": {
       "correct": 10,
       "incorrect": 0,
       "idk": 0,
-      "skipped": 0
+      "skipped": 0,
+      "incorrect_selected": 0
     },
     "2": {
       "correct": 7,
-      "incorrect": 2,
+      "incorrect": 3,
       "idk": 1,
-      "skipped": 0
+      "skipped": 0,
+      "incorrect_selected": 2
     },
     "3": {
       "correct": 4,
-      "incorrect": 1,
+      "incorrect": 6,
       "idk": 5,
-      "skipped": 0
+      "skipped": 0,
+      "incorrect_selected": 1
     },
     "4": {
       "correct": 3,
-      "incorrect": 0,
+      "incorrect": 7,
       "idk": 7,
-      "skipped": 0
+      "skipped": 0,
+      "incorrect_selected": 0
     }
   },
   "by_competency": {
     "Code generation and targets": {
       "correct": 7,
-      "incorrect": 0,
+      "incorrect": 1,
       "idk": 1,
-      "skipped": 0
+      "skipped": 0,
+      "incorrect_selected": 0
     },
     "Frontend construction": {
       "correct": 3,
-      "incorrect": 2,
+      "incorrect": 5,
       "idk": 3,
-      "skipped": 0
+      "skipped": 0,
+      "incorrect_selected": 2
     },
     "LLVM IR and SSA": {
       "correct": 5,
-      "incorrect": 0,
+      "incorrect": 3,
       "idk": 3,
-      "skipped": 0
+      "skipped": 0,
+      "incorrect_selected": 0
     },
     "Optimization passes": {
       "correct": 6,
-      "incorrect": 0,
+      "incorrect": 2,
       "idk": 2,
-      "skipped": 0
+      "skipped": 0,
+      "incorrect_selected": 0
     },
     "Testing and debugging": {
       "correct": 3,
-      "incorrect": 1,
+      "incorrect": 5,
       "idk": 4,
-      "skipped": 0
+      "skipped": 0,
+      "incorrect_selected": 1
     }
   },
   "items": [
@@ -429,5 +439,7 @@
       "keyed_answer": "C",
       "explanation": "Reduction must retain the failure being investigated."
     }
-  ]
+  ],
+  "scoring_policy_version": 2,
+  "scoring": "IDK counts as incorrect and is also reported as a subset. Skips are unassessed."
 }

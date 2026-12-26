@@ -3,49 +3,55 @@
   "version": "rust-backend-architecture-v1.0",
   "form": "A",
   "attempt": "attempt-001",
-  "scoring": "One point per correct answer; incorrect and IDK zero; skips unassessed. Screening only.",
+  "scoring": "Correct = 1; incorrect and IDK = 0. The incorrect count includes IDK, which is also reported as a subset. Skips are unassessed.",
   "overall": {
     "correct": 30,
-    "incorrect": 6,
+    "incorrect": 10,
     "idk": 4,
     "skipped": 0,
-    "available": 40
+    "available": 40,
+    "incorrect_selected": 6
   },
   "by_competency": {
     "Rust design and ownership": {
       "correct": 7,
-      "incorrect": 0,
+      "incorrect": 1,
       "idk": 1,
       "skipped": 0,
-      "available": 8
+      "available": 8,
+      "incorrect_selected": 0
     },
     "Async and concurrency": {
       "correct": 3,
-      "incorrect": 4,
+      "incorrect": 5,
       "idk": 1,
       "skipped": 0,
-      "available": 8
+      "available": 8,
+      "incorrect_selected": 4
     },
     "APIs and data": {
       "correct": 7,
       "incorrect": 1,
       "idk": 0,
       "skipped": 0,
-      "available": 8
+      "available": 8,
+      "incorrect_selected": 1
     },
     "Reliability and performance": {
       "correct": 7,
-      "incorrect": 0,
-      "idk": 1,
-      "skipped": 0,
-      "available": 8
-    },
-    "Delivery and evaluation": {
-      "correct": 6,
       "incorrect": 1,
       "idk": 1,
       "skipped": 0,
-      "available": 8
+      "available": 8,
+      "incorrect_selected": 0
+    },
+    "Delivery and evaluation": {
+      "correct": 6,
+      "incorrect": 2,
+      "idk": 1,
+      "skipped": 0,
+      "available": 8,
+      "incorrect_selected": 1
     }
   },
   "by_batch": {
@@ -54,28 +60,32 @@
       "incorrect": 1,
       "idk": 0,
       "skipped": 0,
-      "available": 10
+      "available": 10,
+      "incorrect_selected": 1
     },
     "2": {
       "correct": 8,
       "incorrect": 2,
       "idk": 0,
       "skipped": 0,
-      "available": 10
+      "available": 10,
+      "incorrect_selected": 2
     },
     "3": {
       "correct": 6,
-      "incorrect": 1,
+      "incorrect": 4,
       "idk": 3,
       "skipped": 0,
-      "available": 10
+      "available": 10,
+      "incorrect_selected": 1
     },
     "4": {
       "correct": 7,
-      "incorrect": 2,
+      "incorrect": 3,
       "idk": 1,
       "skipped": 0,
-      "available": 10
+      "available": 10,
+      "incorrect_selected": 2
     }
   },
   "items": [
@@ -439,5 +449,6 @@
       "outcome": "correct",
       "explanation": "A passing suite only covers tested behavior. Evaluate the stated invariant with a controlled concurrent scenario and inspect the implementation and test limitations."
     }
-  ]
+  ],
+  "scoring_policy_version": 2
 }

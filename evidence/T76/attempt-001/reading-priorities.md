@@ -1,6 +1,6 @@
 # Reading priorities · T76 attempt 001
 
-The [baseline result](results.json) records 30 correct of 40, with six incorrect and four explicit unknowns. This is screening evidence. The [grading model](../../../docs/grading-model.md) requires additional evidence for a reportable proficiency grade.
+The [baseline result](results.json) records 30 correct of 40, with ten incorrect, including four explicit IDK responses. This is screening evidence. The [grading model](../../../docs/grading-model.md) requires additional evidence for a reportable proficiency grade.
 
 | Priority | Competency | Reading |
 | --- | --- | --- |

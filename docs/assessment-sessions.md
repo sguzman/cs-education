@@ -12,7 +12,7 @@ Review the [proficiency milestones](proficiency-milestones.md) for the selected 
 
 ## Scoring
 
-- Score correct answers 1 and incorrect or IDK answers 0. Skip and missing responses remain unassessed.
+- Score correct answers 1 and incorrect or IDK answers 0. IDK counts as incorrect and can also be reported as a subset. Skip and missing responses remain unassessed.
 - Report correct/attempted and percentage for each track, alongside attempted/available coverage. If none were attempted, report not assessed.
 - Show the competency tag and result for each question. One or two responses are screening evidence only. Do not infer a stable 0–100 competency score from them.
 - Explain errors after submission. If a question is ambiguous, retire it and recompute without it. Keep the original attempt and the correction.

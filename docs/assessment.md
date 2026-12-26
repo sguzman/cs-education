@@ -7,7 +7,7 @@ Each scored track has separate subdomain scores. Scores describe demonstrated pe
 ## Multiple-choice checks
 
 - Each question has one clearly best answer, four plausible options, a short explanation, a source, a domain tag and a difficulty tag.
-- Score one point for the keyed answer and zero otherwise. Guessing is allowed and never penalized.
+- Score one point for the keyed answer. Wrong answers and explicit “I don’t know” responses earn zero. Skips and missing responses remain unassessed. Guessing is allowed without an additional penalty.
 - A screening check uses a small set of questions to locate likely gaps. Its score is provisional.
 - A reported subdomain score uses at least 20 questions across multiple sessions, including foundational and transfer questions. Until then show the raw score and label it provisional.
 - Show raw correct/total and percentage. Do not use false decimal precision.

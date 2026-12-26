@@ -4,28 +4,28 @@ Version rust-backend-architecture-v1.0 · Form A
 
 ## Screening result
 
-**30/40 correct · 75%**. Six answers were incorrect and four were explicit unknowns. All 40 items have responses. The score describes this screen only. The [grading model](../../../docs/grading-model.md) requires additional evidence for a reportable proficiency grade.
+**30/40 correct · 75%**. Ten answers were incorrect, including four explicit “I don’t know” responses. All 40 items have responses. The score describes this screen only. The [grading model](../../../docs/grading-model.md) requires additional evidence for a reportable proficiency grade.
 
-| Competency | Correct | Incorrect | Unknown | Raw score | Raw band |
+| Competency | Correct | Incorrect incl. IDK | IDK subset | Raw score | Raw band |
 | --- | ---: | ---: | ---: | ---: | --- |
-| Rust design and ownership | 7/8 | 0 | 1 | 87.5 | B |
-| Async and concurrency | 3/8 | 4 | 1 | 37.5 | F |
+| Rust design and ownership | 7/8 | 1 | 1 | 87.5 | B |
+| Async and concurrency | 3/8 | 5 | 1 | 37.5 | F |
 | APIs and data | 7/8 | 1 | 0 | 87.5 | B |
-| Reliability and performance | 7/8 | 0 | 1 | 87.5 | B |
-| Delivery and evaluation | 6/8 | 1 | 1 | 75.0 | C |
+| Reliability and performance | 7/8 | 1 | 1 | 87.5 | B |
+| Delivery and evaluation | 6/8 | 2 | 1 | 75.0 | C |
 
 Raw bands apply the catalog's numeric thresholds to screening percentages. They do not establish mastery or measure implementation fluency. Each competency has only eight questions.
 
 ## Batch results
 
-| Batch | Correct | Incorrect | Unknown |
+| Batch | Correct | Incorrect incl. IDK | IDK subset |
 | --- | ---: | ---: | ---: |
 | 1 | 9/10 | 1 | 0 |
 | 2 | 8/10 | 2 | 0 |
-| 3 | 6/10 | 1 | 3 |
-| 4 | 7/10 | 2 | 1 |
+| 3 | 6/10 | 4 | 3 |
+| 4 | 7/10 | 3 | 1 |
 
-## Review of missed and unknown items
+## Review of incorrect items
 
 | Item | Outcome | Explanation |
 | --- | --- | --- |

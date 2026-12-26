@@ -1,5 +1,7 @@
 # Study Catalog
 
+Browse the [Study Catalog website](https://sguzman.github.io/cs-education/) for tracks, reading, resources and local assessments. See the [site guide](site/README.md) for development and deployment.
+
 An independent study catalog for computing, physics, and genetics, with room for mathematics and other subjects. Start from a CS bachelor's foundation, develop breadth and depth, learn to conduct original research, and continue beyond the dissertation stage. This is a self-study program and does not confer a degree.
 
 ## Start here
