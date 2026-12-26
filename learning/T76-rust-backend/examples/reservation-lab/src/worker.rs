@@ -87,7 +87,7 @@ mod tests {
             event_id: 42, seat: seat.clone(), account_id: 10, reply,
         }).unwrap();
         drop(receiver);
-        // FIFO on this one sender: the second command follows the first.
+        // Both commands use this sender sequentially: the second follows the first.
         assert_eq!(worker.reserve(42, seat, 11).unwrap(), Err(ReserveError::SeatTaken));
         assert_eq!(worker.close_and_join(), Ok(()));
     }
