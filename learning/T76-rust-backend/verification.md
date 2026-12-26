@@ -15,6 +15,8 @@ This record describes the scope of the checks on the expanded Rust backend archi
 
 - On 2026-12-26, the [Tokio cancellation lab](examples/tokio-cancellation/README.md) passed four tests with its committed dependency lockfile in [GitHub Actions](https://github.com/sguzman/cs-education/actions/runs/52023790857) at commit `9b65483b17f1de8d0024cc72b2c474df03789ed0`. The tests cover drop, detached tasks, observed abort and an idle cooperative worker on Tokio 1.48.0 with Rust 1.100.1. They do not test remote cancellation, blocking tasks, in-flight drain or all schedules.
 
+- On 2026-12-26, the expanded PostgreSQL lab passed six tests on PostgreSQL 16.16 in [GitHub Actions](https://github.com/sguzman/cs-education/actions/runs/52024619718), including concurrent same-key commit and rollback, changed-input rejection and account scoping. The expanded Tokio lab passed six tests in [GitHub Actions](https://github.com/sguzman/cs-education/actions/runs/52024619699), including draining a controlled in-flight job and two buffered jobs. Both runs tested commit `250c3fd274107936fa4b81ad04e1516f55264d71`. The database function is a local teaching implementation; authorization, canonicalization, retention and external delivery are not covered. The Tokio tests do not cover real I/O, drain timeouts or blocking tasks.
+
 ## Limitations and next checks
 
 - This workspace had no `rustc`; the reservation lab was verified in GitHub Actions as described above. Other chapter snippets have not been independently compiled. Examples marked schematic intentionally omit surrounding application definitions. Compile and run the other complete examples, and verify the rest against a chosen toolchain, before presenting them as implementation evidence.
