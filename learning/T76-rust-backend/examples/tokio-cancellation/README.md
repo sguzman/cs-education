@@ -6,8 +6,7 @@ The [source](src/lib.rs) uses `oneshot` signals to establish that a task actuall
 
 ```sh
 cd learning/T76-rust-backend/examples/tokio-cancellation
-cargo generate-lockfile
 cargo test --locked
 ```
 
-The Tokio version is fixed in the manifest. The initial workflow generates a provisional dependency lockfile for review; do not assume dependency resolution has been fixed until that file is committed. Cargo may need network access the first time to download the locked packages. Tests use Tokio's current-thread test runtime and validate only the illustrated behavior on the tested version. They do not cancel a remote database transaction or prove a remote operation stopped. A started `spawn_blocking` closure has different cancellation behavior and is not exercised here.
+The Tokio version is fixed in the manifest, and the complete dependency resolution is committed in the lockfile. Cargo may need network access the first time to download the locked packages. Tests use Tokio's current-thread test runtime and validate only the illustrated behavior on the tested version. They do not cancel a remote database transaction or prove a remote operation stopped. A started `spawn_blocking` closure has different cancellation behavior and is not exercised here.

@@ -55,6 +55,8 @@ Repeatedly dropping and recreating an operation is safe only if the operation's 
 
 Compare this with combining two child futures using `try_join!`. If one branch returns an error, the macro can return early and drop the unfinished branch future. That may be the desired policy for a pair of reads, but it matters for a partially completed write. If a branch instead starts a separate task and returns a join handle, dropping the handle can detach that task. Error propagation therefore needs a corresponding decision about task ownership and side effects; changing a combinator can change the observable lifetime of work.
 
+The [Tokio cancellation lab](examples/tokio-cancellation/README.md) illustrates these task-ownership distinctions with runnable tests; it does not model remote side effects.
+
 ## Design a graceful shutdown in phases
 
 A graceful shutdown is an ordered protocol, not one signal that instantly stops every activity. Consider one server instance being replaced while other instances continue serving traffic. A practical sequence can be:

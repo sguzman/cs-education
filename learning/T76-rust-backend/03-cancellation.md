@@ -20,6 +20,8 @@ A Tokio join handle represents a spawned task. Dropping the handle detaches the 
 
 For an async operation, dropping its future may discard local progress. Some operations are cancellation-safe in a select loop and others can lose progress when repeatedly restarted. A partially completed write, for example, can leave a peer with a prefix of the message. Inspect the operation's documented guarantees and keep protocol state where it survives the relevant cancellation boundary.
 
+The [Tokio cancellation lab](examples/tokio-cancellation/README.md) illustrates these task-ownership distinctions with runnable tests; it does not model remote side effects.
+
 ## A deadline budget
 
 A service might allow 500 milliseconds for an entire request. If validation and queueing consume 80 milliseconds, the downstream call has at most the remaining budget, with some time reserved for response handling. Giving each of three sequential calls a new 500 millisecond timeout can exceed the original budget substantially.

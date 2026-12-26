@@ -73,6 +73,8 @@ These snippets are schematic: identifiers, argument types, error conversions and
 
 Spawning changes ownership and lifecycle, not merely speed. If loading the user fails at `?`, the join handle is dropped before it is awaited. In Tokio, dropping a `JoinHandle` detaches the task; the event load may continue. That may be intentional, but it is not the same behavior as keeping both branches within the parent future. Spawning also requires the spawned future and its output to meet the API's `Send` and `'static` bounds. `'static` means the task cannot contain a non-static borrowed reference that may expire while it is running; it does **not** mean the task or its data must live forever. `async move` transfers captures into the future, but moving a short-lived reference still leaves a short-lived reference.
 
+The [Tokio cancellation lab](examples/tokio-cancellation/README.md) illustrates these task-ownership distinctions with runnable tests; it does not model remote side effects.
+
 ## When a worker cannot make room
 
 Consider an async handler that calls a synchronous library:
