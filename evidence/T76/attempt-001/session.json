@@ -6,7 +6,8 @@
   "status": "in_progress",
   "expected_batches": 4,
   "recorded_batches": [
-    1
+    1,
+    2
   ],
   "grading": "deferred_until_completion"
 }
