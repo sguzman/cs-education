@@ -1,0 +1,38 @@
+name: Rust backend Tokio cancellation lab
+
+on:
+  push:
+    paths:
+      - 'learning/T76-rust-backend/examples/tokio-cancellation/**'
+      - '.github/workflows/t76-tokio.yml'
+  pull_request:
+    paths:
+      - 'learning/T76-rust-backend/examples/tokio-cancellation/**'
+      - '.github/workflows/t76-tokio.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tokio-cancellation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: learning/T76-rust-backend/examples/tokio-cancellation
+    steps:
+      - uses: actions/checkout@v4
+      - name: Report toolchain
+        run: |
+          rustc --version
+          cargo --version
+      - name: Generate provisional dependency resolution
+        run: cargo generate-lockfile
+      - name: Show generated lockfile for review
+        run: |
+          echo LOCKFILE_BEGIN
+          cat Cargo.lock
+          echo LOCKFILE_END
+      - name: Test cancellation and shutdown examples
+        run: cargo test --locked
