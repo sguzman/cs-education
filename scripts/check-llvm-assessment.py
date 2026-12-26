@@ -23,6 +23,7 @@ for q in questions:
     assert q["batch"] in (1, 2, 3, 4)
     assert q["competency"] in competencies
     assert len(q["options"]) == len(set(q["options"])) == 4
+    assert all(isinstance(option, str) and option.strip() for option in q["options"])
     answer = key["answers"][q["id"]]
     assert answer["answer"] in ("A", "B", "C", "D")
     assert answer["explanation"] and q["source"].startswith("https://")

@@ -161,7 +161,7 @@
         "The compiler must be slower on all inputs",
         "The compiler is incorrect for at least that tested case",
         "Every optimization in the pipeline is invalid",
-        null
+        "The test proves every input now returns an incorrect value"
       ],
       "source": "https://llvm.org/docs/CommandGuide/FileCheck.html"
     },
