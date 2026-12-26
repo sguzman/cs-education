@@ -1,4 +1,4 @@
-**[Rust backend architecture](README.md) / 04 · Ownership and service boundaries / Entry 5 of 23**
+**[Rust backend architecture](README.md) / 04 · Ownership and service boundaries / Entry 5 of 26**
 
 **[← Previous](03-cancellation.md) · [Index](README.md) · [Next →](05-data-correctness.md)**
 

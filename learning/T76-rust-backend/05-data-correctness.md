@@ -1,4 +1,4 @@
-**[Rust backend architecture](README.md) / 05 · Transactions and concurrent writers / Entry 6 of 23**
+**[Rust backend architecture](README.md) / 05 · Transactions and concurrent writers / Entry 6 of 26**
 
 **[← Previous](04-domain-boundaries.md) · [Index](README.md) · [Next →](06-reliability.md)**
 

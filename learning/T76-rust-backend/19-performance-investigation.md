@@ -1,4 +1,4 @@
-**[Rust backend architecture](README.md) / 19 · Performance investigation and capacity decisions / Entry 20 of 23**
+**[Rust backend architecture](README.md) / 19 · Performance investigation and capacity decisions / Entry 20 of 26**
 
 **[← Previous](18-observability.md) · [Index](README.md) · [Next →](20-service-security-operations.md)**
 

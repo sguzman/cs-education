@@ -1,4 +1,4 @@
-**[Rust backend architecture](README.md) / 07 · Repeatable tests and technical evaluation / Entry 8 of 23**
+**[Rust backend architecture](README.md) / 07 · Repeatable tests and technical evaluation / Entry 8 of 26**
 
 **[← Previous](06-reliability.md) · [Index](README.md) · [Next →](08-reservation-service.md)**
 

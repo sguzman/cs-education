@@ -1,4 +1,4 @@
-**[Rust backend architecture](README.md) / 13 · Ownership, lifetimes and domain models / Entry 14 of 23**
+**[Rust backend architecture](README.md) / 13 · Ownership, lifetimes and domain models / Entry 14 of 26**
 
 **[← Previous](12-repeatable-delivery.md) · [Index](README.md) · [Next →](14-typed-errors.md)**
 

@@ -1,4 +1,4 @@
-**[Rust backend architecture](README.md) / 15 · HTTP contracts, validation and retry semantics / Entry 16 of 23**
+**[Rust backend architecture](README.md) / 15 · HTTP contracts, validation and retry semantics / Entry 16 of 26**
 
 **[← Previous](14-typed-errors.md) · [Index](README.md) · [Next →](16-isolation-transactions.md)**
 

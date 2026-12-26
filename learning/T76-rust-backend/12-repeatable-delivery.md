@@ -1,4 +1,4 @@
-**[Rust backend architecture](README.md) / 12 · Reproducible builds and trustworthy tests / Entry 13 of 23**
+**[Rust backend architecture](README.md) / 12 · Reproducible builds and trustworthy tests / Entry 13 of 26**
 
 **[← Previous](11-cancellation-shutdown.md) · [Index](README.md) · [Next →](13-ownership-domain-model.md)**
 

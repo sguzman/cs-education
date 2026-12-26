@@ -1,0 +1,47 @@
+**[Rust backend architecture](README.md) / 25 · Caches, consistency and stale observations / Entry 26 of 26**
+
+**[← Previous](24-queries-and-indexes.md) · [Index](README.md) · Next →**
+
+---
+
+# 25 · Caches, consistency and stale observations
+
+A cache trades freshness and operational simplicity for faster or cheaper reads. Its correctness depends on which facts may be stale and for how long. A cached event description may be allowed to lag briefly; the claim that a seat is still available cannot be used as the sole authority for a reservation when competing clients can commit concurrently.
+
+## Choose what the cache means
+
+Suppose a service caches an event's title for five minutes. The documented behavior may allow a recently renamed event to display its old title until expiration. The database remains the source of the authoritative value, while the cache holds a copy with a freshness policy. A time-to-live bounds the age of a cache entry only relative to the cache's own expiration and refresh behavior; upstream replication lag, stale reloads and clock or implementation details can complicate an end-to-end freshness claim.
+
+Now consider seat availability. The service may cache a view for display, but two users can act on the same view. The reservation transaction and its unique constraint must decide which write can commit. Showing “available” is a potentially stale observation; returning “reserved” after a successful transaction is a stronger claim. The API should present the distinction and handle a conflict gracefully when the view becomes stale.
+
+## The invalidate-after-write race
+
+A common cache-aside strategy reads the cache first, loads from the database on a miss and stores the result. On update, the service commits to the database and invalidates the cache. But consider this interleaving:
+
+1. Reader R misses and reads old value V1 from the database.
+2. Writer W commits V2 and invalidates the cache.
+3. R stores the previously read V1 in the cache after that invalidation.
+
+The cache now holds V1 even though the invalidation happened after the database commit. A TTL may limit how long this stale value remains, but the invalidation alone did not guarantee freshness. A version-aware cache write, a coordinated protocol, or bypassing the cache for operations that require stronger consistency are possible approaches. Each needs an actual implementation and failure model; merely adding a version field without atomically checking it at the cache boundary does not prevent an older write from winning.
+
+## Stampedes and local coordination
+
+When a popular entry expires, many requests can miss together and all load the same expensive value. A per-key single-flight mechanism allows one local task to load while others wait for its result. The loader must complete the shared state on success, failure or cancellation so waiters do not remain stuck forever. Failure caching, retry delay and a maximum wait need explicit policies. Local single-flight coordinates only one process; multiple replicas can still load the same key simultaneously.
+
+Serving a stale value while refreshing can protect a dependency from a burst, but only if the data's freshness contract permits it. A bounded stale window, clear metrics and a fallback policy matter. For authorization decisions or rapidly changing access revocations, stale data can have security consequences; determine the acceptable policy with the actual identity system and product requirements. Do not use stale-if-error as an undocumented default for every data type.
+
+## Invalidation across replicas
+
+Each instance can have its own in-memory cache. An invalidation message sent to all replicas may be delayed, dropped or processed out of order depending on the transport. A restart can miss messages that were sent while the instance was offline. A shared cache reduces some coordination but becomes another dependency and still requires a consistency and failure policy. When its connection fails, decide whether to bypass it, serve bounded stale data, reject work or degrade a feature; bypassing can overload the database if every instance does it at once.
+
+Versions can help consumers reject an older update after a newer one, provided version assignment and comparison have a well-defined ordering for that key. Do not compare wall-clock timestamps from unsynchronized hosts as though they automatically establish a total order. A database-assigned monotonic revision may be useful, but its scope, transaction boundary and overflow behavior must be specified.
+
+## Measure the tradeoff
+
+A hit rate is useful but incomplete. Record backend request rate, cache latency, entry age where measurable, load and refresh failures, evictions and the rate of stale responses when the system can observe them. A 99% hit rate can hide a correctness problem if the remaining 1% causes a synchronized surge or if popular entries are systematically stale. Test cold starts, simultaneous misses, invalidation races and cache outages against the documented contract.
+
+The correct design follows the value's role. A cached display can be eventually consistent within an explicit tolerance; a transactional write must still enforce its durable invariant; a security decision needs a deliberate freshness and revocation policy. Caching improves performance only when the cost, failure modes and meaning of a stale answer are acceptable for that particular operation.
+
+---
+
+**[← Previous](24-queries-and-indexes.md) · [Index](README.md) · Next →**

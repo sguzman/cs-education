@@ -1,4 +1,4 @@
-**[Rust backend architecture](README.md) / 14 · Typed errors across service boundaries / Entry 15 of 23**
+**[Rust backend architecture](README.md) / 14 · Typed errors across service boundaries / Entry 15 of 26**
 
 **[← Previous](13-ownership-domain-model.md) · [Index](README.md) · [Next →](15-http-contracts.md)**
 

@@ -1,4 +1,4 @@
-**[Rust backend architecture](README.md) / 03 · Deadlines, cancellation and uncertain outcomes / Entry 4 of 23**
+**[Rust backend architecture](README.md) / 03 · Deadlines, cancellation and uncertain outcomes / Entry 4 of 26**
 
 **[← Previous](02-shared-state.md) · [Index](README.md) · [Next →](04-domain-boundaries.md)**
 

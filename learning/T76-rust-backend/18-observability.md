@@ -1,4 +1,4 @@
-**[Rust backend architecture](README.md) / 18 · Observability: signals, context and service objectives / Entry 19 of 23**
+**[Rust backend architecture](README.md) / 18 · Observability: signals, context and service objectives / Entry 19 of 26**
 
 **[← Previous](17-schema-evolution.md) · [Index](README.md) · [Next →](19-performance-investigation.md)**
 

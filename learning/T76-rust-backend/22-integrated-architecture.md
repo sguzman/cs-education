@@ -1,6 +1,6 @@
-**[Rust backend architecture](README.md) / 22 · An integrated service design and review / Entry 23 of 23**
+**[Rust backend architecture](README.md) / 22 · An integrated service design and review / Entry 23 of 26**
 
-**[← Previous](21-durable-work.md) · [Index](README.md) · Next →**
+**[← Previous](21-durable-work.md) · [Index](README.md) · [Next →](23-channels-and-workers.md)**
 
 ---
 
@@ -54,4 +54,4 @@ The design review is complete only when its assumptions and open decisions are v
 
 ---
 
-**[← Previous](21-durable-work.md) · [Index](README.md) · Next →**
+**[← Previous](21-durable-work.md) · [Index](README.md) · [Next →](23-channels-and-workers.md)**

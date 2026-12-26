@@ -1,4 +1,4 @@
-**[Rust backend architecture](README.md) / 06 · Latency, saturation and diagnosis / Entry 7 of 23**
+**[Rust backend architecture](README.md) / 06 · Latency, saturation and diagnosis / Entry 7 of 26**
 
 **[← Previous](05-data-correctness.md) · [Index](README.md) · [Next →](07-reproducibility.md)**
 

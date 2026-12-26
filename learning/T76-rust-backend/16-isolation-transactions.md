@@ -1,4 +1,4 @@
-**[Rust backend architecture](README.md) / 16 · Transactions, isolation and concurrent invariants / Entry 17 of 23**
+**[Rust backend architecture](README.md) / 16 · Transactions, isolation and concurrent invariants / Entry 17 of 26**
 
 **[← Previous](15-http-contracts.md) · [Index](README.md) · [Next →](17-schema-evolution.md)**
 

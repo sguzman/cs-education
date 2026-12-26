@@ -1,4 +1,4 @@
-**[Rust backend architecture](README.md) / 20 · Service identity, authorization and operational configuration / Entry 21 of 23**
+**[Rust backend architecture](README.md) / 20 · Service identity, authorization and operational configuration / Entry 21 of 26**
 
 **[← Previous](19-performance-investigation.md) · [Index](README.md) · [Next →](21-durable-work.md)**
 

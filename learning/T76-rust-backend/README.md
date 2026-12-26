@@ -31,6 +31,9 @@ The unit develops foundations through selected advanced service design and revie
 | [20 · Service identity, authorization and operational configuration](20-service-security-operations.md) | Trust boundaries, configuration and deployment | Foundation to advanced |
 | [21 · Durable work, outboxes and duplicate delivery](21-durable-work.md) | Local atomicity, delivery, deduplication and recovery | Independent to advanced |
 | [22 · An integrated service design and review](22-integrated-architecture.md) | End-to-end requirements, failures and evidence | Integration |
+| [23 · Channels, workers and ownership of shared work](23-channels-and-workers.md) | Queues, worker lifecycle and response ownership | Independent to advanced |
+| [24 · Query plans, indexes and data access patterns](24-queries-and-indexes.md) | Query plans, indexes and pagination | Independent to advanced |
+| [25 · Caches, consistency and stale observations](25-cache-consistency.md) | Freshness, invalidation and cache failures | Independent to advanced |
 
 ## Coverage and next work
 
@@ -39,9 +42,9 @@ The reading now addresses all five track competencies. The table is a map of whe
 | Competency | Main entries | Further work to deepen or verify |
 | --- | --- | --- |
 | R1 · Rust design and ownership | 04, 13–14 | Compile and extend runnable multi-module examples; review API and allocation tradeoffs in a concrete implementation. |
-| R2 · Async and concurrency | 01–03, 09–11 | Verify behavior with a bounded task and shutdown example; add more contention and cancellation cases. |
-| R3 · APIs and data | 05, 15–17, 21 | Build and exercise a concrete schema, concurrent transaction and idempotency implementation; deepen cross-service recovery. |
-| R4 · Reliability and performance | 06, 18–19 | Add a complete instrumented case and measured investigation using real data; distinguish hypothetical examples from observed results. |
+| R2 · Async and concurrency | 01–03, 09–11, 23 | Verify behavior with a bounded task and shutdown example; add more contention and cancellation cases. |
+| R3 · APIs and data | 05, 15–17, 21, 24–25 | Build and exercise a concrete schema, concurrent transaction and idempotency implementation; deepen cross-service recovery. |
+| R4 · Reliability and performance | 06, 18–19, 24–25 | Add a complete instrumented case and measured investigation using real data; distinguish hypothetical examples from observed results. |
 | R5 · Delivery and evaluation | 07, 12, 17, 20, 22 | Build a reproducible service fixture and verify real CI, migrations and failure-injection behavior. |
 
 The chapters supply teaching and worked reasoning. Code labeled schematic is not an executable implementation, and reading alone is not assessment evidence. [Verification notes](verification.md) record checks and remaining limitations.

@@ -1,4 +1,4 @@
-**[Rust backend architecture](README.md) / 17 · Schema evolution and mixed-version deployments / Entry 18 of 23**
+**[Rust backend architecture](README.md) / 17 · Schema evolution and mixed-version deployments / Entry 18 of 26**
 
 **[← Previous](16-isolation-transactions.md) · [Index](README.md) · [Next →](18-observability.md)**
 

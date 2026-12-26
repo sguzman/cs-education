@@ -5,7 +5,7 @@ This record describes the scope of the checks on the expanded Rust backend archi
 ## Checks performed
 
 - The source Markdown was checked for repository-local links and the site generator built the reading pages; the generated site's local links were checked.
-- Entry positions and previous/index/next navigation were checked across the 23 numbered entries. The transaction-race diagram is repository-local SVG with a title, description and Markdown alternative text.
+- Entry positions and previous/index/next navigation were checked across the 26 numbered entries. The transaction-race diagram is repository-local SVG with a title, description and Markdown alternative text.
 - Claims about Rust ownership and futures, Cargo, Tokio scheduling, PostgreSQL constraints and isolation, HTTP semantics and OpenTelemetry were compared with the primary references linked in the relevant chapters. The examples state when they are hypothetical or specific to a particular database.
 - The site's existing scoring tests were run to check that this content update did not disturb assessment scoring.
 

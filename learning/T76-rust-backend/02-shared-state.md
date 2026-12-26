@@ -1,4 +1,4 @@
-**[Rust backend architecture](README.md) / 02 · Shared state, locks and ownership / Entry 3 of 23**
+**[Rust backend architecture](README.md) / 02 · Shared state, locks and ownership / Entry 3 of 26**
 
 **[← Previous](01-futures.md) · [Index](README.md) · [Next →](03-cancellation.md)**
 

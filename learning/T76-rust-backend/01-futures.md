@@ -1,4 +1,4 @@
-**[Rust backend architecture](README.md) / 01 · Futures, polling and tasks / Entry 2 of 23**
+**[Rust backend architecture](README.md) / 01 · Futures, polling and tasks / Entry 2 of 26**
 
 **[← Previous](00-prologue.md) · [Index](README.md) · [Next →](02-shared-state.md)**
 

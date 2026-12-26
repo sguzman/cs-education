@@ -1,4 +1,4 @@
-**[Rust backend architecture](README.md) / 08 · A reservation service from request to recovery / Entry 9 of 23**
+**[Rust backend architecture](README.md) / 08 · A reservation service from request to recovery / Entry 9 of 26**
 
 **[← Previous](07-reproducibility.md) · [Index](README.md) · [Next →](09-task-scheduling.md)**
 

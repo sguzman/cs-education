@@ -1,4 +1,4 @@
-**[Rust backend architecture](README.md) / 21 · Durable work, outboxes and duplicate delivery / Entry 22 of 23**
+**[Rust backend architecture](README.md) / 21 · Durable work, outboxes and duplicate delivery / Entry 22 of 26**
 
 **[← Previous](20-service-security-operations.md) · [Index](README.md) · [Next →](22-integrated-architecture.md)**
 
