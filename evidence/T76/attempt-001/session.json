@@ -3,12 +3,14 @@
   "version": "rust-backend-architecture-v1.0",
   "form": "A",
   "attempt": "attempt-001",
-  "status": "in_progress",
+  "status": "graded",
   "expected_batches": 4,
   "recorded_batches": [
     1,
     2,
-    3
+    3,
+    4
   ],
-  "grading": "deferred_until_completion"
+  "grading": "screening_complete",
+  "results": "results.json"
 }

@@ -1,0 +1,443 @@
+{
+  "assessment": "T76",
+  "version": "rust-backend-architecture-v1.0",
+  "form": "A",
+  "attempt": "attempt-001",
+  "scoring": "One point per correct answer; incorrect and IDK zero; skips unassessed. Screening only.",
+  "overall": {
+    "correct": 30,
+    "incorrect": 6,
+    "idk": 4,
+    "skipped": 0,
+    "available": 40
+  },
+  "by_competency": {
+    "Rust design and ownership": {
+      "correct": 7,
+      "incorrect": 0,
+      "idk": 1,
+      "skipped": 0,
+      "available": 8
+    },
+    "Async and concurrency": {
+      "correct": 3,
+      "incorrect": 4,
+      "idk": 1,
+      "skipped": 0,
+      "available": 8
+    },
+    "APIs and data": {
+      "correct": 7,
+      "incorrect": 1,
+      "idk": 0,
+      "skipped": 0,
+      "available": 8
+    },
+    "Reliability and performance": {
+      "correct": 7,
+      "incorrect": 0,
+      "idk": 1,
+      "skipped": 0,
+      "available": 8
+    },
+    "Delivery and evaluation": {
+      "correct": 6,
+      "incorrect": 1,
+      "idk": 1,
+      "skipped": 0,
+      "available": 8
+    }
+  },
+  "by_batch": {
+    "1": {
+      "correct": 9,
+      "incorrect": 1,
+      "idk": 0,
+      "skipped": 0,
+      "available": 10
+    },
+    "2": {
+      "correct": 8,
+      "incorrect": 2,
+      "idk": 0,
+      "skipped": 0,
+      "available": 10
+    },
+    "3": {
+      "correct": 6,
+      "incorrect": 1,
+      "idk": 3,
+      "skipped": 0,
+      "available": 10
+    },
+    "4": {
+      "correct": 7,
+      "incorrect": 2,
+      "idk": 1,
+      "skipped": 0,
+      "available": 10
+    }
+  },
+  "items": [
+    {
+      "id": "T76-V1-A01",
+      "batch": 1,
+      "competency": "Rust design and ownership",
+      "selected": "C",
+      "expected": "C",
+      "outcome": "correct",
+      "explanation": "String owns a heap buffer and does not implement Copy. Passing it by value transfers ownership."
+    },
+    {
+      "id": "T76-V1-A02",
+      "batch": 1,
+      "competency": "Rust design and ownership",
+      "selected": "A",
+      "expected": "A",
+      "outcome": "correct",
+      "explanation": "A string slice borrows valid UTF-8 text and does not own the backing storage."
+    },
+    {
+      "id": "T76-V1-A03",
+      "batch": 1,
+      "competency": "Async and concurrency",
+      "selected": "D",
+      "expected": "D",
+      "outcome": "correct",
+      "explanation": "A future is polled to make progress. Creating an async block alone does not run it to completion."
+    },
+    {
+      "id": "T76-V1-A04",
+      "batch": 1,
+      "competency": "Async and concurrency",
+      "selected": "A",
+      "expected": "B",
+      "outcome": "incorrect",
+      "explanation": "A mutex provides mutual exclusion while its guard is held."
+    },
+    {
+      "id": "T76-V1-A05",
+      "batch": 1,
+      "competency": "APIs and data",
+      "selected": "A",
+      "expected": "A",
+      "outcome": "correct",
+      "explanation": "404 means the origin did not find a current representation or is unwilling to disclose one."
+    },
+    {
+      "id": "T76-V1-A06",
+      "batch": 1,
+      "competency": "APIs and data",
+      "selected": "C",
+      "expected": "C",
+      "outcome": "correct",
+      "explanation": "A transaction provides an atomic unit of work under the database's transaction rules."
+    },
+    {
+      "id": "T76-V1-A07",
+      "batch": 1,
+      "competency": "Reliability and performance",
+      "selected": "B",
+      "expected": "B",
+      "outcome": "correct",
+      "explanation": "Latency is elapsed time. Its meaning depends on where the measurement starts and ends."
+    },
+    {
+      "id": "T76-V1-A08",
+      "batch": 1,
+      "competency": "Reliability and performance",
+      "selected": "D",
+      "expected": "D",
+      "outcome": "correct",
+      "explanation": "A timeout limits waiting, although cancellation may not stop all underlying work."
+    },
+    {
+      "id": "T76-V1-A09",
+      "batch": 1,
+      "competency": "Delivery and evaluation",
+      "selected": "A",
+      "expected": "A",
+      "outcome": "correct",
+      "explanation": "Integration tests exercise interactions among components, often including external dependencies."
+    },
+    {
+      "id": "T76-V1-A10",
+      "batch": 1,
+      "competency": "Delivery and evaluation",
+      "selected": "B",
+      "expected": "B",
+      "outcome": "correct",
+      "explanation": "The lockfile records resolved dependencies so subsequent builds can use the same resolution."
+    },
+    {
+      "id": "T76-V1-A11",
+      "batch": 2,
+      "competency": "Rust design and ownership",
+      "selected": "B",
+      "expected": "B",
+      "outcome": "correct",
+      "explanation": "A string slice can borrow text from a String or a string literal without requiring ownership or mutation."
+    },
+    {
+      "id": "T76-V1-A12",
+      "batch": 2,
+      "competency": "Rust design and ownership",
+      "selected": "D",
+      "expected": "D",
+      "outcome": "correct",
+      "explanation": "Result carries either the parsed value or a typed error that callers can handle."
+    },
+    {
+      "id": "T76-V1-A13",
+      "batch": 2,
+      "competency": "Async and concurrency",
+      "selected": "D",
+      "expected": "A",
+      "outcome": "incorrect",
+      "explanation": "Calling an async function produces a future. It must be polled to perform its async body."
+    },
+    {
+      "id": "T76-V1-A14",
+      "batch": 2,
+      "competency": "Async and concurrency",
+      "selected": "D",
+      "expected": "C",
+      "outcome": "incorrect",
+      "explanation": "Arc manages shared ownership without providing mutation. An atomic or mutex can synchronize updates."
+    },
+    {
+      "id": "T76-V1-A15",
+      "batch": 2,
+      "competency": "APIs and data",
+      "selected": "D",
+      "expected": "D",
+      "outcome": "correct",
+      "explanation": "HTTP defines GET as safe and idempotent. Responses can still vary with time or representation."
+    },
+    {
+      "id": "T76-V1-A16",
+      "batch": 2,
+      "competency": "APIs and data",
+      "selected": "B",
+      "expected": "B",
+      "outcome": "correct",
+      "explanation": "Atomicity prevents a partial commit of the two changes. Other constraints may still be necessary."
+    },
+    {
+      "id": "T76-V1-A17",
+      "batch": 2,
+      "competency": "Reliability and performance",
+      "selected": "C",
+      "expected": "C",
+      "outcome": "correct",
+      "explanation": "A percentile exposes the tail of the latency distribution, while counts help interpret it."
+    },
+    {
+      "id": "T76-V1-A18",
+      "batch": 2,
+      "competency": "Reliability and performance",
+      "selected": "A",
+      "expected": "A",
+      "outcome": "correct",
+      "explanation": "A deadline bounds waiting and helps prevent exhausted resources. The underlying operation may need cancellation too."
+    },
+    {
+      "id": "T76-V1-A19",
+      "batch": 2,
+      "competency": "Delivery and evaluation",
+      "selected": "B",
+      "expected": "B",
+      "outcome": "correct",
+      "explanation": "An isolated, initialized dependency controls state and reduces order-dependent failures."
+    },
+    {
+      "id": "T76-V1-A20",
+      "batch": 2,
+      "competency": "Delivery and evaluation",
+      "selected": "C",
+      "expected": "C",
+      "outcome": "correct",
+      "explanation": "Cargo's --locked rejects a build if it would need to change the lockfile. It does not by itself pin the compiler or OS."
+    },
+    {
+      "id": "T76-V1-A21",
+      "batch": 3,
+      "competency": "Rust design and ownership",
+      "selected": "D",
+      "expected": "D",
+      "outcome": "correct",
+      "explanation": "Owned data can outlive the request buffer. Borrowed data must not outlive its owner."
+    },
+    {
+      "id": "T76-V1-A22",
+      "batch": 3,
+      "competency": "Rust design and ownership",
+      "selected": "B",
+      "expected": "B",
+      "outcome": "correct",
+      "explanation": "A non-exhaustive public enum requires downstream matches to include a fallback, allowing future variants."
+    },
+    {
+      "id": "T76-V1-A23",
+      "batch": 3,
+      "competency": "Async and concurrency",
+      "selected": "C",
+      "expected": "C",
+      "outcome": "correct",
+      "explanation": "spawn_blocking runs blocking work on the blocking pool. Bound submissions to avoid overload and consider a dedicated pool for sustained CPU work."
+    },
+    {
+      "id": "T76-V1-A24",
+      "batch": 3,
+      "competency": "Async and concurrency",
+      "selected": "IDK",
+      "expected": "A",
+      "outcome": "unknown",
+      "explanation": "Holding a lock during an await can serialize other work or cause deadlock. Shorten the critical section when invariants allow."
+    },
+    {
+      "id": "T76-V1-A25",
+      "batch": 3,
+      "competency": "APIs and data",
+      "selected": "B",
+      "expected": "B",
+      "outcome": "correct",
+      "explanation": "A durable key tied to the operation lets the server return the prior result. Atomicity and payload consistency matter."
+    },
+    {
+      "id": "T76-V1-A26",
+      "batch": 3,
+      "competency": "APIs and data",
+      "selected": "C",
+      "expected": "D",
+      "outcome": "incorrect",
+      "explanation": "The check and insert can race. A database constraint enforces uniqueness across concurrent writers."
+    },
+    {
+      "id": "T76-V1-A27",
+      "batch": 3,
+      "competency": "Reliability and performance",
+      "selected": "IDK",
+      "expected": "A",
+      "outcome": "unknown",
+      "explanation": "Tail-specific traces and metrics can reveal contention, slow dependencies or queueing hidden by the median."
+    },
+    {
+      "id": "T76-V1-A28",
+      "batch": 3,
+      "competency": "Reliability and performance",
+      "selected": "C",
+      "expected": "C",
+      "outcome": "correct",
+      "explanation": "Bounded queues and load shedding limit resource growth. Retries and deadlines must fit the overall budget."
+    },
+    {
+      "id": "T76-V1-A29",
+      "batch": 3,
+      "competency": "Delivery and evaluation",
+      "selected": "C",
+      "expected": "C",
+      "outcome": "correct",
+      "explanation": "Parallel tests can collide through shared databases, files or ports. Isolate resources and remove order dependence."
+    },
+    {
+      "id": "T76-V1-A30",
+      "batch": 3,
+      "competency": "Delivery and evaluation",
+      "selected": "IDK",
+      "expected": "A",
+      "outcome": "unknown",
+      "explanation": "A missing or ignored lockfile can change dependency resolution. Verify the build inputs and enforce the locked graph."
+    },
+    {
+      "id": "T76-V1-A31",
+      "batch": 4,
+      "competency": "Rust design and ownership",
+      "selected": "A",
+      "expected": "A",
+      "outcome": "correct",
+      "explanation": "A lifetime annotation cannot preserve moved storage. Exclusive borrowing or an owned snapshot enforces the necessary invariant."
+    },
+    {
+      "id": "T76-V1-A32",
+      "batch": 4,
+      "competency": "Rust design and ownership",
+      "selected": "IDK",
+      "expected": "C",
+      "outcome": "unknown",
+      "explanation": "Separating domain rules from transport reduces coupling. Validate domain invariants for all entry points."
+    },
+    {
+      "id": "T76-V1-A33",
+      "batch": 4,
+      "competency": "Async and concurrency",
+      "selected": "B",
+      "expected": "B",
+      "outcome": "correct",
+      "explanation": "Dropping a future does not establish the remote outcome. Design retry safety and reconciliation around uncertain completion."
+    },
+    {
+      "id": "T76-V1-A34",
+      "batch": 4,
+      "competency": "Async and concurrency",
+      "selected": "A",
+      "expected": "D",
+      "outcome": "incorrect",
+      "explanation": "Per-key coordination can coalesce duplicate misses without blocking unrelated keys. Handle failed or canceled loaders carefully."
+    },
+    {
+      "id": "T76-V1-A35",
+      "batch": 4,
+      "competency": "APIs and data",
+      "selected": "C",
+      "expected": "C",
+      "outcome": "correct",
+      "explanation": "Read Committed permits this race. An atomic guarded update or serializable execution with retry can protect the invariant."
+    },
+    {
+      "id": "T76-V1-A36",
+      "batch": 4,
+      "competency": "APIs and data",
+      "selected": "A",
+      "expected": "A",
+      "outcome": "correct",
+      "explanation": "A staged compatible change allows independent deployments. Define the transition and deprecation behavior explicitly."
+    },
+    {
+      "id": "T76-V1-A37",
+      "batch": 4,
+      "competency": "Reliability and performance",
+      "selected": "D",
+      "expected": "D",
+      "outcome": "correct",
+      "explanation": "Separating acquisition wait from query execution identifies where time is spent. Correlated traces help test the hypothesis."
+    },
+    {
+      "id": "T76-V1-A38",
+      "batch": 4,
+      "competency": "Reliability and performance",
+      "selected": "B",
+      "expected": "B",
+      "outcome": "correct",
+      "explanation": "Backoff and jitter reduce synchronized load. Bound attempts and total time, and retry only operations safe to repeat."
+    },
+    {
+      "id": "T76-V1-A39",
+      "batch": 4,
+      "competency": "Delivery and evaluation",
+      "selected": "C",
+      "expected": "D",
+      "outcome": "incorrect",
+      "explanation": "Unique isolated resources remove the collision. Cleanup and schema setup should be reliable even after failures."
+    },
+    {
+      "id": "T76-V1-A40",
+      "batch": 4,
+      "competency": "Delivery and evaluation",
+      "selected": "C",
+      "expected": "C",
+      "outcome": "correct",
+      "explanation": "A passing suite only covers tested behavior. Evaluate the stated invariant with a controlled concurrent scenario and inspect the implementation and test limitations."
+    }
+  ]
+}
