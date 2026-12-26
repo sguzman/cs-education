@@ -1,0 +1,18 @@
+{
+  "assessment": "T76",
+  "version": "rust-backend-architecture-v1.0",
+  "form": "A",
+  "batch": 3,
+  "answers": {
+    "T76-V1-A21": "D",
+    "T76-V1-A22": "B",
+    "T76-V1-A23": "C",
+    "T76-V1-A24": "IDK",
+    "T76-V1-A25": "B",
+    "T76-V1-A26": "C",
+    "T76-V1-A27": "IDK",
+    "T76-V1-A28": "C",
+    "T76-V1-A29": "C",
+    "T76-V1-A30": "IDK"
+  }
+}
