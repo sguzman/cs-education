@@ -1,0 +1,21 @@
+{
+  "track": "T72",
+  "date": "2026-12-26",
+  "bank_version": "llvm-screen-v2.0",
+  "form": "A",
+  "batch": 3,
+  "status": "submitted",
+  "answers": {
+    "T72-V2-A21": "IDK",
+    "T72-V2-A22": "IDK",
+    "T72-V2-A23": "B",
+    "T72-V2-A24": "IDK",
+    "T72-V2-A25": "C",
+    "T72-V2-A26": "B",
+    "T72-V2-A27": "A",
+    "T72-V2-A28": "D",
+    "T72-V2-A29": "IDK",
+    "T72-V2-A30": "IDK"
+  },
+  "grading": "deferred"
+}

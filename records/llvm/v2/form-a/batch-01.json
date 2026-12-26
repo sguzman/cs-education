@@ -1,0 +1,21 @@
+{
+  "track": "T72",
+  "date": "2026-12-26",
+  "bank_version": "llvm-screen-v2.0",
+  "form": "A",
+  "batch": 1,
+  "status": "submitted",
+  "answers": {
+    "T72-V2-A01": "A",
+    "T72-V2-A02": "D",
+    "T72-V2-A03": "C",
+    "T72-V2-A04": "B",
+    "T72-V2-A05": "B",
+    "T72-V2-A06": "A",
+    "T72-V2-A07": "D",
+    "T72-V2-A08": "C",
+    "T72-V2-A09": "C",
+    "T72-V2-A10": "B"
+  },
+  "grading": "deferred"
+}

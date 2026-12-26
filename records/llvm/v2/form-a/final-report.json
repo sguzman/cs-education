@@ -1,0 +1,433 @@
+{
+  "track": "T72",
+  "date": "2026-12-26",
+  "version": "llvm-screen-v2.0",
+  "form": "A",
+  "status": "completed screening",
+  "overall": {
+    "correct": 24,
+    "incorrect": 3,
+    "idk": 13,
+    "skipped": 0
+  },
+  "by_batch": {
+    "1": {
+      "correct": 10,
+      "incorrect": 0,
+      "idk": 0,
+      "skipped": 0
+    },
+    "2": {
+      "correct": 7,
+      "incorrect": 2,
+      "idk": 1,
+      "skipped": 0
+    },
+    "3": {
+      "correct": 4,
+      "incorrect": 1,
+      "idk": 5,
+      "skipped": 0
+    },
+    "4": {
+      "correct": 3,
+      "incorrect": 0,
+      "idk": 7,
+      "skipped": 0
+    }
+  },
+  "by_competency": {
+    "Code generation and targets": {
+      "correct": 7,
+      "incorrect": 0,
+      "idk": 1,
+      "skipped": 0
+    },
+    "Frontend construction": {
+      "correct": 3,
+      "incorrect": 2,
+      "idk": 3,
+      "skipped": 0
+    },
+    "LLVM IR and SSA": {
+      "correct": 5,
+      "incorrect": 0,
+      "idk": 3,
+      "skipped": 0
+    },
+    "Optimization passes": {
+      "correct": 6,
+      "incorrect": 0,
+      "idk": 2,
+      "skipped": 0
+    },
+    "Testing and debugging": {
+      "correct": 3,
+      "incorrect": 1,
+      "idk": 4,
+      "skipped": 0
+    }
+  },
+  "items": [
+    {
+      "id": "T72-V2-A01",
+      "competency": "LLVM IR and SSA",
+      "batch": 1,
+      "answer": "A",
+      "outcome": "correct",
+      "keyed_answer": "A",
+      "explanation": "LLVM provides reusable compiler infrastructure."
+    },
+    {
+      "id": "T72-V2-A02",
+      "competency": "LLVM IR and SSA",
+      "batch": 1,
+      "answer": "D",
+      "outcome": "correct",
+      "keyed_answer": "D",
+      "explanation": "An IR expresses a program in a form suitable for analysis and transformation."
+    },
+    {
+      "id": "T72-V2-A03",
+      "competency": "Frontend construction",
+      "batch": 1,
+      "answer": "C",
+      "outcome": "correct",
+      "keyed_answer": "C",
+      "explanation": "A lexer groups characters into tokens such as names and operators."
+    },
+    {
+      "id": "T72-V2-A04",
+      "competency": "Frontend construction",
+      "batch": 1,
+      "answer": "B",
+      "outcome": "correct",
+      "keyed_answer": "B",
+      "explanation": "A parser builds a syntactic structure from tokens."
+    },
+    {
+      "id": "T72-V2-A05",
+      "competency": "Optimization passes",
+      "batch": 1,
+      "answer": "B",
+      "outcome": "correct",
+      "keyed_answer": "B",
+      "explanation": "A pass performs a particular analysis or transformation."
+    },
+    {
+      "id": "T72-V2-A06",
+      "competency": "Optimization passes",
+      "batch": 1,
+      "answer": "A",
+      "outcome": "correct",
+      "keyed_answer": "A",
+      "explanation": "Optimizations must respect the semantics of the original program."
+    },
+    {
+      "id": "T72-V2-A07",
+      "competency": "Code generation and targets",
+      "batch": 1,
+      "answer": "D",
+      "outcome": "correct",
+      "keyed_answer": "D",
+      "explanation": "Code generation depends on the target instruction set and platform."
+    },
+    {
+      "id": "T72-V2-A08",
+      "competency": "Code generation and targets",
+      "batch": 1,
+      "answer": "C",
+      "outcome": "correct",
+      "keyed_answer": "C",
+      "explanation": "Machine code is the processor's executable instruction encoding."
+    },
+    {
+      "id": "T72-V2-A09",
+      "competency": "Testing and debugging",
+      "batch": 1,
+      "answer": "C",
+      "outcome": "correct",
+      "keyed_answer": "C",
+      "explanation": "Regression tests protect specific expected behavior."
+    },
+    {
+      "id": "T72-V2-A10",
+      "competency": "Testing and debugging",
+      "batch": 1,
+      "answer": "B",
+      "outcome": "correct",
+      "keyed_answer": "B",
+      "explanation": "A failing test can demonstrate incorrect behavior on the tested input; it does not establish the scope of the bug."
+    },
+    {
+      "id": "T72-V2-A11",
+      "competency": "LLVM IR and SSA",
+      "batch": 2,
+      "answer": "A",
+      "outcome": "correct",
+      "keyed_answer": "A",
+      "explanation": "An argument is an SSA value available in the function."
+    },
+    {
+      "id": "T72-V2-A12",
+      "competency": "LLVM IR and SSA",
+      "batch": 2,
+      "answer": "D",
+      "outcome": "correct",
+      "keyed_answer": "D",
+      "explanation": "A basic block ends with a terminator such as a branch or return."
+    },
+    {
+      "id": "T72-V2-A13",
+      "competency": "Frontend construction",
+      "batch": 2,
+      "answer": "D",
+      "outcome": "correct",
+      "keyed_answer": "D",
+      "explanation": "The tokens follow the source order."
+    },
+    {
+      "id": "T72-V2-A14",
+      "competency": "Frontend construction",
+      "batch": 2,
+      "answer": "B",
+      "outcome": "incorrect",
+      "keyed_answer": "C",
+      "explanation": "Multiplication binds more tightly than addition."
+    },
+    {
+      "id": "T72-V2-A15",
+      "competency": "Optimization passes",
+      "batch": 2,
+      "answer": "IDK",
+      "outcome": "idk",
+      "keyed_answer": "B",
+      "explanation": "Adding zero leaves the i32 bit pattern unchanged."
+    },
+    {
+      "id": "T72-V2-A16",
+      "competency": "Optimization passes",
+      "batch": 2,
+      "answer": "A",
+      "outcome": "correct",
+      "keyed_answer": "A",
+      "explanation": "The compiler can evaluate the constant multiplication."
+    },
+    {
+      "id": "T72-V2-A17",
+      "competency": "Code generation and targets",
+      "batch": 2,
+      "answer": "A",
+      "outcome": "correct",
+      "keyed_answer": "A",
+      "explanation": "Assembly is a textual representation of target instructions."
+    },
+    {
+      "id": "T72-V2-A18",
+      "competency": "Code generation and targets",
+      "batch": 2,
+      "answer": "D",
+      "outcome": "correct",
+      "keyed_answer": "D",
+      "explanation": "Instruction sets differ in which operations and addressing forms they support."
+    },
+    {
+      "id": "T72-V2-A19",
+      "competency": "Testing and debugging",
+      "batch": 2,
+      "answer": "B",
+      "outcome": "incorrect",
+      "keyed_answer": "C",
+      "explanation": "The verifier checks invariants such as types and dominance."
+    },
+    {
+      "id": "T72-V2-A20",
+      "competency": "Testing and debugging",
+      "batch": 2,
+      "answer": "B",
+      "outcome": "correct",
+      "keyed_answer": "B",
+      "explanation": "A focused check matches the property in the correct output region."
+    },
+    {
+      "id": "T72-V2-A21",
+      "competency": "LLVM IR and SSA",
+      "batch": 3,
+      "answer": "IDK",
+      "outcome": "idk",
+      "keyed_answer": "B",
+      "explanation": "A phi selects the value associated with the predecessor edge taken."
+    },
+    {
+      "id": "T72-V2-A22",
+      "competency": "LLVM IR and SSA",
+      "batch": 3,
+      "answer": "IDK",
+      "outcome": "idk",
+      "keyed_answer": "A",
+      "explanation": "GEP computes an address and load reads from it."
+    },
+    {
+      "id": "T72-V2-A23",
+      "competency": "Frontend construction",
+      "batch": 3,
+      "answer": "B",
+      "outcome": "incorrect",
+      "keyed_answer": "D",
+      "explanation": "Name resolution connects identifier uses to declarations."
+    },
+    {
+      "id": "T72-V2-A24",
+      "competency": "Frontend construction",
+      "batch": 3,
+      "answer": "IDK",
+      "outcome": "idk",
+      "keyed_answer": "C",
+      "explanation": "The right operand's side effect must occur only when the left operand is true."
+    },
+    {
+      "id": "T72-V2-A25",
+      "competency": "Optimization passes",
+      "batch": 3,
+      "answer": "C",
+      "outcome": "correct",
+      "keyed_answer": "C",
+      "explanation": "The addition by zero leaves the value unchanged."
+    },
+    {
+      "id": "T72-V2-A26",
+      "competency": "Optimization passes",
+      "batch": 3,
+      "answer": "B",
+      "outcome": "correct",
+      "keyed_answer": "B",
+      "explanation": "Constant propagation supplies the known operand, allowing the addition to fold to 7."
+    },
+    {
+      "id": "T72-V2-A27",
+      "competency": "Code generation and targets",
+      "batch": 3,
+      "answer": "A",
+      "outcome": "correct",
+      "keyed_answer": "A",
+      "explanation": "A four-byte element stride can fit the scaled-index addressing mode."
+    },
+    {
+      "id": "T72-V2-A28",
+      "competency": "Code generation and targets",
+      "batch": 3,
+      "answer": "D",
+      "outcome": "correct",
+      "keyed_answer": "D",
+      "explanation": "The register can retain the value across the call when the ABI is respected."
+    },
+    {
+      "id": "T72-V2-A29",
+      "competency": "Testing and debugging",
+      "batch": 3,
+      "answer": "IDK",
+      "outcome": "idk",
+      "keyed_answer": "D",
+      "explanation": "A normal SSA use must be dominated by its definition."
+    },
+    {
+      "id": "T72-V2-A30",
+      "competency": "Testing and debugging",
+      "batch": 3,
+      "answer": "IDK",
+      "outcome": "idk",
+      "keyed_answer": "C",
+      "explanation": "A nonmatching addition tests the boundary of the rewrite."
+    },
+    {
+      "id": "T72-V2-A31",
+      "competency": "LLVM IR and SSA",
+      "batch": 4,
+      "answer": "B",
+      "outcome": "correct",
+      "keyed_answer": "B",
+      "explanation": "Signed i8 overflow occurs at 127 + 1, producing poison with nsw."
+    },
+    {
+      "id": "T72-V2-A32",
+      "competency": "LLVM IR and SSA",
+      "batch": 4,
+      "answer": "IDK",
+      "outcome": "idk",
+      "keyed_answer": "A",
+      "explanation": "Hoisting can introduce invalid memory access or change observed memory."
+    },
+    {
+      "id": "T72-V2-A33",
+      "competency": "Frontend construction",
+      "batch": 4,
+      "answer": "IDK",
+      "outcome": "idk",
+      "keyed_answer": "A",
+      "explanation": "nsw produces poison on signed overflow and does not itself implement a required exception."
+    },
+    {
+      "id": "T72-V2-A34",
+      "competency": "Frontend construction",
+      "batch": 4,
+      "answer": "IDK",
+      "outcome": "idk",
+      "keyed_answer": "D",
+      "explanation": "A phi names the actual predecessor block of its own block, which can differ from the start of a nested expression."
+    },
+    {
+      "id": "T72-V2-A35",
+      "competency": "Optimization passes",
+      "batch": 4,
+      "answer": "IDK",
+      "outcome": "idk",
+      "keyed_answer": "C",
+      "explanation": "A possibly aliasing store can change the memory being read."
+    },
+    {
+      "id": "T72-V2-A36",
+      "competency": "Optimization passes",
+      "batch": 4,
+      "answer": "B",
+      "outcome": "correct",
+      "keyed_answer": "B",
+      "explanation": "A CFG change can invalidate dominance information."
+    },
+    {
+      "id": "T72-V2-A37",
+      "competency": "Code generation and targets",
+      "batch": 4,
+      "answer": "B",
+      "outcome": "correct",
+      "keyed_answer": "B",
+      "explanation": "A clobbered register cannot safely hold a live value without preservation."
+    },
+    {
+      "id": "T72-V2-A38",
+      "competency": "Code generation and targets",
+      "batch": 4,
+      "answer": "IDK",
+      "outcome": "idk",
+      "keyed_answer": "A",
+      "explanation": "Field offsets depend on the target's layout and alignment rules."
+    },
+    {
+      "id": "T72-V2-A39",
+      "competency": "Testing and debugging",
+      "batch": 4,
+      "answer": "IDK",
+      "outcome": "idk",
+      "keyed_answer": "D",
+      "explanation": "A scoped negative check can detect the unwanted instruction."
+    },
+    {
+      "id": "T72-V2-A40",
+      "competency": "Testing and debugging",
+      "batch": 4,
+      "answer": "IDK",
+      "outcome": "idk",
+      "keyed_answer": "C",
+      "explanation": "Reduction must retain the failure being investigated."
+    }
+  ]
+}
