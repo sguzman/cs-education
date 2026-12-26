@@ -73,6 +73,44 @@ pub async fn drain_jobs(
     Ok(completed)
 }
 
+
+/// A local TCP teaching server. Shutdown stops admission and joins accepted
+/// connections. Each connection waits for one byte, then writes an ack.
+/// The caller owns the drain deadline and can abort this server if it expires.
+pub async fn tcp_drain_server(
+    listener: tokio::net::TcpListener,
+    mut shutdown: tokio::sync::oneshot::Receiver<()>,
+    admitted: tokio::sync::oneshot::Sender<()>,
+    draining: tokio::sync::oneshot::Sender<()>,
+) -> std::io::Result<()> {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    let mut tasks = tokio::task::JoinSet::new();
+    let mut admitted = Some(admitted);
+    loop {
+        tokio::select! {
+            _ = &mut shutdown => break,
+            result = listener.accept() => {
+                let (mut stream, _) = result?;
+                tasks.spawn(async move {
+                    let mut byte = [0u8; 1];
+                    stream.read_exact(&mut byte).await?;
+                    stream.write_all(&byte).await?;
+                    Ok::<(), std::io::Error>(())
+                });
+                if let Some(notify) = admitted.take() {
+                    let _ = notify.send(());
+                }
+            }
+        }
+    }
+    drop(listener);
+    let _ = draining.send(());
+    while let Some(result) = tasks.join_next().await {
+        result.map_err(std::io::Error::other)??;
+    }
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -183,6 +221,45 @@ mod tests {
         release_a.send(()).unwrap();
         release_b.send(()).unwrap();
         assert_eq!(timeout(DEADLINE, handle).await.unwrap().unwrap().unwrap(), 2);
+    }
+
+    #[tokio::test]
+    async fn tcp_connection_finishes_while_server_drains() {
+        use tokio::io::{AsyncReadExt, AsyncWriteExt};
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        let (shutdown_tx, shutdown_rx) = oneshot::channel();
+        let (admitted_tx, admitted_rx) = oneshot::channel();
+        let (draining_tx, draining_rx) = oneshot::channel();
+        let server = tokio::spawn(tcp_drain_server(listener, shutdown_rx, admitted_tx, draining_tx));
+        let mut client = tokio::net::TcpStream::connect(addr).await.unwrap();
+        timeout(DEADLINE, admitted_rx).await.unwrap().unwrap();
+        shutdown_tx.send(()).unwrap();
+        timeout(DEADLINE, draining_rx).await.unwrap().unwrap();
+        assert!(!server.is_finished());
+        client.write_all(b"X").await.unwrap();
+        let mut reply = [0; 1];
+        timeout(DEADLINE, client.read_exact(&mut reply)).await.unwrap().unwrap();
+        assert_eq!(reply, *b"X");
+        timeout(DEADLINE, server).await.unwrap().unwrap().unwrap();
+    }
+
+    #[tokio::test]
+    async fn tcp_drain_deadline_can_escalate_to_abort() {
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        let (shutdown_tx, shutdown_rx) = oneshot::channel();
+        let (admitted_tx, admitted_rx) = oneshot::channel();
+        let (draining_tx, draining_rx) = oneshot::channel();
+        let mut server = tokio::spawn(tcp_drain_server(listener, shutdown_rx, admitted_tx, draining_tx));
+        let _client = tokio::net::TcpStream::connect(addr).await.unwrap();
+        timeout(DEADLINE, admitted_rx).await.unwrap().unwrap();
+        shutdown_tx.send(()).unwrap();
+        timeout(DEADLINE, draining_rx).await.unwrap().unwrap();
+        // This deadline is the policy under test, not an ordering assumption.
+        assert!(timeout(Duration::from_millis(50), &mut server).await.is_err());
+        server.abort();
+        assert!(timeout(DEADLINE, server).await.unwrap().unwrap_err().is_cancelled());
     }
 
 }

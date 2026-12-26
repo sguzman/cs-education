@@ -30,4 +30,9 @@ jobs:
       - name: Test example without network dependencies
         run: cargo test --locked --offline
       - name: Run example
-        run: cargo run --locked --offline
+        run: cargo run --locked --offline --bin reservation-lab
+      - name: Measure a controlled in-memory workload
+        run: |
+          uname -sm
+          nproc
+          cargo run --release --locked --offline --bin measure
