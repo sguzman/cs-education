@@ -47,7 +47,7 @@ The reading now addresses all five track competencies. The table is a map of whe
 | R4 · Reliability and performance | 06, 18–19, 24–25 | Add a complete instrumented case and measured investigation using real data; distinguish hypothetical examples from observed results. |
 | R5 · Delivery and evaluation | 07, 12, 17, 20, 22 | Build a reproducible service fixture and verify real CI, migrations and failure-injection behavior. |
 
-The chapters supply teaching and worked reasoning. Code labeled schematic is not an executable implementation, and reading alone is not assessment evidence. [Verification notes](verification.md) record checks and remaining limitations.
+The [reservation lab](examples/reservation-lab/README.md) provides a small dependency-free Rust example for ownership and process-local concurrency. The chapters supply teaching and worked reasoning. Code labeled schematic is not an executable implementation, and reading alone is not assessment evidence. [Verification notes](verification.md) record checks and remaining limitations.
 
 The [proficiency criteria](../../docs/proficiency/T76-rust-backend-architecture.md) describe the broader targets. This unit contains explanations and worked examples. Assessment remains separate.
 

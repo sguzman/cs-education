@@ -20,6 +20,8 @@ The illustrated outcome assumes A commits first and B attempts the same non-null
 
 A process-local `Mutex` protects only participants that share that mutex. Other server instances, administrative scripts and other database clients do not acquire it. A database constraint is valuable because the database enforces it for all writes subject to that schema, not because it eliminates every other consistency problem.
 
+The [reservation lab](examples/reservation-lab/README.md) demonstrates a process-local lock. Compare that limited guarantee with the database constraint described here; the lab does not implement a database transaction.
+
 ## Read committed is a sequence of statement snapshots
 
 PostgreSQL's default `READ COMMITTED` isolation takes a new snapshot for each command. A plain `SELECT` sees data committed before that statement began, plus the transaction's own earlier changes. If B commits a change between two reads in A, A's second read can see it. This differs from imagining that all reads in the transaction see one frozen picture.

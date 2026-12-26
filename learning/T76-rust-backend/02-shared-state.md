@@ -68,6 +68,8 @@ Imagine a configuration entry with a value and a version number. A task reads bo
 
 This approach avoids holding a lock during slow work. It introduces a conflict path that must be handled. The version must change on every relevant update, and the comparison and write must occur under the same protection. A version that can wrap or be reused requires additional care.
 
+The [reservation lab](examples/reservation-lab/README.md) shows a check and insert under one `Mutex` and runs two competing threads against the same process-local state. It does not replace a database constraint.
+
 ## Coordinating a cache
 
 Imagine ten requests for the same missing key. If each loads independently, the service may issue ten identical expensive requests. A per-key in-flight entry can let one task perform the load while others await its result. Requests for different keys can continue independently. The design must remove or complete the entry when loading fails or the loader is canceled. Otherwise later requests can wait indefinitely.

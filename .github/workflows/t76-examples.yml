@@ -1,0 +1,33 @@
+name: Rust backend reading examples
+
+on:
+  push:
+    paths:
+      - 'learning/T76-rust-backend/examples/reservation-lab/**'
+      - '.github/workflows/t76-examples.yml'
+  pull_request:
+    paths:
+      - 'learning/T76-rust-backend/examples/reservation-lab/**'
+      - '.github/workflows/t76-examples.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reservation-lab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: learning/T76-rust-backend/examples/reservation-lab
+    steps:
+      - uses: actions/checkout@v4
+      - name: Report Rust toolchain
+        run: |
+          rustc --version
+          cargo --version
+      - name: Test example without network dependencies
+        run: cargo test --locked --offline
+      - name: Run example
+        run: cargo run --locked --offline

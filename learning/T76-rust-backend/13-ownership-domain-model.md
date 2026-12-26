@@ -73,6 +73,8 @@ Suppose a storage interface promises `reserve(event, seat)` returns either a res
 
 Separate input shape from trust. JSON deserialization can tell you that a field is a string, not that the caller can act for an account. Authentication establishes a principal through a chosen mechanism; authorization decides whether that principal can perform this operation on this resource. These checks need a clear owner and must be enforced on every relevant path, including non-HTTP callers.
 
+The [reservation lab](examples/reservation-lab/README.md) provides a complete program with this ownership pattern and a local concurrency check. Its in-memory book is intentionally not durable.
+
 ## Reviewing unsafe assumptions and costs
 
 Safe Rust prevents many memory safety failures but does not prevent stale snapshots, incorrect authorization or a forgotten database constraint. `unsafe` code adds a narrower obligation: each unsafe block and API must uphold the invariants required by the operations and any unsafe trait implementations. A comment saying “safe because it works” is not enough; it should explain ownership, aliasing, lifetimes, initialization and thread access as relevant. Avoid creating a broad unsafe abstraction when a safe library already supplies the operation. Use the [Rustonomicon](https://doc.rust-lang.org/nomicon/) as background, not as a substitute for reviewing the particular invariants.
