@@ -154,5 +154,12 @@ The university course below is an archived example. Other entries use official p
 | [T73 WebAssembly](T73-webassembly.md) | [Primary resource](https://webassembly.org/) | [Further study](https://webassembly.github.io/spec/core/) and [C82](../campaigns/C82-webassembly.md) | B065 |
 | [T74 Physics simulation](T74-physics-simulation.md) | [Primary resource](https://www.cs.cmu.edu/~baraff/sigcourse/) | [Further study](https://box2d.org/documentation/md_simulation.html) and [C83](../campaigns/C83-physics-simulation.md) | B066 |
 | [T75 Computational geometry](T75-computational-geometry.md) | [Primary resource](https://doc.cgal.org/latest/Manual/index.html) | [Further study](https://doi.org/10.1007/978-3-540-77974-2) and [C84](../campaigns/C84-computational-geometry.md) | B067 |
+| [T76 Rust backend architecture](T76-rust-backend-architecture.md) | [Rust book](https://doc.rust-lang.org/book/) and [Stanford CS110](https://bulletin.stanford.edu/courses/cs-110) | [CMU 15-445](https://15445.courses.cs.cmu.edu/fall2026/) and [C85](../campaigns/C85-rust-backend-architecture.md) | B036, B037, B007 |
 
 T67 covers parallel execution and memory concepts across APIs. T68 covers CUDA-specific tools and NVIDIA execution. T69 covers graphics algorithms and light transport. T70 covers the Vulkan API. T74 covers dynamics and numerical simulation, while T75 covers geometric algorithms and robustness.
+
+## T76 · Rust backend architecture
+
+Use [The Rust Programming Language](https://doc.rust-lang.org/book/) for language foundations, [Tokio's tutorial](https://tokio.rs/tokio/tutorial) for asynchronous services, and [PostgreSQL's transaction tutorial](https://www.postgresql.org/docs/current/tutorial-transactions.html) for data correctness. Follow with [Axum documentation](https://docs.rs/axum/latest/axum/), [Docker's build guide](https://docs.docker.com/build/) and [OpenTelemetry documentation](https://opentelemetry.io/docs/). These are suggested resources for the [C85 campaign](../campaigns/C85-rust-backend-architecture.md), not employer requirements. Book references include B036, B037 and B007.
+
+Stanford CS110 supplies systems-design background. CMU 15-445 focuses on database internals and is optional depth for understanding storage and concurrency.

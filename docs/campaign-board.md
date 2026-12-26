@@ -89,3 +89,4 @@ Choose campaigns during C03. These are alternatives and can be pursued independe
 | [C82 WebAssembly](../campaigns/C82-webassembly.md) | Planned | T73 foundations | None recorded |
 | [C83 Physics simulation](../campaigns/C83-physics-simulation.md) | Planned | T74 foundations | None recorded |
 | [C84 Computational geometry](../campaigns/C84-computational-geometry.md) | Planned | T75 foundations | None recorded |
+| [C85 Rust backend architecture](../campaigns/C85-rust-backend-architecture.md) | Planned, optional | T76 baseline and chosen study | None recorded |

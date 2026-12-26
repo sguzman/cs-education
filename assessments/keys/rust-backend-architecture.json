@@ -1,0 +1,165 @@
+{
+  "version": "rust-backend-architecture-v1.0",
+  "answers": {
+    "T76-V1-A01": {
+      "answer": "C",
+      "explanation": "String owns a heap buffer and does not implement Copy. Passing it by value transfers ownership."
+    },
+    "T76-V1-A02": {
+      "answer": "A",
+      "explanation": "A string slice borrows valid UTF-8 text and does not own the backing storage."
+    },
+    "T76-V1-A03": {
+      "answer": "D",
+      "explanation": "A future is polled to make progress. Creating an async block alone does not run it to completion."
+    },
+    "T76-V1-A04": {
+      "answer": "B",
+      "explanation": "A mutex provides mutual exclusion while its guard is held."
+    },
+    "T76-V1-A05": {
+      "answer": "A",
+      "explanation": "404 means the origin did not find a current representation or is unwilling to disclose one."
+    },
+    "T76-V1-A06": {
+      "answer": "C",
+      "explanation": "A transaction provides an atomic unit of work under the database's transaction rules."
+    },
+    "T76-V1-A07": {
+      "answer": "B",
+      "explanation": "Latency is elapsed time. Its meaning depends on where the measurement starts and ends."
+    },
+    "T76-V1-A08": {
+      "answer": "D",
+      "explanation": "A timeout limits waiting, although cancellation may not stop all underlying work."
+    },
+    "T76-V1-A09": {
+      "answer": "A",
+      "explanation": "Integration tests exercise interactions among components, often including external dependencies."
+    },
+    "T76-V1-A10": {
+      "answer": "B",
+      "explanation": "The lockfile records resolved dependencies so subsequent builds can use the same resolution."
+    },
+    "T76-V1-A11": {
+      "answer": "B",
+      "explanation": "A string slice can borrow text from a String or a string literal without requiring ownership or mutation."
+    },
+    "T76-V1-A12": {
+      "answer": "D",
+      "explanation": "Result carries either the parsed value or a typed error that callers can handle."
+    },
+    "T76-V1-A13": {
+      "answer": "A",
+      "explanation": "Calling an async function produces a future. It must be polled to perform its async body."
+    },
+    "T76-V1-A14": {
+      "answer": "C",
+      "explanation": "Arc manages shared ownership without providing mutation. An atomic or mutex can synchronize updates."
+    },
+    "T76-V1-A15": {
+      "answer": "D",
+      "explanation": "HTTP defines GET as safe and idempotent. Responses can still vary with time or representation."
+    },
+    "T76-V1-A16": {
+      "answer": "B",
+      "explanation": "Atomicity prevents a partial commit of the two changes. Other constraints may still be necessary."
+    },
+    "T76-V1-A17": {
+      "answer": "C",
+      "explanation": "A percentile exposes the tail of the latency distribution, while counts help interpret it."
+    },
+    "T76-V1-A18": {
+      "answer": "A",
+      "explanation": "A deadline bounds waiting and helps prevent exhausted resources. The underlying operation may need cancellation too."
+    },
+    "T76-V1-A19": {
+      "answer": "B",
+      "explanation": "An isolated, initialized dependency controls state and reduces order-dependent failures."
+    },
+    "T76-V1-A20": {
+      "answer": "C",
+      "explanation": "Cargo's --locked rejects a build if it would need to change the lockfile. It does not by itself pin the compiler or OS."
+    },
+    "T76-V1-A21": {
+      "answer": "D",
+      "explanation": "Owned data can outlive the request buffer. Borrowed data must not outlive its owner."
+    },
+    "T76-V1-A22": {
+      "answer": "B",
+      "explanation": "A non-exhaustive public enum requires downstream matches to include a fallback, allowing future variants."
+    },
+    "T76-V1-A23": {
+      "answer": "C",
+      "explanation": "spawn_blocking runs blocking work on the blocking pool. Bound submissions to avoid overload and consider a dedicated pool for sustained CPU work."
+    },
+    "T76-V1-A24": {
+      "answer": "A",
+      "explanation": "Holding a lock during an await can serialize other work or cause deadlock. Shorten the critical section when invariants allow."
+    },
+    "T76-V1-A25": {
+      "answer": "B",
+      "explanation": "A durable key tied to the operation lets the server return the prior result. Atomicity and payload consistency matter."
+    },
+    "T76-V1-A26": {
+      "answer": "D",
+      "explanation": "The check and insert can race. A database constraint enforces uniqueness across concurrent writers."
+    },
+    "T76-V1-A27": {
+      "answer": "A",
+      "explanation": "Tail-specific traces and metrics can reveal contention, slow dependencies or queueing hidden by the median."
+    },
+    "T76-V1-A28": {
+      "answer": "C",
+      "explanation": "Bounded queues and load shedding limit resource growth. Retries and deadlines must fit the overall budget."
+    },
+    "T76-V1-A29": {
+      "answer": "C",
+      "explanation": "Parallel tests can collide through shared databases, files or ports. Isolate resources and remove order dependence."
+    },
+    "T76-V1-A30": {
+      "answer": "A",
+      "explanation": "A missing or ignored lockfile can change dependency resolution. Verify the build inputs and enforce the locked graph."
+    },
+    "T76-V1-A31": {
+      "answer": "A",
+      "explanation": "A lifetime annotation cannot preserve moved storage. Exclusive borrowing or an owned snapshot enforces the necessary invariant."
+    },
+    "T76-V1-A32": {
+      "answer": "C",
+      "explanation": "Separating domain rules from transport reduces coupling. Validate domain invariants for all entry points."
+    },
+    "T76-V1-A33": {
+      "answer": "B",
+      "explanation": "Dropping a future does not establish the remote outcome. Design retry safety and reconciliation around uncertain completion."
+    },
+    "T76-V1-A34": {
+      "answer": "D",
+      "explanation": "Per-key coordination can coalesce duplicate misses without blocking unrelated keys. Handle failed or canceled loaders carefully."
+    },
+    "T76-V1-A35": {
+      "answer": "C",
+      "explanation": "Read Committed permits this race. An atomic guarded update or serializable execution with retry can protect the invariant."
+    },
+    "T76-V1-A36": {
+      "answer": "A",
+      "explanation": "A staged compatible change allows independent deployments. Define the transition and deprecation behavior explicitly."
+    },
+    "T76-V1-A37": {
+      "answer": "D",
+      "explanation": "Separating acquisition wait from query execution identifies where time is spent. Correlated traces help test the hypothesis."
+    },
+    "T76-V1-A38": {
+      "answer": "B",
+      "explanation": "Backoff and jitter reduce synchronized load. Bound attempts and total time, and retry only operations safe to repeat."
+    },
+    "T76-V1-A39": {
+      "answer": "D",
+      "explanation": "Unique isolated resources remove the collision. Cleanup and schema setup should be reliable even after failures."
+    },
+    "T76-V1-A40": {
+      "answer": "C",
+      "explanation": "A passing suite only covers tested behavior. Evaluate the stated invariant with a controlled concurrent scenario and inspect the implementation and test limitations."
+    }
+  }
+}

@@ -1,0 +1,649 @@
+{
+  "version": "rust-backend-architecture-v1.0",
+  "status": "reviewed-draft",
+  "forms": {
+    "A": "Progressive role-focused baseline"
+  },
+  "questions": [
+    {
+      "id": "T76-V1-A01",
+      "track": "T76",
+      "form": "A",
+      "batch": 1,
+      "stage": "Orientation",
+      "competency": "Rust design and ownership",
+      "prompt": "When a Rust function takes a String by value, what usually happens to the caller's original binding?",
+      "options": [
+        "The binding remains usable because String is Copy.",
+        "The function receives only a read-only reference.",
+        "Ownership moves to the function unless the value was cloned.",
+        "The compiler automatically duplicates the heap buffer."
+      ],
+      "source": "https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html"
+    },
+    {
+      "id": "T76-V1-A02",
+      "track": "T76",
+      "form": "A",
+      "batch": 1,
+      "stage": "Orientation",
+      "competency": "Rust design and ownership",
+      "prompt": "What does &str represent in ordinary Rust code?",
+      "options": [
+        "A borrowed view of UTF-8 text.",
+        "An owned growable buffer of bytes.",
+        "A pointer that always owns its allocation.",
+        "A mutable reference to any byte array."
+      ],
+      "source": "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html"
+    },
+    {
+      "id": "T76-V1-A03",
+      "track": "T76",
+      "form": "A",
+      "batch": 1,
+      "stage": "Orientation",
+      "competency": "Async and concurrency",
+      "prompt": "What is a future in Rust asynchronous programming?",
+      "options": [
+        "A thread created for every function call.",
+        "A guarantee that work runs immediately in parallel.",
+        "A database transaction waiting for a commit.",
+        "A value representing computation that may complete later."
+      ],
+      "source": "https://doc.rust-lang.org/book/ch17-01-futures-and-syntax.html"
+    },
+    {
+      "id": "T76-V1-A04",
+      "track": "T76",
+      "form": "A",
+      "batch": 1,
+      "stage": "Orientation",
+      "competency": "Async and concurrency",
+      "prompt": "What does a mutex protect?",
+      "options": [
+        "A value from ever changing after initialization.",
+        "Access to data so one holder at a time can use the protected section.",
+        "A network connection from all timeouts.",
+        "A task from ever being scheduled twice."
+      ],
+      "source": "https://doc.rust-lang.org/book/ch16-03-shared-state.html"
+    },
+    {
+      "id": "T76-V1-A05",
+      "track": "T76",
+      "form": "A",
+      "batch": 1,
+      "stage": "Orientation",
+      "competency": "APIs and data",
+      "prompt": "What does an HTTP 404 response indicate?",
+      "options": [
+        "The requested resource was not found or is not disclosed.",
+        "The request succeeded with an empty body.",
+        "The server received no request.",
+        "The client must retry immediately."
+      ],
+      "source": "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.5"
+    },
+    {
+      "id": "T76-V1-A06",
+      "track": "T76",
+      "form": "A",
+      "batch": 1,
+      "stage": "Orientation",
+      "competency": "APIs and data",
+      "prompt": "What does a database transaction group together?",
+      "options": [
+        "All queries from every user until the server restarts.",
+        "Only queries that read the same table.",
+        "Operations that can be committed or rolled back as a unit.",
+        "A backup and its restore procedure."
+      ],
+      "source": "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+    },
+    {
+      "id": "T76-V1-A07",
+      "track": "T76",
+      "form": "A",
+      "batch": 1,
+      "stage": "Orientation",
+      "competency": "Reliability and performance",
+      "prompt": "What does request latency measure?",
+      "options": [
+        "The number of requests completed per second.",
+        "The elapsed time for a request to complete at the chosen measurement boundary.",
+        "The size of the server's executable.",
+        "The percentage of requests that failed."
+      ],
+      "source": "https://opentelemetry.io/docs/concepts/signals/metrics/"
+    },
+    {
+      "id": "T76-V1-A08",
+      "track": "T76",
+      "form": "A",
+      "batch": 1,
+      "stage": "Orientation",
+      "competency": "Reliability and performance",
+      "prompt": "What is a timeout intended to bound?",
+      "options": [
+        "How many functions a binary contains.",
+        "The number of records a table can store.",
+        "The precision of a CPU clock.",
+        "How long an operation is allowed to wait."
+      ],
+      "source": "https://tokio.rs/tokio/topics/shutdown"
+    },
+    {
+      "id": "T76-V1-A09",
+      "track": "T76",
+      "form": "A",
+      "batch": 1,
+      "stage": "Orientation",
+      "competency": "Delivery and evaluation",
+      "prompt": "What is the main purpose of an integration test?",
+      "options": [
+        "Check that components work together across their boundaries.",
+        "Prove that every possible program input is correct.",
+        "Replace all unit tests with a single build.",
+        "Measure the speed of the compiler only."
+      ],
+      "source": "https://doc.rust-lang.org/book/ch11-03-test-organization.html"
+    },
+    {
+      "id": "T76-V1-A10",
+      "track": "T76",
+      "form": "A",
+      "batch": 1,
+      "stage": "Orientation",
+      "competency": "Delivery and evaluation",
+      "prompt": "What does Cargo.lock record?",
+      "options": [
+        "The source code of every dependency in the repository.",
+        "The resolved dependency versions and sources for the package graph.",
+        "All environment variables used in production.",
+        "Only the names of direct dependencies."
+      ],
+      "source": "https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html"
+    },
+    {
+      "id": "T76-V1-A11",
+      "track": "T76",
+      "form": "A",
+      "batch": 2,
+      "stage": "Foundations",
+      "competency": "Rust design and ownership",
+      "prompt": "A function only needs to inspect a String without retaining it. Which parameter is usually most flexible?",
+      "options": [
+        "String",
+        "&str",
+        "Box<String>",
+        "&mut String"
+      ],
+      "source": "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html"
+    },
+    {
+      "id": "T76-V1-A12",
+      "track": "T76",
+      "form": "A",
+      "batch": 2,
+      "stage": "Foundations",
+      "competency": "Rust design and ownership",
+      "prompt": "A parser can fail for several expected input errors. Which return type best exposes that failure to callers?",
+      "options": [
+        "Option<&'static str>",
+        "Value with an unconditional panic on errors",
+        "bool with no access to the parsed value",
+        "Result<Value, ParseError>"
+      ],
+      "source": "https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html"
+    },
+    {
+      "id": "T76-V1-A13",
+      "track": "T76",
+      "form": "A",
+      "batch": 2,
+      "stage": "Foundations",
+      "competency": "Async and concurrency",
+      "prompt": "An async function calls another async function but never awaits or otherwise polls the returned future. What generally happens?",
+      "options": [
+        "The returned future is not driven to completion.",
+        "The inner function always finishes before the next line.",
+        "A new OS thread automatically runs it.",
+        "The compiler converts the call into a blocking operation."
+      ],
+      "source": "https://doc.rust-lang.org/book/ch17-01-futures-and-syntax.html"
+    },
+    {
+      "id": "T76-V1-A14",
+      "track": "T76",
+      "form": "A",
+      "batch": 2,
+      "stage": "Foundations",
+      "competency": "Async and concurrency",
+      "prompt": "Several Tokio tasks need to update a small shared counter. Which is a reasonable design?",
+      "options": [
+        "Wrap the counter in Arc alone and mutate it freely.",
+        "Clone the counter into each task and expect one shared value.",
+        "Use an atomic counter with suitable ordering or a mutex.",
+        "Use Rc across tasks on a multithreaded executor."
+      ],
+      "source": "https://doc.rust-lang.org/book/ch16-03-shared-state.html"
+    },
+    {
+      "id": "T76-V1-A15",
+      "track": "T76",
+      "form": "A",
+      "batch": 2,
+      "stage": "Foundations",
+      "competency": "APIs and data",
+      "prompt": "A client repeats a GET after a lost response. What property should the server normally preserve?",
+      "options": [
+        "Every repeated GET creates a new resource.",
+        "Every response must contain identical bytes forever.",
+        "The request must use the original TCP connection.",
+        "Repeating the request has the same intended effect as one request."
+      ],
+      "source": "https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2"
+    },
+    {
+      "id": "T76-V1-A16",
+      "track": "T76",
+      "form": "A",
+      "batch": 2,
+      "stage": "Foundations",
+      "competency": "APIs and data",
+      "prompt": "A transaction debits one account and credits another. Why commit both together?",
+      "options": [
+        "To ensure no other transaction can ever read either account.",
+        "To avoid a committed debit without the matching credit if a step fails.",
+        "To eliminate the need for validation of the amounts.",
+        "To make all queries run in parallel."
+      ],
+      "source": "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+    },
+    {
+      "id": "T76-V1-A17",
+      "track": "T76",
+      "form": "A",
+      "batch": 2,
+      "stage": "Foundations",
+      "competency": "Reliability and performance",
+      "prompt": "A service reports average latency of 30 ms. Which additional measure helps reveal slow requests?",
+      "options": [
+        "Only the number of source files.",
+        "Only the mean CPU frequency.",
+        "A high percentile such as p99, with request counts.",
+        "The maximum database row size."
+      ],
+      "source": "https://opentelemetry.io/docs/concepts/signals/metrics/"
+    },
+    {
+      "id": "T76-V1-A18",
+      "track": "T76",
+      "form": "A",
+      "batch": 2,
+      "stage": "Foundations",
+      "competency": "Reliability and performance",
+      "prompt": "A task waits for an upstream HTTP service indefinitely. What should the caller add?",
+      "options": [
+        "A deadline or timeout appropriate to the request budget.",
+        "An unbounded retry loop with no delay.",
+        "A mutex held for the entire wait.",
+        "A larger logging buffer as the only control."
+      ],
+      "source": "https://tokio.rs/tokio/topics/select"
+    },
+    {
+      "id": "T76-V1-A19",
+      "track": "T76",
+      "form": "A",
+      "batch": 2,
+      "stage": "Foundations",
+      "competency": "Delivery and evaluation",
+      "prompt": "An integration test requires PostgreSQL. Which setup best supports repeatability?",
+      "options": [
+        "Use whichever shared production database is available.",
+        "Start an isolated database with known schema and fixtures, then clean it up.",
+        "Depend on rows left by a previous test run.",
+        "Disable assertions when the database is slow."
+      ],
+      "source": "https://doc.rust-lang.org/book/ch11-03-test-organization.html"
+    },
+    {
+      "id": "T76-V1-A20",
+      "track": "T76",
+      "form": "A",
+      "batch": 2,
+      "stage": "Foundations",
+      "competency": "Delivery and evaluation",
+      "prompt": "A CI build must use the checked-in dependency resolution. Which Cargo flag helps enforce it?",
+      "options": [
+        "--release",
+        "--all-features",
+        "--locked",
+        "--verbose"
+      ],
+      "source": "https://doc.rust-lang.org/cargo/commands/cargo-build.html"
+    },
+    {
+      "id": "T76-V1-A21",
+      "track": "T76",
+      "form": "A",
+      "batch": 3,
+      "stage": "Applied scenarios",
+      "competency": "Rust design and ownership",
+      "prompt": "A service stores user input beyond the request lifetime. Which design is usually simplest?",
+      "options": [
+        "Store an &str tied to the handler's stack frame.",
+        "Keep a raw pointer and rely on the request allocator's usual behavior.",
+        "Use a borrow from the request with a 'static annotation.",
+        "Move an owned String into the stored record."
+      ],
+      "source": "https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html"
+    },
+    {
+      "id": "T76-V1-A22",
+      "track": "T76",
+      "form": "A",
+      "batch": 3,
+      "stage": "Applied scenarios",
+      "competency": "Rust design and ownership",
+      "prompt": "A library exposes a public error enum and wants to add variants later without breaking exhaustive downstream matches. What can it use?",
+      "options": [
+        "Use a normal public enum and add a variant in a minor release.",
+        "Mark the enum #[non_exhaustive] and document handling unknown variants.",
+        "Publish a type alias to the enum and retain exhaustive matches.",
+        "Require callers to convert the enum to a string before matching."
+      ],
+      "source": "https://doc.rust-lang.org/reference/attributes/type_system.html#the-non_exhaustive-attribute"
+    },
+    {
+      "id": "T76-V1-A23",
+      "track": "T76",
+      "form": "A",
+      "batch": 3,
+      "stage": "Applied scenarios",
+      "competency": "Async and concurrency",
+      "prompt": "A Tokio request handler performs long blocking file processing. What is a reasonable way to protect async workers?",
+      "options": [
+        "Move it to spawn_local on the same executor thread.",
+        "Use a timeout around the blocking call on the worker.",
+        "Move the blocking work to spawn_blocking and bound concurrent submissions.",
+        "Yield once before performing the blocking call on the worker."
+      ],
+      "source": "https://docs.rs/tokio/latest/tokio/task/fn.spawn_blocking.html"
+    },
+    {
+      "id": "T76-V1-A24",
+      "track": "T76",
+      "form": "A",
+      "batch": 3,
+      "stage": "Applied scenarios",
+      "competency": "Async and concurrency",
+      "prompt": "A shared state guard is held across an await and other tasks stall. What should the developer examine first?",
+      "options": [
+        "Whether the guard can be released before awaiting by copying needed data.",
+        "Whether the lock can be replaced with an RwLock while keeping the same scope.",
+        "Whether the awaited operation can be given a longer timeout.",
+        "Whether moving the tasks to a single-thread runtime removes contention."
+      ],
+      "source": "https://tokio.rs/tokio/tutorial/shared-state"
+    },
+    {
+      "id": "T76-V1-A25",
+      "track": "T76",
+      "form": "A",
+      "batch": 3,
+      "stage": "Applied scenarios",
+      "competency": "APIs and data",
+      "prompt": "A payment POST writes a charge to the service's own ledger and may be retried after a response is lost. Which design best prevents duplicate ledger entries?",
+      "options": [
+        "Cache the last response in each server process for a short time.",
+        "Persist an idempotency key and result atomically with the charge, rejecting conflicting reuse.",
+        "Use a unique request timestamp generated separately for each retry.",
+        "Record the key after the charge in an unrelated best-effort write."
+      ],
+      "source": "https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2"
+    },
+    {
+      "id": "T76-V1-A26",
+      "track": "T76",
+      "form": "A",
+      "batch": 3,
+      "stage": "Applied scenarios",
+      "competency": "APIs and data",
+      "prompt": "Two concurrent requests both check that a username is free, then insert it. What reliably enforces uniqueness?",
+      "options": [
+        "Run the SELECT and INSERT in a Read Committed transaction without a constraint.",
+        "Perform the initial SELECT against a read replica.",
+        "Protect the check with a mutex in each application instance.",
+        "A database unique constraint with conflict handling."
+      ],
+      "source": "https://www.postgresql.org/docs/current/ddl-constraints.html"
+    },
+    {
+      "id": "T76-V1-A27",
+      "track": "T76",
+      "form": "A",
+      "batch": 3,
+      "stage": "Applied scenarios",
+      "competency": "Reliability and performance",
+      "prompt": "After a release, p99 latency rises while median latency stays flat. What is the most useful next step?",
+      "options": [
+        "Compare traces and resource metrics for slow requests against the prior release.",
+        "Compare only the average latency before and after the release.",
+        "Increase the global timeout and compare the number of successful requests.",
+        "Inspect CPU utilization alone to decide whether the release is responsible."
+      ],
+      "source": "https://opentelemetry.io/docs/concepts/signals/traces/"
+    },
+    {
+      "id": "T76-V1-A28",
+      "track": "T76",
+      "form": "A",
+      "batch": 3,
+      "stage": "Applied scenarios",
+      "competency": "Reliability and performance",
+      "prompt": "A downstream service slows down and queued requests consume memory. Which mitigation directly limits accumulation?",
+      "options": [
+        "Increase the worker count while retaining an unbounded queue.",
+        "Retry failed requests immediately from the same queue.",
+        "Bound the queue and reject or shed excess work within the request deadline.",
+        "Extend deadlines so queued requests have longer to finish."
+      ],
+      "source": "https://tokio.rs/tokio/tutorial/channels"
+    },
+    {
+      "id": "T76-V1-A29",
+      "track": "T76",
+      "form": "A",
+      "batch": 3,
+      "stage": "Applied scenarios",
+      "competency": "Delivery and evaluation",
+      "prompt": "A test passes alone but fails when run with the full suite. What should be checked first?",
+      "options": [
+        "Check whether optimization settings differ between test profiles.",
+        "Check whether the assertion compares values in an unspecified order only.",
+        "Shared mutable state, fixed ports and assumptions about test order.",
+        "Check whether the test binary is built with debug symbols."
+      ],
+      "source": "https://doc.rust-lang.org/book/ch11-02-running-tests.html"
+    },
+    {
+      "id": "T76-V1-A30",
+      "track": "T76",
+      "form": "A",
+      "batch": 3,
+      "stage": "Applied scenarios",
+      "competency": "Delivery and evaluation",
+      "prompt": "A container build works locally but CI resolves a different transitive dependency. What should be checked?",
+      "options": [
+        "Whether the lockfile is committed, copied into the build and enforced with --locked.",
+        "Check only that the direct dependency version ranges match Cargo.toml.",
+        "Pin the container base image but allow Cargo to update its lockfile.",
+        "Use --offline without preserving the dependency resolution."
+      ],
+      "source": "https://doc.rust-lang.org/cargo/commands/cargo-build.html"
+    },
+    {
+      "id": "T76-V1-A31",
+      "track": "T76",
+      "form": "A",
+      "batch": 4,
+      "stage": "Advanced judgment",
+      "competency": "Rust design and ownership",
+      "prompt": "A crate exposes a borrowed view into its internal buffer. A proposed method mutates and reallocates the buffer while that view is still used. What is the sound design?",
+      "options": [
+        "Require exclusive access for mutation so the borrow cannot remain live across it, or return owned data.",
+        "Return a view with a longer declared lifetime while permitting reallocation.",
+        "Reserve the current buffer capacity and permit arbitrary future growth.",
+        "Use interior mutability and allow existing shared views during reallocation."
+      ],
+      "source": "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html"
+    },
+    {
+      "id": "T76-V1-A32",
+      "track": "T76",
+      "form": "A",
+      "batch": 4,
+      "stage": "Advanced judgment",
+      "competency": "Rust design and ownership",
+      "prompt": "A team splits a service into domain and transport crates. Which boundary best keeps domain logic reusable?",
+      "options": [
+        "Expose framework request types in domain traits to standardize validation.",
+        "Keep validation only in HTTP handlers and pass unchecked values to the domain.",
+        "Keep domain types and rules independent of HTTP types, and translate at the transport boundary.",
+        "Share transport DTOs as domain entities so future changes propagate automatically."
+      ],
+      "source": "https://doc.rust-lang.org/book/ch07-00-managing-growing-projects-with-packages-crates-and-modules.html"
+    },
+    {
+      "id": "T76-V1-A33",
+      "track": "T76",
+      "form": "A",
+      "batch": 4,
+      "stage": "Advanced judgment",
+      "competency": "Async and concurrency",
+      "prompt": "A Tokio task is canceled while awaiting a remote write. What can the caller safely conclude?",
+      "options": [
+        "The remote write was canceled before it could commit.",
+        "The local wait stopped, but the remote side may already have committed the write.",
+        "The server will roll back once the client drops the future.",
+        "A retry is safe because the original task no longer exists."
+      ],
+      "source": "https://tokio.rs/tokio/tutorial/select"
+    },
+    {
+      "id": "T76-V1-A34",
+      "track": "T76",
+      "form": "A",
+      "batch": 4,
+      "stage": "Advanced judgment",
+      "competency": "Async and concurrency",
+      "prompt": "A service has a shared cache and many requests miss the same key. Which design reduces duplicate expensive loads while allowing other keys to proceed?",
+      "options": [
+        "Use one async mutex for the entire cache and hold it through each fetch.",
+        "Allow every miss to fetch independently, then keep the first result.",
+        "Lock only the cache insertion and use a global retry limit.",
+        "Coordinate in-flight loads per key and avoid holding a global lock during the load."
+      ],
+      "source": "https://tokio.rs/tokio/tutorial/shared-state"
+    },
+    {
+      "id": "T76-V1-A35",
+      "track": "T76",
+      "form": "A",
+      "batch": 4,
+      "stage": "Advanced judgment",
+      "competency": "APIs and data",
+      "prompt": "A PostgreSQL transaction reads a quota then inserts a usage record. Concurrent transactions can both pass the check. Which approach can enforce the limit?",
+      "options": [
+        "Use a Read Committed transaction around the existing read and insert.",
+        "Use Repeatable Read around the existing read and insert without locking the quota row.",
+        "Use an atomic conditional update on the quota row, or suitable serializable transactions with retries.",
+        "Read from a replica and write to the primary in the same request."
+      ],
+      "source": "https://www.postgresql.org/docs/current/transaction-iso.html"
+    },
+    {
+      "id": "T76-V1-A36",
+      "track": "T76",
+      "form": "A",
+      "batch": 4,
+      "stage": "Advanced judgment",
+      "competency": "APIs and data",
+      "prompt": "An API changes a required field's meaning while old clients remain deployed. Which rollout best preserves compatibility?",
+      "options": [
+        "Introduce a compatible representation, support old and new clients during migration, then retire the old form.",
+        "Change the field in place once the new server version is deployed.",
+        "Require clients to interpret the field using the server's release date.",
+        "Return both meanings in the same field and let clients infer which applies."
+      ],
+      "source": "https://www.rfc-editor.org/rfc/rfc9110.html"
+    },
+    {
+      "id": "T76-V1-A37",
+      "track": "T76",
+      "form": "A",
+      "batch": 4,
+      "stage": "Advanced judgment",
+      "competency": "Reliability and performance",
+      "prompt": "A service's p99 rises during bursts while CPU utilization remains low. Which evidence best distinguishes pool saturation from slow query execution?",
+      "options": [
+        "Measure only total database time per request, including pool acquisition.",
+        "Compare CPU utilization with the number of deployed service instances.",
+        "Measure only the number of connections configured in the pool.",
+        "Measure connection-pool wait time separately from database query duration and correlate traces."
+      ],
+      "source": "https://opentelemetry.io/docs/concepts/signals/traces/"
+    },
+    {
+      "id": "T76-V1-A38",
+      "track": "T76",
+      "form": "A",
+      "batch": 4,
+      "stage": "Advanced judgment",
+      "competency": "Reliability and performance",
+      "prompt": "A dependency fails briefly and synchronized retries amplify the outage. Which retry policy is most appropriate for retry-safe operations?",
+      "options": [
+        "Use fixed-delay retries with an unlimited attempt count.",
+        "Use bounded retries with exponential backoff and jitter within a shared deadline.",
+        "Retry each failure immediately on another worker.",
+        "Apply exponential backoff without a deadline or jitter."
+      ],
+      "source": "https://sre.google/sre-book/handling-overload/"
+    },
+    {
+      "id": "T76-V1-A39",
+      "track": "T76",
+      "form": "A",
+      "batch": 4,
+      "stage": "Advanced judgment",
+      "competency": "Delivery and evaluation",
+      "prompt": "Two CI tests each create a database using the same fixed name and run concurrently. What is the most robust correction?",
+      "options": [
+        "Serialize tests while keeping the same fixed database name across CI jobs.",
+        "Increase connection timeouts and leave test cleanup unchanged.",
+        "Share one database and truncate it at the beginning of each test.",
+        "Give each test run an isolated database or schema and ensure cleanup on failure."
+      ],
+      "source": "https://doc.rust-lang.org/book/ch11-02-running-tests.html"
+    },
+    {
+      "id": "T76-V1-A40",
+      "track": "T76",
+      "form": "A",
+      "batch": 4,
+      "stage": "Advanced judgment",
+      "competency": "Delivery and evaluation",
+      "prompt": "A candidate Rust solution passes all supplied tests but may violate the requirement that retries never duplicate a ledger entry. How should the evaluator assess it?",
+      "options": [
+        "Accept it because all existing tests pass.",
+        "Reject it solely because its code differs from the reference.",
+        "Add a reproducible concurrent retry test and check the implementation against the stated invariant.",
+        "Run the same happy-path test repeatedly and treat a pass as proof."
+      ],
+      "source": "https://doc.rust-lang.org/book/ch11-03-test-organization.html"
+    }
+  ]
+}

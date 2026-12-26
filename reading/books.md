@@ -10,7 +10,7 @@ This is a sourced starter shelf, not a chapter-by-chapter reading plan. Each tit
 | B004 | Structure and Interpretation of Computer Programs, Abelson and Sussman, with Sussman | T03 | Recommended | Unread | [Comparison edition](https://sicp.sourceacademy.org/) |
 | B005 | Practical Foundations for Programming Languages, Harper, 2nd ed. | T03 | Core | Unread | [Author's site](https://www.cs.cmu.edu/~rwh/pfpl.html) |
 | B006 | Database System Concepts, Silberschatz, Korth and Sudarshan, 7th ed. | T04 | Recommended | Unread | [Book site](https://www.db-book.com/) |
-| B007 | Designing Data-Intensive Applications, Kleppmann | T04 | Recommended | Unread | [O'Reilly](https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/) |
+| B007 | Designing Data-Intensive Applications, Kleppmann | T04, T76 | Recommended | Unread | [O'Reilly](https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/) |
 | B008 | Probabilistic Machine Learning: An Introduction, Murphy | T05 | Core | Unread | [Author's book series](https://probml.github.io/pml-book/) |
 | B009 | Probabilistic Machine Learning: Advanced Topics, Murphy | T05 | Reference | Unread | [Author's book series](https://probml.github.io/pml-book/) |
 | B010 | Deep Learning, Goodfellow, Bengio and Courville | T05 | Recommended | Unread | [Book site](https://www.deeplearningbook.org/) |
@@ -39,8 +39,8 @@ This is a sourced starter shelf, not a chapter-by-chapter reading plan. Each tit
 | B033 | Categories for Types, Roy L. Crole | T15 | Reference | Unread | [Cambridge University Press](https://www.cambridge.org/core/books/categories-for-types/258841251C62FED1DACD20884E59E61C) |
 | B034 | Programming in Haskell, Graham Hutton, 2nd ed. | T16 | Core | Unread | [Cambridge University Press](https://www.cambridge.org/highereducation/books/programming-in-haskell/8FED82E807EF12D390DE0D16FDE217E4) |
 | B035 | Haskell Programming from First Principles, Christopher Allen and Julie Moronuki | T16 | Recommended | Unread | [Book site](https://haskellbook.com/) |
-| B036 | The Rust Programming Language, Steve Klabnik and Carol Nichols | T17 | Core | Unread | [Rust project](https://doc.rust-lang.org/book/) |
-| B037 | Rust for Rustaceans, Jon Gjengset | T17 | Recommended | Unread | [No Starch Press](https://nostarch.com/rust-rustaceans) |
+| B036 | The Rust Programming Language, Steve Klabnik and Carol Nichols | T17, T76 | Core | Unread | [Rust project](https://doc.rust-lang.org/book/) |
+| B037 | Rust for Rustaceans, Jon Gjengset | T17, T76 | Recommended | Unread | [No Starch Press](https://nostarch.com/rust-rustaceans) |
 | B038 | University Physics Volume 1, OpenStax | T19–T29 | Core | Unread | [OpenStax](https://openstax.org/details/books/university-physics-volume-1) |
 | B039 | University Physics Volume 2, OpenStax | T30–T39 | Core | Unread | [OpenStax](https://openstax.org/details/books/university-physics-volume-2) |
 | B040 | University Physics Volume 3, OpenStax | T40–T48 | Core | Unread | [OpenStax](https://openstax.org/details/books/university-physics-volume-3) |

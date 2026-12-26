@@ -15,7 +15,8 @@ An independent study catalog for computing, physics, and genetics, with room for
 - [Course pathways](docs/course-pathways.md) — sequence by track with official syllabi.
 - [Proficiency milestones](docs/proficiency-milestones.md) — knowledge and performance targets for every track and grade.
 - [Grading model](docs/grading-model.md) — separate 100-point competency scores.
-- [Tracks](docs/tracks.md) — seventy-five scored tracks, expandable with new specializations.
+- [Tracks](docs/tracks.md) — seventy-six scored tracks, expandable with new specializations.
+- [Role-focused tracks](docs/role-tracks.md) — combine domains around specific work.
 - [Competency map](docs/competency-map.md) — the separate skills to assess.
 - [Assessment screens](assessments/README.md) — optional rounds of up to 10 questions.
 - [Assessment session protocol](docs/assessment-sessions.md) — scoring and private records.

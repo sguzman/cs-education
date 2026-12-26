@@ -79,6 +79,7 @@ Browse by track. Links include open textbooks, course notes, documentation and p
 | [T73 WebAssembly](#t73-webassembly) | B065 |
 | [T74 Physics simulation](#t74-physics-simulation) | B066 |
 | [T75 Computational geometry](#t75-computational-geometry) | B066, B067 |
+| [T76 Rust backend architecture](#t76-rust-backend-architecture) | B036, B037, B007 |
 
 ## T01 Theory and algorithms
 
@@ -662,3 +663,16 @@ Browse by track. Links include open textbooks, course notes, documentation and p
 - [Reference material](https://doi.org/10.1007/978-3-540-77974-2)
 - [Real-Time Collision Detection, Christer Ericson](https://shop.elsevier.com/books/real-time-collision-detection/ericson/978-1-55860-732-3) · B066, book or publisher page
 
+
+## T76 Rust backend architecture
+
+[Track notes](../docs/T76-rust-backend-architecture.md)
+
+- [The Rust Programming Language](https://doc.rust-lang.org/book/) · B036
+- [Rust for Rustaceans](https://nostarch.com/rust-rustaceans) · B037, publisher page
+- [Designing Data-Intensive Applications](https://dataintensive.net/) · B007, book information
+- [Tokio tutorial](https://tokio.rs/tokio/tutorial) · async programming
+- [Axum documentation](https://docs.rs/axum/latest/axum/) · HTTP service examples
+- [PostgreSQL transactions](https://www.postgresql.org/docs/current/tutorial-transactions.html) · transaction fundamentals
+- [OpenTelemetry documentation](https://opentelemetry.io/docs/) · instrumentation
+- [Docker build guide](https://docs.docker.com/build/) · reproducible build inputs

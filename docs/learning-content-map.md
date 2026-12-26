@@ -95,3 +95,6 @@ External readings are optional extensions and source attribution. Never substitu
 | T73 WebAssembly | [Outline](../learning/T73-outline.md) |
 | T74 Physics simulation | [Outline](../learning/T74-outline.md) |
 | T75 Computational geometry | [Outline](../learning/T75-outline.md) |
+| T76 Rust backend architecture | [Outline](../learning/T76-outline.md) |
+
+[T76 Rust backend architecture](../learning/T76-outline.md) adds a role-focused sequence across five competencies.

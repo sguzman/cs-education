@@ -79,9 +79,13 @@ These are scored specializations, not a closed list. The first eight cover broad
 | [T73 WebAssembly](T73-webassembly.md) | Core instructions and validation | [C82](../campaigns/C82-webassembly.md) |
 | [T74 Physics simulation](T74-physics-simulation.md) | Numerical integration | [C83](../campaigns/C83-physics-simulation.md) |
 | [T75 Computational geometry](T75-computational-geometry.md) | Geometric predicates | [C84](../campaigns/C84-computational-geometry.md) |
+| [T76 Rust backend architecture](T76-rust-backend-architecture.md) | Role-focused backend design and delivery | [C85](../campaigns/C85-rust-backend-architecture.md) |
 
 ## Adding a track
 
 Create a new track when an area becomes a sustained interest. Give it a distinct score, competencies, prerequisite path, course sources, books, milestones and a bounded research campaign. Connect it to related tracks without merging scores. Possible future specializations include natural language processing, computer vision and robotics if you want them separated further. Physics and genetics now have dedicated tracks. Mathematics remains open for expansion.
 
 Course examples and references are collected in [course pathways](course-pathways.md). Competencies are listed in the [competency map](competency-map.md). Score interpretation is in the [grading model](grading-model.md).
+## Role-focused tracks
+
+[T76 Rust backend architecture](T76-rust-backend-architecture.md) combines existing domains for a specific kind of work and has its own score. See [role-focused track design](role-tracks.md) for adding more.

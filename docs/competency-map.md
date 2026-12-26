@@ -79,6 +79,7 @@ This map defines the domains whose scores are kept separate. The initial broad a
 | T73 WebAssembly | Core instructions and validation; Linear memory and types; Compilation and tooling; Embedding and components; Runtime performance and security |
 | T74 Physics simulation | Numerical integration; Rigid body dynamics; Collision detection; Constraints and contacts; Deformable and fluid models |
 | T75 Computational geometry | Geometric predicates; Convex hulls; Spatial data structures; Triangulations and subdivisions; Voronoi diagrams and applications |
+| T76 Rust backend architecture | Rust design and ownership; Async and concurrency; APIs and data; Reliability and performance; Delivery and evaluation |
 
 ## Coverage rules
 
@@ -87,3 +88,6 @@ Keep a score for each competency. Never fill missing scores with a track average
 ## Map status
 
 Seventy-five scored tracks are defined, including Haskell, Rust and Nix. HCI research and human factors (T07) is separated from practical UX/UI design (T14). Ethics and technology (T13) has its own case-based competencies and score. The AI subtracks are distinct so one broad AI score cannot hide differences between machine learning, LLMs, reasoning/planning and reinforcement learning. Competency lists are initial proposals and can be refined. No individual competency has been assessed yet.
+## Role-focused competencies
+
+[T76 Rust backend architecture](T76-rust-backend-architecture.md) has five independent competencies covering Rust design, concurrency, APIs and data, reliability, and delivery. Its score is separate from the underlying domain scores. See the [grade criteria](proficiency/T76-rust-backend-architecture.md).

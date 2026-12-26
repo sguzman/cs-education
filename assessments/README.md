@@ -54,3 +54,7 @@ Recognition screens sample vocabulary and concept identification. They do not es
 ## LLVM working-knowledge baseline
 
 [T72 LLVM](llvm.md) uses a progressive 40-question baseline in four batches of ten. The earlier v1 screens are archived and withdrawn. A fresh follow-up form remains to be developed.
+
+## Rust backend architecture
+
+[T76 baseline](rust-backend-architecture.md) is an independent 40-question role-focused assessment in four batches of ten. Start only on request. The bank and key are separate public files. No personal answers are included.
