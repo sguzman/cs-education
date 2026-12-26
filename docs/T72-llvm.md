@@ -31,4 +31,4 @@ Book references B068. See the [book catalog](../reading/books.md).
 
 ## Assessment
 
-[LLVM working-knowledge assessment](../assessments/llvm.md) provides an optional baseline and a fresh follow-up form. Each form is split into two batches of ten. Results remain provisional until sufficient evidence is collected.
+[LLVM working-knowledge assessment](../assessments/llvm.md) provides an optional progressive baseline of four batches of ten. A fresh follow-up form is planned. Results remain provisional until sufficient evidence is collected.

@@ -1,42 +1,36 @@
-# LLVM working-knowledge assessment
+# LLVM working-knowledge baseline
 
 ## Purpose
 
-Measure a starting point before studying the [LLVM textbook](../learning/T72-llvm/README.md), then compare performance on fresh questions after study. This is a low-stakes screening assessment. It samples recognition and reasoning about short examples. It cannot establish implementation or research competence on its own.
+The baseline samples starting knowledge before reading the [LLVM textbook](../learning/T72-llvm/README.md). It follows the five [T72 competencies](../docs/proficiency/T66-T75.md#t72-llvm). It is a screening assessment, not a certification of independent implementation or research ability.
 
-The five competencies follow the [T72 milestones](../docs/proficiency/T66-T75.md#t72-llvm).
+## Progression
 
-| Competency | Form A | Form B |
-| --- | ---: | ---: |
-| LLVM IR and SSA | 4 | 4 |
-| Frontend construction | 4 | 4 |
-| Optimization passes | 4 | 4 |
-| Code generation and targets | 4 | 4 |
-| Testing and debugging | 4 | 4 |
-| Total | 20 | 20 |
+The baseline has **40 questions in four batches of ten**. Each batch includes two questions for each competency. The sequence moves from broad orientation to reading small examples, applying concepts and finally reasoning about more demanding cases. Difficulty increases by design, although individual familiarity varies.
 
-## Taking a form
+| Batch | Questions | Intended level |
+| --- | --- | --- |
+| 1 | 1–10 | Orientation to compilers, LLVM and testing. Plain-language concepts without tool syntax. |
+| 2 | 11–20 | Reading small IR and frontend examples, basic transformations, assembly and checks. |
+| 3 | 21–30 | Applying concepts to short situations involving control flow, memory, target code and tests. |
+| 4 | 31–40 | More demanding reasoning about semantic promises, analysis validity, target layout and diagnosis. |
 
-Each form has two batches of ten. Each batch contains two questions per competency. Batch 1 emphasizes foundations and batch 2 uses short applications. You can stop after either batch, skip an item or answer “I don't know.” Start only when you explicitly choose to take the quiz.
+Each batch stays at its stated level as far as practical. You may stop after any batch or skip a question. Later batches are optional. The final batch contains advanced material and is not a prerequisite for beginning the textbook.
 
-Form A is the initial baseline. Form B uses fresh questions on similar objectives after study. Record the study interval and whether notes or references were used. The forms were reviewed for coverage and intended difficulty, but their difficulty has not been statistically equated.
+## Taking the baseline
 
-In chat, present only the question and its four options. Use a selectable interface when available and confirm that submitted selections actually reach the conversation. If the interface cannot send answers back, explain the limitation and offer a copyable answer form with a copy button if supported. Use the fallback only with the learner's agreement. Never invent a submission or score.
+Use the selectable multiple-choice HUD with four options per question and an “I don't know” choice. The HUD prepares a text record for copying into chat when direct submission is unavailable. Grade only answers actually received. Present one batch at a time and state the total and remaining batches each time. Do not show answers before submission. Obtain consent before starting a replacement attempt.
 
-## Scoring
+## Scoring and interpretation
 
-Correct answers earn one point. Incorrect and explicit “I don't know” answers earn zero. Skipped or missing responses remain unassessed. Report correct out of attempted and coverage out of available for each competency and the form. If nothing was answered, report not assessed. Exclude ambiguous items and record the reason and any revised totals.
+Correct answers earn one point. Incorrect and explicit “I don't know” answers earn zero. Skips and missing answers remain unassessed. Report correct out of attempted, coverage and the batch level. Each competency has eight items across the full baseline. Report its raw results separately, with coverage. Do not infer a stable proficiency grade from this small screen.
 
-For a complete form, each answer changes the overall percentage by five points. Within a competency, each of four answers changes its percentage by 25 points. These are screening results. Do not convert four answers into a stable competency grade or infer a degree level.
+The [grading model](../docs/grading-model.md) defines the evidence needed for a reportable competency grade. The baseline is useful for choosing reading priorities. Keep results private and record the bank version, date, conditions and item IDs.
 
-The [grading model](../docs/grading-model.md) defines the later evidence weights and grade bands. Stable competency scoring requires at least 20 reviewed questions across sessions, along with the applicable delayed, transfer and applied evidence for a final grade. A high screen score alone cannot satisfy the B or A working-knowledge milestones.
+## Follow-up
 
-## Comparing attempts
+A fresh, level-matched form is needed for a fair post-study comparison. The previous v1 forms are withdrawn from current use because their progression was inadequate. They remain archived in [the old bank](banks/llvm-v1.json) and [old key](keys/llvm-v1.json). A new parallel follow-up form has yet to be written and reviewed. Do not compare v1 scores with this baseline.
 
-After Form A, explain missed questions and identify topics to read. After study, use Form B without exposing its key in advance. Compare matched competency totals and overall accuracy alongside coverage, dates, conditions and elapsed time. Treat differences as descriptive because the samples are small and the forms may differ in difficulty. Keep both attempts and any item corrections.
+## Materials
 
-## Files and records
-
-The [question bank](banks/llvm.json) and [answer key](keys/llvm.json) are separate files. Both are public in this repository. Avoid opening the key before an attempt. Keep personal results in private storage using the [record template](record-template.json) and [session protocol](../docs/assessment-sessions.md). No attempt or grade is recorded here.
-
-Run `python3 scripts/check-llvm-assessment.py` to check the bank's structure, coverage and key alignment. This check does not validate question difficulty or semantic correctness.
+The [current bank](banks/llvm.json) and [key](keys/llvm.json) are separate public files. Avoid opening the key before attempting the baseline. Use `python3 scripts/check-llvm-assessment.py` to check structure and coverage. This does not establish psychometric calibration.

@@ -1,165 +1,165 @@
 {
-  "version": "llvm-screen-v1.0",
+  "version": "llvm-screen-v2.0",
   "answers": {
-    "T72-A01": {
-      "answer": "D",
-      "explanation": "A phi selects its incoming value according to the predecessor edge actually taken."
+    "T72-V2-A01": {
+      "answer": "A",
+      "explanation": "LLVM provides reusable compiler infrastructure."
     },
-    "T72-A02": {
+    "T72-V2-A02": {
+      "answer": "D",
+      "explanation": "An IR expresses a program in a form suitable for analysis and transformation."
+    },
+    "T72-V2-A03": {
       "answer": "C",
-      "explanation": "GEP computes an address. A separate load or store accesses memory."
+      "explanation": "A lexer groups characters into tokens such as names and operators."
     },
-    "T72-A03": {
-      "answer": "D",
-      "explanation": "A lexer turns source characters into tokens for the parser."
-    },
-    "T72-A04": {
+    "T72-V2-A04": {
       "answer": "B",
+      "explanation": "A parser builds a syntactic structure from tokens."
+    },
+    "T72-V2-A05": {
+      "answer": "B",
+      "explanation": "A pass performs a particular analysis or transformation."
+    },
+    "T72-V2-A06": {
+      "answer": "A",
+      "explanation": "Optimizations must respect the semantics of the original program."
+    },
+    "T72-V2-A07": {
+      "answer": "D",
+      "explanation": "Code generation depends on the target instruction set and platform."
+    },
+    "T72-V2-A08": {
+      "answer": "C",
+      "explanation": "Machine code is the processor's executable instruction encoding."
+    },
+    "T72-V2-A09": {
+      "answer": "C",
+      "explanation": "Regression tests protect specific expected behavior."
+    },
+    "T72-V2-A10": {
+      "answer": "B",
+      "explanation": "A failing test can demonstrate incorrect behavior on the tested input; it does not establish the scope of the bug."
+    },
+    "T72-V2-A11": {
+      "answer": "A",
+      "explanation": "An argument is an SSA value available in the function."
+    },
+    "T72-V2-A12": {
+      "answer": "D",
+      "explanation": "A basic block ends with a terminator such as a branch or return."
+    },
+    "T72-V2-A13": {
+      "answer": "D",
+      "explanation": "The tokens follow the source order."
+    },
+    "T72-V2-A14": {
+      "answer": "C",
       "explanation": "Multiplication binds more tightly than addition."
     },
-    "T72-A05": {
-      "answer": "A",
-      "explanation": "Constant folding evaluates an operation on known constants."
+    "T72-V2-A15": {
+      "answer": "B",
+      "explanation": "Adding zero leaves the i32 bit pattern unchanged."
     },
-    "T72-A06": {
+    "T72-V2-A16": {
+      "answer": "A",
+      "explanation": "The compiler can evaluate the constant multiplication."
+    },
+    "T72-V2-A17": {
+      "answer": "A",
+      "explanation": "Assembly is a textual representation of target instructions."
+    },
+    "T72-V2-A18": {
       "answer": "D",
-      "explanation": "PreservedAnalyses communicates which cached results remain valid."
+      "explanation": "Instruction sets differ in which operations and addressing forms they support."
     },
-    "T72-A07": {
+    "T72-V2-A19": {
+      "answer": "C",
+      "explanation": "The verifier checks invariants such as types and dominance."
+    },
+    "T72-V2-A20": {
       "answer": "B",
-      "explanation": "Data layout specifies target memory representation properties."
+      "explanation": "A focused check matches the property in the correct output region."
     },
-    "T72-A08": {
+    "T72-V2-A21": {
+      "answer": "B",
+      "explanation": "A phi selects the value associated with the predecessor edge taken."
+    },
+    "T72-V2-A22": {
+      "answer": "A",
+      "explanation": "GEP computes an address and load reads from it."
+    },
+    "T72-V2-A23": {
       "answer": "D",
-      "explanation": "Many target ISAs use separate load and arithmetic instructions."
+      "explanation": "Name resolution connects identifier uses to declarations."
     },
-    "T72-A09": {
+    "T72-V2-A24": {
+      "answer": "C",
+      "explanation": "The right operand's side effect must occur only when the left operand is true."
+    },
+    "T72-V2-A25": {
+      "answer": "C",
+      "explanation": "The addition by zero leaves the value unchanged."
+    },
+    "T72-V2-A26": {
       "answer": "B",
-      "explanation": "The verifier checks well-formedness, including SSA and type constraints."
+      "explanation": "Constant propagation supplies the known operand, allowing the addition to fold to 7."
     },
-    "T72-A10": {
-      "answer": "C",
-      "explanation": "CHECK-NOT is scoped by surrounding matches, with boundary behavior defined by FileCheck."
+    "T72-V2-A27": {
+      "answer": "A",
+      "explanation": "A four-byte element stride can fit the scaled-index addressing mode."
     },
-    "T72-A11": {
-      "answer": "C",
-      "explanation": "A normal SSA use must be dominated by its definition. A phi can select values defined on incoming paths."
-    },
-    "T72-A12": {
+    "T72-V2-A28": {
       "answer": "D",
-      "explanation": "Unflagged integer addition wraps modulo 256."
+      "explanation": "The register can retain the value across the call when the ABI is respected."
     },
-    "T72-A13": {
-      "answer": "B",
-      "explanation": "Name resolution checks that uses refer to declared bindings."
-    },
-    "T72-A14": {
-      "answer": "A",
-      "explanation": "Control flow can prevent evaluation of the right operand when the left is false."
-    },
-    "T72-A15": {
-      "answer": "B",
-      "explanation": "A potentially aliasing write can change the value read by the second load."
-    },
-    "T72-A16": {
-      "answer": "C",
-      "explanation": "Moving an operation can execute it on paths where it was previously absent."
-    },
-    "T72-A17": {
-      "answer": "A",
-      "explanation": "A callee-saved register can hold a value across the call, with required saves and restores."
-    },
-    "T72-A18": {
-      "answer": "A",
-      "explanation": "A four-byte element stride can fit a scaled-index addressing mode."
-    },
-    "T72-A19": {
-      "answer": "C",
-      "explanation": "Structural verification does not prove semantic preservation."
-    },
-    "T72-A20": {
-      "answer": "A",
-      "explanation": "An interestingness test should preserve the failure being investigated."
-    },
-    "T72-B01": {
-      "answer": "B",
-      "explanation": "The incoming block determines the selected value."
-    },
-    "T72-B02": {
-      "answer": "B",
-      "explanation": "GEP scales the index by the allocation size of the indexed type."
-    },
-    "T72-B03": {
+    "T72-V2-A29": {
       "answer": "D",
-      "explanation": "Lexing identifies tokens before parsing their syntactic structure."
+      "explanation": "A normal SSA use must be dominated by its definition."
     },
-    "T72-B04": {
-      "answer": "D",
-      "explanation": "An nsw flag can produce poison. A required observable overflow response needs appropriate lowering."
-    },
-    "T72-B05": {
+    "T72-V2-A30": {
       "answer": "C",
-      "explanation": "The addition by zero can be removed under the applicable LLVM value semantics."
+      "explanation": "A nonmatching addition tests the boundary of the rewrite."
     },
-    "T72-B06": {
-      "answer": "C",
-      "explanation": "An unchanged CFG can preserve dominance, while other analyses may depend on instruction contents."
-    },
-    "T72-B07": {
-      "answer": "D",
-      "explanation": "Instruction selection maps operations to the chosen target's capabilities."
-    },
-    "T72-B08": {
-      "answer": "C",
-      "explanation": "Spilling uses memory to hold values that cannot remain in suitable registers."
-    },
-    "T72-B09": {
+    "T72-V2-A31": {
       "answer": "B",
-      "explanation": "The nonzero case helps detect an overbroad rewrite."
+      "explanation": "Signed i8 overflow occurs at 127 + 1, producing poison with nsw."
     },
-    "T72-B10": {
+    "T72-V2-A32": {
       "answer": "A",
-      "explanation": "llvm-reduce treats a zero exit status as interesting."
+      "explanation": "Hoisting can introduce invalid memory access or change observed memory."
     },
-    "T72-B11": {
+    "T72-V2-A33": {
       "answer": "A",
-      "explanation": "Signed overflow violates nsw and produces poison."
+      "explanation": "nsw produces poison on signed overflow and does not itself implement a required exception."
     },
-    "T72-B12": {
+    "T72-V2-A34": {
       "answer": "D",
-      "explanation": "A phi expresses the path-dependent value at the merge."
+      "explanation": "A phi names the actual predecessor block of its own block, which can differ from the start of a nested expression."
     },
-    "T72-B13": {
+    "T72-V2-A35": {
+      "answer": "C",
+      "explanation": "A possibly aliasing store can change the memory being read."
+    },
+    "T72-V2-A36": {
+      "answer": "B",
+      "explanation": "A CFG change can invalidate dominance information."
+    },
+    "T72-V2-A37": {
+      "answer": "B",
+      "explanation": "A clobbered register cannot safely hold a live value without preservation."
+    },
+    "T72-V2-A38": {
       "answer": "A",
-      "explanation": "A phi can select the value from the branch that executed."
+      "explanation": "Field offsets depend on the target's layout and alignment rules."
     },
-    "T72-B14": {
-      "answer": "A",
-      "explanation": "The operator requires a right operand, so parsing should diagnose the incomplete expression."
-    },
-    "T72-B15": {
+    "T72-V2-A39": {
       "answer": "D",
-      "explanation": "At 127 the original wraps and the flagged addition produces poison."
+      "explanation": "A scoped negative check can detect the unwanted instruction."
     },
-    "T72-B16": {
+    "T72-V2-A40": {
       "answer": "C",
-      "explanation": "A zero-trip loop can make an unconditional preheader computation unnecessary, even when legal."
-    },
-    "T72-B17": {
-      "answer": "B",
-      "explanation": "Relocations describe fields that need to be resolved or adjusted during linking."
-    },
-    "T72-B18": {
-      "answer": "A",
-      "explanation": "Legalization can expand unsupported operations into supported sequences."
-    },
-    "T72-B19": {
-      "answer": "C",
-      "explanation": "A scoped CHECK-NOT can additionally guard against the unwanted instruction."
-    },
-    "T72-B20": {
-      "answer": "B",
-      "explanation": "A timeout provides no proof or counterexample."
+      "explanation": "Reduction must retain the failure being investigated."
     }
   }
 }
