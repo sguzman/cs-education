@@ -1,8 +1,8 @@
 # Tokio cancellation lab
 
-This small example accompanies [deadlines and cancellation](../../03-cancellation.md), [task scheduling](../../09-task-scheduling.md), and [cancellation and shutdown](../../11-cancellation-shutdown.md). Four tests distinguish dropping a directly owned future, dropping a spawned task's join handle, requesting abort and observing task termination, and signaling and joining a cooperative idle worker.
+This small example accompanies [deadlines and cancellation](../../03-cancellation.md), [task scheduling](../../09-task-scheduling.md), and [cancellation and shutdown](../../11-cancellation-shutdown.md). Five tests distinguish dropping a directly owned future, dropping a spawned task's join handle, requesting abort and observing task termination, signaling and joining a cooperative idle worker, and closing admission while draining a controlled in-flight job.
 
-The [source](src/lib.rs) uses `oneshot` signals to establish that a task actually started before it is detached or aborted. Deadlines bound the test's waits; the tests do not use a guessed sleep to establish task ordering. The final worker has no in-flight job to drain, so it is deliberately a minimal shutdown example.
+The [source](src/lib.rs) uses `oneshot` signals to establish that a task actually started before it is detached or aborted. Deadlines bound the test's waits; the tests do not use a guessed sleep to establish task ordering. The drain example closes its receiver, processes any already buffered jobs, and joins active tasks. A controlled signal holds one job in flight while the test observes admission close; it then releases that job and checks that shutdown completes. The caller is responsible for a real shutdown deadline and escalation, and the demo does not impose an active-task limit.
 
 ```sh
 cd learning/T76-rust-backend/examples/tokio-cancellation

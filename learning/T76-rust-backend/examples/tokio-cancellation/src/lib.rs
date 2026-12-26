@@ -25,6 +25,54 @@ pub async fn wait_for_shutdown(mut shutdown: tokio::sync::watch::Receiver<bool>)
     }
 }
 
+
+/// A controlled unit of work for the drain example. The test owns `release`;
+/// an actual application would await a real operation with its own policy.
+#[derive(Debug)]
+pub struct Job {
+    pub started: tokio::sync::oneshot::Sender<()>,
+    pub release: tokio::sync::oneshot::Receiver<()>,
+}
+
+/// Stop admission on shutdown, accept already buffered jobs, then join them.
+/// The caller owns any overall deadline and escalation policy. This example
+/// does not bound the number of active tasks beyond its controlled input.
+pub async fn drain_jobs(
+    mut jobs: tokio::sync::mpsc::Receiver<Job>,
+    mut shutdown: tokio::sync::oneshot::Receiver<()>,
+    draining: tokio::sync::oneshot::Sender<()>,
+) -> Result<usize, tokio::task::JoinError> {
+    let mut tasks = tokio::task::JoinSet::new();
+    loop {
+        tokio::select! {
+            _ = &mut shutdown => break,
+            job = jobs.recv() => match job {
+                Some(job) => {
+                    tasks.spawn(async move {
+                        let _ = job.started.send(());
+                        let _ = job.release.await;
+                    });
+                }
+                None => break,
+            }
+        }
+    }
+    jobs.close();
+    let _ = draining.send(());
+    while let Some(job) = jobs.recv().await {
+        tasks.spawn(async move {
+            let _ = job.started.send(());
+            let _ = job.release.await;
+        });
+    }
+    let mut completed = 0;
+    while let Some(result) = tasks.join_next().await {
+        result?;
+        completed += 1;
+    }
+    Ok(completed)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -96,4 +144,22 @@ mod tests {
         shutdown_tx.send(true).unwrap();
         timeout(DEADLINE, handle).await.unwrap().unwrap();
     }
+    #[tokio::test]
+    async fn shutdown_closes_admission_and_waits_for_in_flight_work() {
+        let (jobs_tx, jobs_rx) = tokio::sync::mpsc::channel(2);
+        let (shutdown_tx, shutdown_rx) = oneshot::channel();
+        let (draining_tx, draining_rx) = oneshot::channel();
+        let (started_tx, started_rx) = oneshot::channel();
+        let (release_tx, release_rx) = oneshot::channel();
+        let handle = tokio::spawn(drain_jobs(jobs_rx, shutdown_rx, draining_tx));
+        jobs_tx.send(Job { started: started_tx, release: release_rx }).await.unwrap();
+        timeout(DEADLINE, started_rx).await.unwrap().unwrap();
+        shutdown_tx.send(()).unwrap();
+        timeout(DEADLINE, draining_rx).await.unwrap().unwrap();
+        assert!(jobs_tx.is_closed());
+        assert!(!handle.is_finished(), "in-flight work must finish before the drain returns");
+        release_tx.send(()).unwrap();
+        assert_eq!(timeout(DEADLINE, handle).await.unwrap().unwrap().unwrap(), 1);
+    }
+
 }
