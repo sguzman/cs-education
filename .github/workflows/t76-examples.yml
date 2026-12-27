@@ -36,3 +36,5 @@ jobs:
           uname -sm
           nproc
           cargo run --release --locked --offline --bin measure
+      - name: Measure local HTTP-shaped fixture
+        run: cargo run --release --locked --offline --bin service_measure
