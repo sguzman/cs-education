@@ -26,6 +26,8 @@ This record describes the scope of the checks on the expanded Rust backend archi
 
 - [Study Catalog browser checks](https://github.com/sguzman/cs-education/actions/runs/52039551735) passed at commit `56ca1afa4a6b366ddbe4a568f5c124ed07719909`. Chromium checked recorded results, a cross-assessment timeline, a track trajectory, IDK scoring, import/export and mobile navigation. This is a smoke test, not a complete visual or accessibility review.
 
+- The [Pages deployment](https://github.com/sguzman/cs-education/actions/runs/52039918623) and [browser checks](https://github.com/sguzman/cs-education/actions/runs/52039918632) passed for commit `fb263354361b381130baf654baaf6c652f052662`. The site now uses content-based asset names to keep the application and its core module in sync. The published [progress page](https://sguzman.github.io/cs-education/progress/index.html?build=fb263354) displayed both recorded results and the timeline in a browser. The T76 record has no recorded date, so it remains listed outside the dated chart.
+
 ## Limitations and next checks
 
 - This workspace had no `rustc`; the lab and self-contained Rust fences were checked in GitHub Actions. Schematic examples intentionally omit surrounding application definitions. SQL teaching snippets and hypothetical protocols have not been independently executed unless explicitly covered by the PostgreSQL lab.
