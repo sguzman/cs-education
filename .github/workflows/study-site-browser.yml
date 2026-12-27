@@ -1,0 +1,33 @@
+name: Study Catalog browser checks
+
+on:
+  push:
+    paths:
+      - 'site/**'
+      - '.github/workflows/study-site-browser.yml'
+  pull_request:
+    paths:
+      - 'site/**'
+      - '.github/workflows/study-site-browser.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install -r site/requirements.txt playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Build and test the site in Chromium
+        run: |
+          python site/build.py
+          python site/tests/browser_smoke.py

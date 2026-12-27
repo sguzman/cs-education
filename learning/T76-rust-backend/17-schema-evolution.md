@@ -26,6 +26,20 @@ A staged approach might look like this:
 
 This sequence is a pattern, not a universally safe migration recipe. The exact SQL and lock levels depend on the database, version and schema. A foreign key validation may scan data; an index build's locking and transactional behavior depend on how it is performed. Check the primary documentation and rehearse against realistic data volumes.
 
+## Work through a mixed-version release
+
+Consider the customer ID migration with old code O and new code N. Suppose O writes only the name and N can read either field. The compatibility checks depend on how names map to customers and on the rules for ambiguous names.
+
+| Phase | Writers and readers | Condition before advancing |
+| --- | --- | --- |
+| Expanded schema | O continues using the name. N can tolerate a missing ID. | Existing requests work against the expanded schema. |
+| Compatible writes | N writes both fields. O may still write only names. | A defined mechanism captures or reconciles O's writes. Ambiguous names are recorded for review. |
+| Backfill | A bounded job fills IDs for eligible rows and records conflicts. | Recheck changes made during backfill and verify all required IDs. |
+| Switch | N reads IDs once all active writers maintain them. | Old readers and writers have retired, or a tested compatibility path remains. |
+| Contract | Remove the old field in a later release. | No supported rollback or external consumer still needs the field. |
+
+If O changes a name after a row has been backfilled, the existing ID can become inconsistent. A backfill that only selects null IDs will miss this case. A temporary synchronization mechanism must handle updates as well as inserts, or reconciliation must compare both representations against an authoritative mapping. If names are ambiguous, hold the affected rows for resolution before enforcing the new constraint.
+
 ## The hard part: keeping two representations consistent
 
 Dual-write logic introduces its own invariant: whenever a reservation changes, `customer_id` and `customer_name` must describe the same intended customer according to the chosen historical semantics. If one is written and the other is not, readers of different versions can disagree. Writing both fields in the same database transaction can protect a local atomic update, but it does not solve concurrent changes to customer identity, the meaning of a renamed customer, or writes made by old code that never sets the new field.

@@ -59,3 +59,15 @@ export function validateAnswers(bank, answers) {
 export function progressCount(bank, answers) {
   return bank.batches.flat().filter(q => Object.hasOwn(answers, q.id)).length;
 }
+
+
+// Preserve undated records separately instead of inventing a date for them.
+export function splitTimeline(entries) {
+  const dated = [], undated = [];
+  for (const entry of entries) {
+    if (entry.at && !Number.isNaN(Date.parse(entry.at))) dated.push(entry);
+    else undated.push(entry);
+  }
+  dated.sort((a,b) => Date.parse(a.at) - Date.parse(b.at));
+  return {dated, undated};
+}

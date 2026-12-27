@@ -32,6 +32,33 @@ Now inspect traces from slow requests and compare with fast ones. If the new cod
 
 Alternatively, a CPU profile might show repeated serialization on an executor worker. A profile is sampled evidence about where time was spent under a particular workload, not proof that every occurrence is a defect. Distinguish CPU time from waiting, and compare profiles over representative periods. If workers are blocked on synchronous I/O, a CPU flame graph alone can underrepresent the waiting time; runtime and system-level evidence may be needed.
 
+## Work through a release regression
+
+The following numbers are an illustrative incident, not measurements from the lab. Imagine three comparable windows of 10,000 eligible requests each. A service objective requires 99% to succeed within 500 ms.
+
+| Window | Within objective | Request p99 | Mean query time | Peak pool use |
+| --- | --- | --- | --- | --- |
+| Baseline | 9,960 of 10,000 | 90 ms | 28 ms | 8 of 20 |
+| Release | 9,720 of 10,000 | 580 ms | 30 ms | 20 of 20 |
+| Candidate | 9,950 of 10,000 | 98 ms | 29 ms | 9 of 20 |
+
+The release misses the objective by 180 requests. Query time changes little, while peak pool use reaches the limit. One hypothesis is that the new release holds connections longer. Another is that short bursts or another application increased demand on the same database. A third is that the client mix changed. The table alone cannot distinguish them.
+
+A representative synthetic trace illustrates the first hypothesis. Its stages are sequential, so these particular durations can be added.
+
+| Stage | Baseline trace | Release trace |
+| --- | --- | --- |
+| Admission | 5 ms | 6 ms |
+| Pool acquisition | 17 ms | 285 ms |
+| Query and commit | 28 ms | 30 ms |
+| Notification wait | 0 ms | 160 ms |
+| Response | 8 ms | 9 ms |
+| Total | 58 ms | 490 ms |
+
+The trace is one request, not a decomposition of p99. Inspect a population of connection-hold spans and compare arrival mix, database activity and scheduler metrics across the windows. Suppose code review shows the release retains the connection while waiting for a notification after commit. Moving the connection release before that wait is a plausible candidate if the notification no longer needs the connection. If notification must survive a crash, the design also needs the durable handoff described in chapter 21.
+
+The candidate window in this hypothetical example returns inside the objective. That supports the hypothesis only if workload and measurement boundaries were comparable. Check conflict and timeout rates, reservation and notification correctness, and database utilization before rollout. If those checks fail, pause the rollout and investigate the difference. The example does not claim that shortening a connection lifetime always improves latency.
+
 ## Contention and allocation tradeoffs
 
 A shared cache protected by one mutex can be fast at low load and serialize many requests under contention. Sharding, a read-write lock, immutable snapshots or per-key coordination may help depending on access patterns, but each changes complexity and semantics. Measure time waiting for the lock and critical-section duration; do not infer contention from the existence of a lock alone. Replacing it with atomics is appropriate only when the invariant can actually be expressed with those atomic operations and memory-ordering requirements.

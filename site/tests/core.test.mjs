@@ -37,3 +37,13 @@ test("bands use unrounded scores", () => {
   assert.equal(band(90),"A");
   assert.equal(band(0),"F");
 });
+
+
+test("timeline orders dated results and preserves undated records", async () => {
+  const {splitTimeline} = await import("../assets/core.mjs");
+  const a = {at:"2026-12-26", id:"a"}, b = {at:"2026-12-24T18:00:00Z", id:"b"};
+  const missing = {at:null, id:"missing"}, invalid = {at:"unknown", id:"invalid"};
+  assert.deepEqual(splitTimeline([a, missing, b, invalid]), {
+    dated:[b,a], undated:[missing,invalid]
+  });
+});

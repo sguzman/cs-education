@@ -1,4 +1,4 @@
-import {scoreAttempt, band, validateAnswers, progressCount} from "./core.mjs";
+import {scoreAttempt, band, validateAnswers, progressCount, splitTimeline} from "./core.mjs";
 
 const root = document.body.dataset.root;
 const $ = s => document.querySelector(s);
@@ -417,19 +417,26 @@ function trendChart(points) {
     svg.append(make("line",{x1:38,x2:505,y1:y,y2:y,class:"gridline"}),
       make("text",{x:31,y:y+4,"text-anchor":"end"},String(value)));
   }
-  const xy = points.map((p,i) => [points.length === 1 ? 270 : 38 + 467*i/(points.length-1),145-p.percent*1.2]);
+  const firstTime = Date.parse(points[0].at), lastTime = Date.parse(points.at(-1).at);
+  const xy = points.map(p => [
+    firstTime === lastTime ? 270 : 38 + 467 * (Date.parse(p.at) - firstTime) / (lastTime - firstTime),
+    145 - p.percent * 1.2
+  ]);
   if (xy.length > 1) svg.append(make("polyline",{points:xy.map(p => p.join(",")).join(" "),class:"trend-line"}));
   xy.forEach(([x,y],i) => {
     const dot=make("circle",{cx:x,cy:y,r:4,class:"trend-dot"});
     dot.append(make("title",{},date(points[i].at) + " · " + fmt(points[i].percent))); svg.append(dot);
   });
-  svg.append(make("text",{x:38,y:167},"Earlier"),make("text",{x:505,y:167,"text-anchor":"end"},"Later"));
+  if (firstTime !== lastTime) {
+    svg.append(make("text",{x:38,y:167},date(points[0].at)),
+      make("text",{x:505,y:167,"text-anchor":"end"},date(points.at(-1).at)));
+  } else svg.append(make("text",{x:270,y:167,"text-anchor":"middle"},date(points[0].at)));
   return svg;
 }
 
-function progressAnalysis(host, all, allKeys, reports) {
+function progressAnalysis(host, all, allKeys, reports, attempts = state.attempts) {
   const entries = reports.map(r => ({bankId:r.bankId, at:r.date, score:r.result, label:"Repository record", href:recordLink(r)}));
-  for (const a of state.attempts) {
+  for (const a of attempts) {
     if (a.status !== "graded" || all[a.bankId]?.version !== a.version) continue;
     entries.push({bankId:a.bankId, at:a.gradedAt || a.updatedAt || a.createdAt,
       score:scoreAttempt(all[a.bankId],allKeys[a.bankId],a.answers), label:"Browser attempt", href:attemptLink(a,all[a.bankId])});
@@ -439,6 +446,18 @@ function progressAnalysis(host, all, allKeys, reports) {
   for (const entry of entries) {
     if (!groups.has(entry.bankId)) groups.set(entry.bankId,[]);
     groups.get(entry.bankId).push(entry);
+  }
+  if (groups.size > 1) {
+    const timeline = panel("Assessment timeline");
+    timeline.append(el("p","muted","Results in date order across assessments. Scores from different assessments or versions are not directly comparable."));
+    const {dated, undated} = splitTimeline(entries);
+    for (const e of [...dated, ...undated]) {
+      const b = all[e.bankId], t = e.score.total, row = el("div","history-row");
+      row.append(anchor(e.href, date(e.at) + " · " + b.track + " · " + b.title + " · " + b.version + " →"),
+        el("span","muted",fmt(t.percent) + " · " + t.correct + "/" + t.scored + " correct"));
+      timeline.append(row);
+    }
+    host.append(timeline);
   }
   const p = panel("Assessment trajectory");
   p.append(el("p","muted","Compare results from the same assessment and version. Undated results remain listed but cannot be placed on a timeline. Scores are provisional screening evidence."));
@@ -450,13 +469,12 @@ function progressAnalysis(host, all, allKeys, reports) {
   const chart=el("div"); p.append(select,chart);
   function draw() {
     const results=groups.get(select.value);
-    const dated=results.filter(e => e.at && !Number.isNaN(Date.parse(e.at)))
-      .sort((a,b) => Date.parse(a.at)-Date.parse(b.at));
+    const {dated, undated} = splitTimeline(results);
     const points=dated.filter(e => e.score.total.percent !== null).map(e => ({at:e.at,percent:e.score.total.percent}));
     chart.replaceChildren();
     if (points.length) chart.append(trendChart(points));
     else chart.append(el("p","muted","No dated scored attempts to plot yet."));
-    for (const e of [...dated, ...results.filter(e => !e.at || Number.isNaN(Date.parse(e.at)))]) {
+    for (const e of [...dated, ...undated]) {
       const t=e.score.total, row=el("div","history-row");
       row.append(anchor(e.href, date(e.at) + " · " + e.label + " →"),
         el("span","muted",fmt(t.percent) + " · " + t.correct + "/" + t.scored + " correct"));
@@ -468,7 +486,7 @@ function progressAnalysis(host, all, allKeys, reports) {
 
 async function trackProgress() {
   const host = $("[data-track-progress]"); if (!host) return;
-  const all = await banks(), reports = await recorded();
+  const [all, reports, allKeys] = await Promise.all([banks(), recorded(), keys()]);
   const match = reports.filter(r => all[r.bankId]?.track === host.dataset.trackProgress);
   const local = state.attempts.filter(a => all[a.bankId]?.track === host.dataset.trackProgress && a.version === all[a.bankId]?.version && a.status === "graded");
   if (!match.length && !local.length) return;
@@ -476,6 +494,7 @@ async function trackProgress() {
   for (const r of match) p.append(anchor(recordLink(r),date(r.date) + " · " + fmt(r.result.total.percent) + " · Review recorded result →","resource-link"));
   if (local.length) p.append(anchor("progress/index.html","View browser attempts and trajectory →","resource-link"));
   host.append(p);
+  progressAnalysis(host, all, allKeys, match, local);
 }
 
 function codeCopy() {
