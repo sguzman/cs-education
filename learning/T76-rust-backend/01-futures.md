@@ -39,7 +39,8 @@ An await expression participates in this process within the enclosing future. It
 
 Two awaits written one after the other generally wait in sequence.
 
-```rust
+```rust,ignore
+// Schematic: load_left and load_right stand for application functions.
 async fn load_pair() -> (u32, u32) {
     let left = load_left().await;
     let right = load_right().await;

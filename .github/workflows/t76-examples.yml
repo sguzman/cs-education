@@ -4,10 +4,14 @@ on:
   push:
     paths:
       - 'learning/T76-rust-backend/examples/reservation-lab/**'
+      - 'learning/T76-rust-backend/*.md'
+      - 'scripts/check-t76-snippets.py'
       - '.github/workflows/t76-examples.yml'
   pull_request:
     paths:
       - 'learning/T76-rust-backend/examples/reservation-lab/**'
+      - 'learning/T76-rust-backend/*.md'
+      - 'scripts/check-t76-snippets.py'
       - '.github/workflows/t76-examples.yml'
   workflow_dispatch:
 
@@ -27,6 +31,9 @@ jobs:
         run: |
           rustc --version
           cargo --version
+      - name: Compile self-contained chapter snippets
+        working-directory: .
+        run: python3 scripts/check-t76-snippets.py
       - name: Test example without network dependencies
         run: cargo test --locked --offline
       - name: Run example
