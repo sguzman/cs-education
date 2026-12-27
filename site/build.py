@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import hashlib
 import json
 import posixpath
 import re
@@ -20,6 +21,27 @@ PUBLIC = ("docs/", "learning/", "reading/", "campaigns/", "assessments/")
 TRACK = re.compile(r"\bT\d{2}\b")
 MEDIA = {".png", ".svg", ".jpg", ".jpeg", ".webp", ".gif"}
 SOURCE = {".py", ".cpp", ".h", ".hpp", ".ll", ".mir", ".s", ".txt", ".sh", ".toml", ".yml"}
+
+
+def site_assets():
+    """Fingerprint assets and rewrite the module import to its matching version."""
+    assets = {}
+    def add(name, content):
+        stem, suffix = name.rsplit(".", 1)
+        digest = hashlib.sha256(content).hexdigest()[:16]
+        assets[name] = (f"{stem}.{digest}.{suffix}", content)
+    add("site.css", (HERE / "assets/site.css").read_bytes())
+    add("core.mjs", (HERE / "assets/core.mjs").read_bytes())
+    app = (HERE / "assets/app.mjs").read_bytes()
+    original = b"./core.mjs"
+    if app.count(original) != 1:
+        raise ValueError("Expected one core module import in app.mjs")
+    app = app.replace(original, ("./" + assets["core.mjs"][0]).encode())
+    add("app.mjs", app)
+    return assets
+
+
+ASSETS = site_assets()
 
 
 def esc(value):
@@ -175,7 +197,7 @@ def shell(route, title, section, body):
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>{esc(title)} · Study Catalog</title>
-<link rel="stylesheet" href="{root}assets/site.css">
+<link rel="stylesheet" href="{root}assets/{ASSETS['site.css'][0]}">
 </head>
 <body data-root="{root}" data-section="{section}">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -195,7 +217,7 @@ def shell(route, title, section, body):
 <dialog id="search-dialog"><div class="dialog-head"><strong>Search the catalog</strong><button id="search-close" aria-label="Close search">Esc</button></div>
 <input id="global-search" type="search" placeholder="Search tracks, chapters and resources" autocomplete="off">
 <div id="search-results" class="search-results" aria-live="polite"></div></dialog>
-<script type="module" src="{root}assets/app.mjs"></script>
+<script type="module" src="{root}assets/{ASSETS['app.mjs'][0]}"></script>
 </body></html>'''
 
 
@@ -362,10 +384,13 @@ def build(out):
         m = re.match(r"^##\s+(T\d{2})\b(.*)", line)
         if m:
             online_anchors[m.group(1)] = slug(m.group(1) + m.group(2))
-    for name in ("site.css", "app.mjs", "core.mjs"):
+    for name, content in ASSETS.values():
         target = out / "assets" / name
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(HERE / "assets" / name, target)
+        target.write_bytes(content)
+    # Keep the previous URLs available for cached HTML during deployment.
+    for name in ("site.css", "app.mjs", "core.mjs"):
+        shutil.copyfile(HERE / "assets" / name, out / "assets" / name)
     def dump(path, obj):
         write(out, path, json.dumps(obj, ensure_ascii=False, separators=(",", ":")))
     dump("data/catalog.json", {"tracks": tracks, "books": books})

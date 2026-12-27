@@ -30,7 +30,7 @@ function button(text, fn, cls = "button secondary") {
   const b = el("button", cls, text); b.type = "button"; b.addEventListener("click", fn); return b;
 }
 async function json(path) {
-  const response = await fetch(root + path);
+  const response = await fetch(root + path, {cache:"no-cache"});
   if (!response.ok) throw new Error("Could not load " + path);
   return response.json();
 }
