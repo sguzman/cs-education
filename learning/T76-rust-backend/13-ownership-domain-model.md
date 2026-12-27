@@ -75,13 +75,21 @@ Separate input shape from trust. JSON deserialization can tell you that a field 
 
 The [reservation lab](examples/reservation-lab/README.md) provides a complete program with this ownership pattern and a local concurrency check. Its in-memory book is intentionally not durable.
 
+## Follow the public API through the lab
+
+In the reservation lab, `src/lib.rs` owns `SeatLabel`, `ReservationBook` and `ReserveError`. The label's inner string is private. A caller uses `SeatLabel::parse` to obtain a valid value, then passes ownership of that value to `reserve`. The book retains a clone in its map and returns an owned reservation. This keeps the returned result independent of the mutex guard, at the cost of copying the label's string.
+
+The `worker` module owns a different boundary. Its command channel transfers a command to a worker thread, and a reply channel carries the result back. Moving the command into the channel allows the sender's local input to go out of scope. The response can outlive the lock guard used by the book. The module still depends on the library's public types, so changes to those types can affect the worker.
+
+A caller that needs to inspect a label without retaining it can borrow `&str`. A caller that needs to queue an operation after the current stack frame ends needs an owner or another lifetime arrangement that keeps the data valid. Choosing a borrowed return value from inside a locked map would tie access to the guard's lifetime. Returning an owned snapshot avoids keeping the lock held by the caller, while the snapshot can become stale after the lock is released.
+
 ## Reviewing unsafe assumptions and costs
 
 Safe Rust prevents many memory safety failures but does not prevent stale snapshots, incorrect authorization or a forgotten database constraint. `unsafe` code adds a narrower obligation: each unsafe block and API must uphold the invariants required by the operations and any unsafe trait implementations. A comment saying “safe because it works” is not enough; it should explain ownership, aliasing, lifetimes, initialization and thread access as relevant. Avoid creating a broad unsafe abstraction when a safe library already supplies the operation. Use the [Rustonomicon](https://doc.rust-lang.org/nomicon/) as background, not as a substitute for reviewing the particular invariants.
 
 An allocation tradeoff is also a measurement question. Borrowing a request body can save a copy but retain a large buffer while one tiny field remains in use. Copying the field can let the buffer be freed earlier. An `Arc` avoids copying the allocation but adds shared ownership and can keep data alive longer than expected. Measure allocations and peak retained memory on representative inputs before treating “zero copy” as automatically cheaper.
 
-The [Rust Book's ownership chapters](https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html) and [lifetime chapter](https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html) give the language rules behind these examples. Compile-checking is documented in the unit's verification record; the example's simple validation is educational, not a security policy.
+The [Rust Book's ownership chapters](https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html) and [lifetime chapter](https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html) give the language rules behind these examples. The verification record distinguishes compiled lab code from uncompiled chapter snippets; the example's simple validation is educational, not a security policy.
 
 ---
 

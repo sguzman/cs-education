@@ -37,6 +37,29 @@ The order is essential. If the consumer marks the event processed in one transac
 
 An email provider or payment provider is outside the consumer's database transaction. An inbox row does not make that external call exactly once. If the provider offers an idempotency mechanism, use the same stable operation key under its documented scope and retention. Otherwise track the uncertain state and define reconciliation or an acceptable duplicate/loss tradeoff. Even an acknowledged email request does not necessarily mean the email was delivered to a recipient's inbox.
 
+## Work through a consumer transaction
+
+Consider a consumer that maintains a local count of reservations per account. Assume each committed reservation produces one `reservation_created` event with a stable event ID, and the count row already exists. The consumer can use an inbox table with a primary key on `(consumer, event_id)`. For each delivery it begins a transaction and attempts the following insert.
+
+```sql
+INSERT INTO processed_events (consumer, event_id)
+VALUES ($1, $2)
+ON CONFLICT (consumer, event_id) DO NOTHING
+RETURNING event_id;
+```
+
+If the insert returns no row, the consumer skips the count update. If it returns a row, the consumer performs the update in the **same transaction**.
+
+```sql
+UPDATE account_totals
+SET reserved_count = reserved_count + 1
+WHERE account_id = $3;
+```
+
+The application must check that exactly one count row was updated. If it was missing, the consumer rolls back the transaction, including the inbox insert, and follows its failure policy. On success it commits and only then acknowledges the message. These statements illustrate a PostgreSQL protocol with parameters supplied by the application. They are not a complete consumer implementation.
+
+If the commit succeeds and the acknowledgment is lost, the broker may redeliver. The unique inbox key then prevents a second increment while the marker is retained. If the commit outcome is unknown, the consumer must follow the broker and database recovery contracts; it cannot infer rollback from a broken connection. If an event ID can be reused for different content, the protocol also needs to detect and reject that mismatch. The count represents created events only, so a cancellation or correction requires its own defined handling.
+
 ## Ordering and versioning
 
 At-least-once delivery can also be out of order. An event saying “reservation canceled” may arrive before “reservation created” after retries or parallel processing. If order matters, define the ordering key—such as one reservation—and use a mechanism that provides the required ordering within that scope, or make handlers tolerate and reconcile out-of-order observations. A global order across every reservation is more restrictive and can limit throughput.
@@ -54,6 +77,8 @@ Measure pending outbox size, age of the oldest item, relay successes and errors,
 A useful integration test commits a reservation and outbox entry, forces the relay to crash after the receiver accepts the event but before local acknowledgment, then restarts it. The receiver should observe the documented duplicate behavior; for the transactional inbox example, the durable business effect should occur once despite two deliveries. Another test rolls back the reservation transaction and verifies that no outbox row exists. A third tests recovery of an expired claim without assuming an active slow worker has stopped.
 
 These tests validate the selected database, transport and receiver configuration under controlled failures. They do not prove that a third-party provider offers exactly-once behavior or that delivery occurs within a fixed time. The application contract must say what is durable, what can be duplicated and how an operator handles uncertainty.
+
+[AWS's transactional outbox pattern](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) describes the dual-write problem and duplicate delivery considerations. [PostgreSQL's INSERT reference](https://www.postgresql.org/docs/current/sql-insert.html) defines the conflict and returning behavior used in the example.
 
 ---
 

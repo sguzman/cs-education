@@ -16,6 +16,39 @@ A composite index is not simply a bag of independent indexes. For a B-tree index
 
 A cursor for descending pagination can include both `created_at` and a unique ID. The next query requests items strictly after that composite position in the chosen ordering. The timestamp and ID must be compared consistently with the `ORDER BY`, including null behavior. Such a cursor can reduce offset-shift problems, but it does not create a stable snapshot across requests. If the product requires a complete point-in-time export, define a separate snapshot strategy and resource budget.
 
+## Work through a keyset page
+
+Assume `created_at` and `reservation_id` are non-null, and the latter is unique. For a fixed account and active status, the first page uses the following order.
+
+```sql
+SELECT reservation_id, created_at
+FROM reservations
+WHERE account_id = $1 AND status = 'active'
+ORDER BY created_at DESC, reservation_id DESC
+LIMIT 20;
+```
+
+For a subsequent page, pass the final row's timestamp and ID as the cursor. In PostgreSQL, a row comparison can express the strict boundary for these two descending columns.
+
+```sql
+SELECT reservation_id, created_at
+FROM reservations
+WHERE account_id = $1 AND status = 'active'
+  AND (created_at, reservation_id) < ($2, $3)
+ORDER BY created_at DESC, reservation_id DESC
+LIMIT 20;
+```
+
+If two rows share a timestamp, the ID breaks the tie. For example, after `(12:00, 91)`, a row at `(12:00, 90)` remains eligible. A timestamp-only comparison would skip it. The account filter must come from the authorized request context on every page. Changes to timestamps or membership during traversal can still cause omissions or repeats, so this is not a snapshot.
+
+A candidate partial index for this exact filter and ordering is shown below. Inspect the actual plan with representative data before deciding whether to keep it.
+
+```sql
+CREATE INDEX reservations_active_page_idx
+ON reservations (account_id, created_at DESC, reservation_id DESC)
+WHERE status = 'active';
+```
+
 ## Inspect what the planner did
 
 In PostgreSQL, `EXPLAIN` shows the planner's intended plan; `EXPLAIN ANALYZE` executes the statement and reports actual execution information. For statements that modify data, execution has real effects unless an appropriate test setup and rollback strategy are used, and not all effects are necessarily transactional. Use a safe environment and understand the statement before running it. The plan can reveal scans, joins, sorts, row estimates and timing, but its interpretation requires context.

@@ -9,6 +9,7 @@ cd learning/T76-rust-backend/examples/reservation-lab
 cargo run --locked --offline --bin reservation-lab
 cargo test --locked --offline
 cargo run --release --locked --offline --bin measure
+cargo run --release --locked --offline --bin service_measure
 ```
 
 The `competing_callers_get_one_success_and_one_conflict` test synchronizes two threads before they call the same shared book, then checks both results and the stored winner. The barrier aligns their start, not their precise interleaving; this is a meaningful observed check, not a proof of all schedules.
@@ -24,3 +25,8 @@ The [measurement program](src/bin/measure.rs) prepares unique labels, starts fou
 A [recorded run and interpretation](measurement-2026-12-26.md) shows the actual observations and their limits.
 
 This is a closed-loop in-process measurement on a particular host. It has no HTTP, database, remote I/O, controlled arrival process, production-size dataset or injected failures. Timer overhead, scheduling, allocator behavior, CPU limits and host contention can dominate results. Use it to learn to report a workload and variability—not to estimate production capacity or claim one implementation is faster.
+
+
+## Loopback comparison
+
+The [service measurement fixture](src/bin/service_measure.rs) sends HTTP-shaped requests over loopback TCP to a single-threaded, in-memory reservation handler. It compares two configured idle polling delays using the same request mix. The [measurement protocol and results](http-measurement-2026-12-26.md) explain the workload and what the comparison can establish. The parser is deliberately limited and is unsuitable for serving untrusted HTTP traffic.

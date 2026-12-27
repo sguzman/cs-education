@@ -44,8 +44,8 @@ The reading now addresses all five track competencies. The table is a map of whe
 | R1 · Rust design and ownership | 04, 13–14 | Extend the CI-checked reservation lab into multi-module examples; review API and allocation tradeoffs in a concrete implementation. |
 | R2 · Async and concurrency | 01–03, 09–11, 23 | Extend the checked loopback TCP drain case to realistic service dependencies and further contention and cancellation cases. |
 | R3 · APIs and data | 05, 15–17, 21, 24–25 | Extend the checked local idempotency operation with authentication, canonicalization, retention and cross-service recovery. |
-| R4 · Reliability and performance | 06, 18–19, 24–25 | Extend the observed in-memory measurement into an instrumented end-to-end service investigation; distinguish hypothetical examples from measurements. |
-| R5 · Delivery and evaluation | 07, 12, 17, 20, 22 | Build a reproducible service fixture and verify real CI, migrations and failure-injection behavior. |
+| R4 · Reliability and performance | 06, 18–19, 24–25 | Compare the measured in-memory and loopback boundaries with a representative service investigation; distinguish hypothetical examples from measurements. |
+| R5 · Delivery and evaluation | 07, 12, 17, 20, 22 | Extend the reproducible labs with mixed-version migrations and failure injection where deployment-specific guarantees matter. |
 
 The [reservation lab](examples/reservation-lab/README.md) provides a small dependency-free Rust example for ownership and process-local concurrency. The [PostgreSQL transaction lab](examples/postgres-transactions/README.md) gives a database counterpart. The [Tokio cancellation lab](examples/tokio-cancellation/README.md) demonstrates task ownership and cooperative shutdown. The chapters supply teaching and worked reasoning. Code labeled schematic is not an executable implementation, and reading alone is not assessment evidence. The [coverage review](coverage-review.md) maps remaining work to the track criteria, and [verification notes](verification.md) record checks and limitations.
 

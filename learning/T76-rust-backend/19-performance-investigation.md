@@ -22,7 +22,7 @@ Run repeated baseline measurements and quantify variability before attributing a
 
 The load test itself needs scrutiny. A client can saturate its own CPU or sockets before the service reaches capacity. Network placement can add latency. A seed database that fits entirely in memory may behave differently from the intended data set. Check generator utilization and service resource use, and state what the tested environment does and does not represent.
 
-The [recorded in-memory measurement](examples/reservation-lab/measurement-2026-12-26.md) applies these reporting principles to three observed CI runs. It is not an end-to-end service benchmark.
+The [recorded in-memory measurement](examples/reservation-lab/measurement-2026-12-26.md) applies these reporting principles to three observed CI runs. It is not an end-to-end service benchmark. The [loopback comparison](examples/reservation-lab/http-measurement-2026-12-26.md) extends the boundary to a local TCP client and a toy request handler, and compares two idle polling delays.
 
 ## Diagnose a regression step by step
 
