@@ -3,14 +3,23 @@
   --bg:#f5f6fa; --surface:#fff; --surface-2:#f0f2f8; --ink:#20263b;
   --muted:#5c657b; --line:#dce1eb; --accent:#4e4bc4; --accent-strong:#3936a4;
   --accent-soft:#ebeafe; --green:#187352; --green-soft:#e5f5ed; --warn:#865900;
-  --shadow:0 8px 28px #242b5010; --side:#fff; --focus:#655ef0;
+  --shadow:0 8px 28px #242b5010; --side:#fff; --focus:#655ef0; --primary-ink:#fff;
 }
 :root[data-theme="dark"] {
   color-scheme:dark;
   --bg:#151823; --surface:#202432; --surface-2:#292e40; --ink:#edf0fc;
   --muted:#aab3cd; --line:#353c50; --accent:#a7a3ff; --accent-strong:#c3c0ff;
   --accent-soft:#32305d; --green:#83dbb4; --green-soft:#183a30; --warn:#f6c76b;
-  --shadow:0 8px 28px #0003; --side:#1b1f2c; --focus:#aaa5ff;
+  --shadow:0 8px 28px #0003; --side:#1b1f2c; --focus:#aaa5ff; --primary-ink:#18162d;
+}
+@media (prefers-color-scheme: dark) {
+:root[data-theme="system"] {
+  color-scheme:dark;
+  --bg:#151823; --surface:#202432; --surface-2:#292e40; --ink:#edf0fc;
+  --muted:#aab3cd; --line:#353c50; --accent:#a7a3ff; --accent-strong:#c3c0ff;
+  --accent-soft:#32305d; --green:#83dbb4; --green-soft:#183a30; --warn:#f6c76b;
+  --shadow:0 8px 28px #0003; --side:#1b1f2c; --focus:#aaa5ff; --primary-ink:#18162d;
+}
 }
 * {box-sizing:border-box}
 [hidden] {display:none!important}
@@ -43,10 +52,11 @@ button:disabled {opacity:.45;cursor:not-allowed}
 .status-dot {display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:5px}
 .workspace {min-width:0;display:flex;flex-direction:column}
 .topbar {height:68px;display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:0 32px;border-bottom:1px solid var(--line);background:var(--surface)}
-.search-trigger,.theme-toggle,.menu-toggle {border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:10px;display:flex;align-items:center;gap:10px;padding:9px 12px}
+.search-trigger,.theme-control,.menu-toggle {border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:10px;display:flex;align-items:center;gap:10px;padding:9px 12px}
 .search-trigger {min-width:260px;text-align:left}
 .search-trigger kbd {margin-left:auto;border:1px solid var(--line);border-radius:5px;padding:2px 5px;font:11px/1.4 inherit;color:var(--muted)}
-.theme-toggle {padding:9px}
+.theme-control {padding:7px 10px;white-space:nowrap}
+.theme-control select {font:inherit;border:0;background:var(--surface);color:var(--ink);cursor:pointer;padding:2px;max-width:100%}
 .menu-toggle {display:none}
 .main {width:min(1320px,100%);margin:0 auto;padding:30px clamp(20px,3vw,48px) 52px;flex:1}
 .site-footer {border-top:1px solid var(--line);padding:18px clamp(20px,3vw,48px);font-size:12px;color:var(--muted)}
@@ -62,10 +72,8 @@ button:disabled {opacity:.45;cursor:not-allowed}
 .action-row {margin:16px 0}
 .button,.chip,.text-button {display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);border-radius:9px;text-decoration:none;font-weight:650;line-height:1.3}
 .button {padding:10px 15px}
-.primary {background:var(--accent-strong);border-color:var(--accent-strong);color:#fff}
-[data-theme="dark"] .primary {color:#18162d}
-.primary:hover {filter:brightness(1.08);color:#fff}
-[data-theme="dark"] .primary:hover {color:#18162d}
+.primary {background:var(--accent-strong);border-color:var(--accent-strong);color:var(--primary-ink)}
+.primary:hover {filter:brightness(1.08);color:var(--primary-ink)}
 .secondary,.chip {background:var(--surface);color:var(--ink)}
 .secondary:hover,.chip:hover {background:var(--accent-soft);color:var(--accent-strong)}
 .metrics,.subject-grid,.card-grid,.list-grid {display:grid;gap:14px}
@@ -183,3 +191,10 @@ dialog input {width:100%}
 .trend-chart .gridline {stroke:var(--line);stroke-width:1}
 .trend-line {fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round}
 .trend-dot {fill:var(--accent);stroke:var(--surface);stroke-width:1.5}
+
+
+@media (max-width:480px) {
+  .topbar {gap:6px}
+  .search-trigger span,.theme-label,.theme-control .icon {display:none}
+  .theme-control {padding:6px}
+}

@@ -105,8 +105,28 @@ try:
                 "form":"A","batch":1,"answers":{"T76-V1-A01":"A"}}).encode()
         })
         page.get_by_text("1 attempt(s) imported.").wait_for()
-        page.get_by_role("button", name="Toggle color theme").click()
-        assert page.locator("html").get_attribute("data-theme") == "dark"
+        theme = page.get_by_label("Color theme")
+        scheme = lambda: page.locator("html").evaluate("(el) => getComputedStyle(el).colorScheme")
+        assert theme.input_value() == "system"
+        page.emulate_media(color_scheme="dark")
+        assert scheme() == "dark"
+        theme.select_option("light")
+        assert scheme() == "light"
+        page.reload()
+        assert page.get_by_label("Color theme").input_value() == "light"
+        assert scheme() == "light"
+        page.get_by_label("Color theme").select_option("dark")
+        page.emulate_media(color_scheme="light")
+        assert scheme() == "dark"
+        page.reload()
+        assert page.get_by_label("Color theme").input_value() == "dark"
+        assert scheme() == "dark"
+        page.get_by_label("Color theme").select_option("system")
+        assert scheme() == "light"
+        page.emulate_media(color_scheme="dark")
+        assert scheme() == "dark"
+        page.emulate_media(color_scheme="light")
+        assert scheme() == "light"
         page.set_viewport_size({"width": 390, "height": 844})
         page.get_by_role("button", name="Menu", exact=True).click()
         page.get_by_role("link", name="Tracks", exact=True).click()

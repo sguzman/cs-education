@@ -218,10 +218,16 @@ def shell(route, title, section, body):
         for label, url, ic, key in NAV
     )
     return f'''<!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="system">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<script>
+try {{
+  const saved = localStorage.getItem("study-catalog-theme");
+  if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+}} catch {{}}
+</script>
 <title>{esc(title)} · Study Catalog</title>
 <link rel="stylesheet" href="{root}assets/{ASSETS['site.css'][0]}">
 </head>
@@ -235,8 +241,11 @@ def shell(route, title, section, body):
 </aside>
 <div class="workspace">
 <header class="topbar"><button id="menu-toggle" class="menu-toggle" aria-controls="sidebar" aria-expanded="false">Menu</button>
-<button class="search-trigger" id="search-trigger">{icon("search")} <span>Search catalog</span><kbd>⌘ / Ctrl K</kbd></button>
-<button class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">{icon("sun")}</button></header>
+<button class="search-trigger" id="search-trigger" aria-label="Search catalog">{icon("search")} <span>Search catalog</span><kbd>⌘ / Ctrl K</kbd></button>
+<label class="theme-control">{icon("sun")} <span class="theme-label">Theme</span>
+<select id="theme-select" aria-label="Color theme">
+<option value="system" selected>System</option><option value="light">Day</option><option value="dark">Night</option>
+</select></label></header>
 <main id="main" class="main">{body}</main>
 <footer class="site-footer">Study Catalog <span>·</span> Independent study <span>·</span> <a href="{root}read/docs/grading-model.html">Scoring policy</a></footer>
 </div></div>

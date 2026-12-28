@@ -51,13 +51,20 @@ function download(name, data) {
 }
 function exportAll() { download("study-catalog-progress.json", {format:"study-catalog-progress-v1", state}); }
 
-const theme = localStorageSafe("study-catalog-theme");
-document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
-function localStorageSafe(key) { try { return localStorage.getItem(key); } catch { return null; } }
-$("#theme-toggle")?.addEventListener("click", () => {
-  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  document.documentElement.dataset.theme = next;
-  try { localStorage.setItem("study-catalog-theme", next); } catch {}
+const themeKey = "study-catalog-theme";
+const themeSelect = $("#theme-select");
+function applyTheme(value) {
+  const theme = ["system", "light", "dark"].includes(value) ? value : "system";
+  document.documentElement.dataset.theme = theme;
+  if (themeSelect) themeSelect.value = theme;
+}
+applyTheme(document.documentElement.dataset.theme);
+themeSelect?.addEventListener("change", () => {
+  applyTheme(themeSelect.value);
+  try { localStorage.setItem(themeKey, themeSelect.value); } catch {}
+});
+window.addEventListener("storage", event => {
+  if (event.key === themeKey || event.key === null) applyTheme(event.newValue);
 });
 $("#menu-toggle")?.addEventListener("click", e => {
   const open = document.body.classList.toggle("menu-open");
