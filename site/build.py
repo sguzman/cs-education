@@ -475,7 +475,13 @@ def build(out):
         body += '</section><section class="panel"><h2>Reading</h2>'
         paths = [p for p in sorted(public) if p.startswith("learning/" + tid + "-") and
                  (p.count("/") == 1 or p.endswith("/README.md"))]
-        body += "".join(link(root, read_route(p), "Reading plan" if p.endswith("-outline.md") else "Course index", "resource-link") for p in paths)
+        def reading_label(path):
+            if path == "learning/T76-rust-backend-victorian/README.md":
+                return "Victorian reading edition"
+            if path == "learning/T76-rust-backend/README.md":
+                return "Contemporary reading edition"
+            return "Reading plan" if path.endswith("-outline.md") else "Course index"
+        body += "".join(link(root, read_route(p), reading_label(p), "resource-link") for p in paths)
         online = read_route("reading/online-library.md")
         if tid in online_anchors:
             online += "#" + online_anchors[tid]

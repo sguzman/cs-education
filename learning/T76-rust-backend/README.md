@@ -2,6 +2,8 @@
 
 English · 2020s general academic register
 
+For the parallel literary edition, see the [Victorian reading edition](../T76-rust-backend-victorian/README.md).
+
 This first reading unit develops working knowledge for [T76](../../docs/T76-rust-backend-architecture.md). It begins with the concurrency concepts that support the rest of the service. The reservation example connects the topics. Read the prologue for context and follow the sequence, or use the table to revisit a specific subject.
 
 The unit develops foundations through selected advanced service design and review. Reading it does not establish a proficiency grade. The later chapters deepen concurrency, ownership, APIs, data, operations, reliability and delivery through a shared reservation service.
