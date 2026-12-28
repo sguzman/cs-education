@@ -1,5 +1,7 @@
 # Rust backend architecture · Victorian reading edition
 
+[Complete Markdown volume](COMPLETE.md)
+
 English · Nineteenth-century Victorian literary register
 
 The reader is invited to follow the fortunes of a reservation through the offices of a modern service. What appears at the public door as a simple inquiry proves, in the keeping of the several registers, a matter of ownership, time, authority and evidence.

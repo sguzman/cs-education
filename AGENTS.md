@@ -11,3 +11,6 @@ Keep this public repository free of personal records, private credentials and se
 Use the project stages and stop at the agreed exit criteria. Do not invent extra campaigns to extend work.
 
 For textbook and pedagogical writing, follow the [textbook writing guide](docs/textbook-writing-guide.md). Keep requested assessments separate from reading material.
+
+
+For every new literature series, keep a complete Markdown volume and its single-page site view available. Regenerate volumes with `python3 scripts/build-literature-volumes.py` after editing any series, then run `python3 scripts/build-literature-volumes.py --check`. Follow the textbook writing guide for source organization.

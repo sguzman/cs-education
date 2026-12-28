@@ -14,7 +14,7 @@ if len(ids) != len(set(ids)):
     errors.append("Duplicate book IDs in catalog")
 known = set(ids)
 for path in sorted(ROOT.rglob("*.md")):
-    if ".git" in path.parts:
+    if ".git" in path.parts or path.is_relative_to(ROOT / "_site"):
         continue
     contents = path.read_text(encoding="utf-8")
     for target in re.findall(r"\[[^\]]+\]\(([^)]+)\)", contents):

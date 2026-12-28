@@ -1,5 +1,7 @@
 # Rust backend architecture · Reading unit
 
+[Complete Markdown volume](COMPLETE.md)
+
 English · 2020s general academic register
 
 For the parallel literary edition, see the [Victorian reading edition](../T76-rust-backend-victorian/README.md).

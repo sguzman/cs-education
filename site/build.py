@@ -73,6 +73,32 @@ def read_route(path):
     return "read/" + str(PurePosixPath(path).with_suffix(".html"))
 
 
+def volume_for(path, public):
+    """Find the complete volume belonging to a learning series."""
+    if not path.startswith("learning/"):
+        return None
+    for parent in PurePosixPath(path).parents:
+        candidate = str(parent / "COMPLETE.md")
+        if candidate in public and str(parent / "README.md") in public:
+            return candidate
+    return None
+
+
+def volume_section(path, volume):
+    """Link numbered chapters directly to their place in the complete volume."""
+    if path == volume:
+        return ""
+    if PurePosixPath(path).parent != PurePosixPath(volume).parent:
+        return ""
+    name = PurePosixPath(path).name
+    chapter = re.match(r"^(\d{2,})-", name)
+    if chapter:
+        return "#chapter-" + chapter[1]
+    if name == "README.md":
+        return "#reading-index"
+    return ""
+
+
 def table_rows(text):
     for line in text.splitlines():
         if line.startswith("|") and line.endswith("|"):
@@ -429,12 +455,27 @@ def build(out):
                    "assessments" if path.startswith("assessments/") else
                    "resources" if path.startswith("reading/") else "tracks")
         root = root_prefix(route)
-        toc = "".join(f'<a href="#{esc(a)}" class="toc-{tag}">{esc(t)}</a>' for t, a, tag in headings[:40])
-        aside = f'<aside class="toc"><div class="eyebrow">ON THIS PAGE</div>{toc}</aside>' if toc else ""
+        volume = volume_for(path, public)
+        is_volume = path == volume
+        nav_headings = ([h for h in headings if re.fullmatch(r"Reading index|Chapter \d+|Appendix \d+", h[0])]
+                        if is_volume else headings[:40])
+        toc = "".join(f'<a href="#{esc(a)}" class="toc-{tag}">{esc(t)}</a>' for t, a, tag in nav_headings)
+        aside = f'<aside class="toc"><div class="eyebrow">{"VOLUME CONTENTS" if is_volume else "ON THIS PAGE"}</div>{toc}</aside>' if toc else ""
+        actions = ""
+        if is_volume:
+            index_path = str(PurePosixPath(path).parent / "README.md")
+            download = root + "files/" + quote(path, safe="/")
+            write(out, "files/" + path, read(path))
+            actions = ('<div class="action-row">' +
+                       link(root, read_route(index_path), "Series index", "button secondary") +
+                       f'<a class="button primary" href="{esc(download)}" download>Download Markdown</a></div>')
+        elif volume:
+            target = read_route(volume) + volume_section(path, volume)
+            actions = '<div class="action-row">' + link(root, target, "Read in complete volume →", "button secondary") + '</div>'
         body = (f'<div class="breadcrumbs"><a href="{root}index.html">Overview</a> / '
-                f'<a href="{root}{section}/index.html">{section.title()}</a> / Document</div>'
-                f'<div class="document-layout"><article class="prose">{content}</article>{aside}</div>')
-        if path.startswith("learning/"):
+                f'<a href="{root}{section}/index.html">{section.title()}</a> / {"Complete volume" if is_volume else "Document"}</div>'
+                f'{actions}<div class="document-layout"><article class="prose">{content}</article>{aside}</div>')
+        if path.startswith("learning/") and not is_volume:
             body = f'<div class="read-control" data-reading-path="{esc(route)}"></div>' + body
         write(out, route, shell(route, title, section, body))
         docs.append({"title": title, "path": path, "route": route, "section": section,
@@ -482,6 +523,11 @@ def build(out):
                 return "Contemporary reading edition"
             return "Reading plan" if path.endswith("-outline.md") else "Course index"
         body += "".join(link(root, read_route(p), reading_label(p), "resource-link") for p in paths)
+        for index_path in paths:
+            volume = volume_for(index_path, public)
+            if volume and PurePosixPath(index_path).parent == PurePosixPath(volume).parent:
+                label = reading_label(index_path).replace("reading edition", "complete volume").replace("Course index", "Complete volume")
+                body += link(root, read_route(volume), label + " →", "resource-link")
         online = read_route("reading/online-library.md")
         if tid in online_anchors:
             online += "#" + online_anchors[tid]
@@ -500,7 +546,11 @@ def build(out):
             title = re.search(r"^#\s+(.+)$", read(path), re.M)
             name = plain(title.group(1)) if title else PurePosixPath(path).parent.name
             count = sum(p.startswith(posixpath.dirname(path) + "/") and p != path for p in public)
-            body += f'<a class="subject-card" href="../{read_route(path)}"><strong>{esc(name)}</strong><span>{count} entries →</span></a>'
+            volume = volume_for(path, public)
+            body += f'<div class="subject-card"><a href="../{read_route(path)}"><strong>{esc(name)}</strong><span>{count} entries →</span></a>'
+            if volume and PurePosixPath(path).parent == PurePosixPath(volume).parent:
+                body += f'<a class="resource-link" href="../{read_route(volume)}">Complete volume →</a>'
+            body += '</div>'
         body += '</div><div class="section-title"><h2>All reading documents</h2></div>'
     body += filters("reading", ["All", "Textbooks", "Outlines"])
     body += '<div class="list-grid">'

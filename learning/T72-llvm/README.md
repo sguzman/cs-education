@@ -6,6 +6,8 @@
 
 # LLVM · Learning course
 
+[Complete Markdown volume](COMPLETE.md)
+
 English · 2020s general academic register
 
 Begin with the [prologue](00-prologue.md) for the purpose and reading sequence. The chapters introduce the mechanisms behind the track's five competencies. The stage labels guide study and do not award grades.
@@ -73,3 +75,4 @@ Each entry links to its previous and next entry at the top and bottom. The index
 ---
 
 **← Previous · [Index](README.md) · [Next →](00-prologue.md)**
+

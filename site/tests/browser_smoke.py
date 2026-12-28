@@ -51,7 +51,18 @@ try:
         image = page.locator(".prose img").first
         image.wait_for()
         assert image.evaluate("(img) => img.complete && img.naturalWidth > 0")
+        for series, last in (("T72-llvm", "33"), ("T76-rust-backend", "25"),
+                             ("T76-rust-backend-victorian", "25")):
+            page.goto(base + f"read/learning/{series}/COMPLETE.html")
+            page.get_by_role("heading", name="Volume contents").wait_for()
+            assert page.locator(f"#chapter-{last}").count() == 1
+            page.locator(f'.prose a[href="#chapter-{last}"]').first.click()
+            assert page.url.endswith(f"#chapter-{last}")
+            with page.expect_download() as download:
+                page.get_by_role("link", name="Download Markdown").click()
+            assert Path(download.value.path()).read_text().startswith("# ")
         page.goto(base + "read/learning/T76-rust-backend/00-prologue.html")
+        page.get_by_role("link", name="Read in complete volume").wait_for()
         page.get_by_role("button", name="Mark as read").click()
         assert page.get_by_role("button", name="Marked as read").is_visible()
         page.goto(base + "assessments/take.html?id=rust-backend-architecture--T76")

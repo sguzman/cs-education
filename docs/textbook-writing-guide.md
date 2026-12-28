@@ -37,3 +37,10 @@ At the top of each textbook entry, show the series, current title and position i
 ## Review and verification
 
 Read the material against the intended scope and proficiency criteria. Check that the prologue supplies context, examples explain the mechanisms and later chapters develop the promised depth. Check code, diagrams, Markdown links and navigation when tools are available. Record what was checked and what remains unverified. Avoid claiming a build or a complete treatment on the strength of a structural check alone.
+
+
+## Complete volumes
+
+Every literature series has a complete Markdown file and a single-page reading view on the site. Keep the individual chapters and appendices as the editable sources in a directory under `learning/` with a `README.md` index. Include all Markdown notes and appendices in that directory, including those in subdirectories. The generated `COMPLETE.md` collects them in reading order and preserves code, tables and references. Linked source files and external resources remain at their original locations.
+
+After changing a series, run `python3 scripts/build-literature-volumes.py` and commit the regenerated volumes with the source changes. Run `python3 scripts/build-literature-volumes.py --check` to verify that the volumes are current. The site links each series and chapter to its complete view and offers a Markdown download. Edit the chapter sources rather than the generated volume.
