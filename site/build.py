@@ -526,6 +526,8 @@ def build(out):
         paths = [p for p in sorted(public) if p.startswith("learning/" + tid + "-") and
                  (p.count("/") == 1 or p.endswith("/README.md"))]
         def reading_label(path):
+            if path == "learning/T76-rust-backend-reader-centered/README.md":
+                return "Reader-centered reading edition"
             if path == "learning/T76-rust-backend-victorian/README.md":
                 return "Victorian reading edition"
             if path == "learning/T76-rust-backend/README.md":
