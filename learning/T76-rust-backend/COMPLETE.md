@@ -49,7 +49,7 @@ This complete volume collects the reading index, every chapter and all Markdown 
 
 English · 2020s general academic register
 
-For the [reader-centered edition](../T76-rust-backend-reader-centered/README.md), follow the same track in a conversational explanatory register. For the parallel literary edition, see the [Victorian reading edition](../T76-rust-backend-victorian/README.md).
+For the [formal academic edition](../T76-rust-backend-formal-academic/README.md), follow the same track in a turn-of-the-century scholarly register. For the [reader-centered edition](../T76-rust-backend-reader-centered/README.md), follow the same track in a conversational explanatory register. For the parallel literary edition, see the [Victorian reading edition](../T76-rust-backend-victorian/README.md).
 
 This first reading unit develops working knowledge for [T76](../../docs/T76-rust-backend-architecture.md). It begins with the concurrency concepts that support the rest of the service. The reservation example connects the topics. Read the prologue for context and follow the sequence, or use the table to revisit a specific subject.
 
