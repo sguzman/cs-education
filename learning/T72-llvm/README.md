@@ -10,6 +10,8 @@
 
 English · 2020s general academic register
 
+The [formal academic edition](../T72-llvm-formal-academic/README.md) presents the course in a turn-of-the-century scholarly register.
+
 Begin with the [prologue](00-prologue.md) for the purpose and reading sequence. The chapters introduce the mechanisms behind the track's five competencies. The stage labels guide study and do not award grades.
 
 ## Foundation · C
