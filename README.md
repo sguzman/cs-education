@@ -6,6 +6,8 @@ An independent study catalog for computing, physics, and genetics, with room for
 
 ## Start here
 
+- [Western history of the novel](learning/western-history-of-the-novel/README.md) — formal academic reading course and complete volume.
+
 - [Learning content map](docs/learning-content-map.md) — staged outlines and lesson writing preferences.
 
 - [Subject areas](docs/subject-areas.md) — current and possible areas of study.
